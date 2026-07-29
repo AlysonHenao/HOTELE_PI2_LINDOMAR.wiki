@@ -1,4 +1,6 @@
 Welcome to the Hotel Lindomar wiki:
 
+* [Agreements with the Product Owner](PO-Agreements)
 * [Weekly](Weekly)
 * [Sprint 0](Sprint-0)
+
