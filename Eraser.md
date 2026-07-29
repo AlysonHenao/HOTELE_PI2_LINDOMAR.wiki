@@ -228,26 +228,27 @@ flowchart LR
 flowchart TB
 
     subgraph Users
-        G[Guest]
-        A[Administrator]
-        E[Employee]
+        G["Guest"]
+        A["Administrator"]
+        E["Employee"]
     end
 
     subgraph System
-        HMS[Lindomar Hotel Management System]
+        HMS["Lindomar Hotel Management System"]
     end
 
-    subgraph External Services
-        DB[(Database)]
-        AUTH[Authentication Service]
-        NOTIF[Notification Service]
+    subgraph External_Services
+        DB[("Database")]
+        AUTH["Authentication Service"]
+        NOTIF["Notification Service"]
     end
 
-    G -->|Browse Rooms<br/>Book Reservations| HMS
-    A -->|Manage Hotel Operations| HMS
-    E -->|Manage Assigned Tasks| HMS
+    G -->|"Browse Rooms
+Book Reservations"| HMS
+    A -->|"Manage Hotel Operations"| HMS
+    E -->|"Manage Assigned Tasks"| HMS
 
-    HMS <--> DB
-    HMS --> AUTH
-    HMS --> NOTIF
+    HMS <-->|"Store & Retrieve Data"| DB
+    HMS -->|"Authenticate Users"| AUTH
+    HMS -->|"Send Notifications"| NOTIF
 ```
