@@ -229,27 +229,25 @@ flowchart LR
 ```mermaid
 flowchart TB
 
-    subgraph Users
-        G["Guest"]
-        A["Administrator"]
-        E["Employee"]
-    end
+subgraph Users
+    G["Guest"]
+    A["Administrator"]
+    E["Employee"]
+end
 
-    subgraph System
-        HMS["Lindomar Hotel Management System"]
-    end
+subgraph System
+    HMS["Lindomar Hotel Management System"]
+end
 
-    subgraph External Services
-        DB[("Database")]
-        AUTH["Authentication Service"]
-        NOTIF["Notification Service"]
-    end
+subgraph External_Services
+    AUTH["Authentication Service"]
+    NOTIF["Notification Service"]
+end
 
-    G -->|"Browse Rooms\nBook Reservations"| HMS
-    A -->|"Manage Hotel Operations"| HMS
-    E -->|"Manage Assigned Tasks"| HMS
+G -->|Browse Rooms<br/>Book Reservations| HMS
+A -->|Manage Hotel Operations| HMS
+E -->|Manage Assigned Tasks| HMS
 
-    HMS <--> DB
-    HMS --> AUTH
-    HMS --> NOTIF
+HMS --> AUTH
+HMS --> NOTIF
 ```
