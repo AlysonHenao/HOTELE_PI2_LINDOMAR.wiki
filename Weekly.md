@@ -7,6 +7,8 @@
 | Jose Luis Restrepo |
 | Julián Jimenez | 
 
+**Evidence:**
+
 ---
 
 # Weekly 2 (11-08-2026)
@@ -17,6 +19,8 @@
 | Fabiola Valencia |
 | Jose Luis Restrepo |
 | Julián Jimenez | 
+
+**Evidence:**
 
 ---
 
@@ -29,6 +33,8 @@
 | Jose Luis Restrepo |
 | Julián Jimenez | 
 
+**Evidence:**
+
 ---
 
 # Weekly 4 (25-08-2026)
@@ -39,6 +45,8 @@
 | Fabiola Valencia |
 | Jose Luis Restrepo |
 | Julián Jimenez | 
+
+**Evidence:**
 
 ---
 
@@ -51,6 +59,8 @@
 | Jose Luis Restrepo |
 | Julián Jimenez | 
 
+**Evidence:**
+
 ---
 
 # Weekly 6 (08-09-2026)
@@ -61,6 +71,8 @@
 | Fabiola Valencia |
 | Jose Luis Restrepo |
 | Julián Jimenez | 
+
+**Evidence:**
 
 ---
 
@@ -73,6 +85,8 @@
 | Jose Luis Restrepo |
 | Julián Jimenez | 
 
+**Evidence:**
+
 ---
 
 # Weekly 8 (22-09-2026)
@@ -83,6 +97,8 @@
 | Fabiola Valencia |
 | Jose Luis Restrepo |
 | Julián Jimenez | 
+
+**Evidence:**
 
 ---
 
@@ -95,6 +111,8 @@
 | Jose Luis Restrepo |
 | Julián Jimenez | 
 
+**Evidence:**
+
 ---
 
 # Weekly 10 (06-10-2026)
@@ -105,6 +123,8 @@
 | Fabiola Valencia |
 | Jose Luis Restrepo |
 | Julián Jimenez | 
+
+**Evidence:**
 
 ---
 
@@ -117,6 +137,8 @@
 | Jose Luis Restrepo |
 | Julián Jimenez | 
 
+**Evidence:**
+
 ---
 
 # Weekly 12 (20-10-2026)
@@ -127,6 +149,8 @@
 | Fabiola Valencia |
 | Jose Luis Restrepo |
 | Julián Jimenez | 
+
+**Evidence:**
 
 ---
 
@@ -139,6 +163,8 @@
 | Jose Luis Restrepo |
 | Julián Jimenez | 
 
+**Evidence:**
+
 ---
 
 # Weekly 14 (03-11-2026)
@@ -149,3 +175,5 @@
 | Fabiola Valencia |
 | Jose Luis Restrepo |
 | Julián Jimenez | 
+
+**Evidence:**
