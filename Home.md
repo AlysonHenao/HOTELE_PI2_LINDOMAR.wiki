@@ -1,3 +1,4 @@
-Welcome to the HOTEL LINDOMAR wiki:
+Welcome to the Hotel Lindomar wiki:
 
-- []()
+* [Weekly meetings]()
+* [Sprint 0]()
