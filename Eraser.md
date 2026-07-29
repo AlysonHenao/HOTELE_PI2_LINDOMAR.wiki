@@ -211,7 +211,7 @@ El siguiente diagrama representa de manera preliminar la interacción entre el s
 
 ```mermaid
 flowchart LR
-    Administrador[Administrador] --> Sistema[Sistema Integral de Gestión Hotelera]
+    Administrador[Administrador] --> Sistema[Sistema Hotelero LINDOMAR]
     Gerente[Gerente o supervisor] --> Sistema
     Recepcionista[Recepcionista] --> Sistema
     Limpieza[Personal de limpieza] --> Sistema
