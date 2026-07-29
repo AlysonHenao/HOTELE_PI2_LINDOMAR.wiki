@@ -224,6 +224,8 @@ flowchart LR
     Sistema --> Notificaciones[Servicio de notificaciones]
 
 
+### Context Diagram
+
 ```mermaid
 flowchart TB
 
@@ -237,18 +239,17 @@ flowchart TB
         HMS["Lindomar Hotel Management System"]
     end
 
-    subgraph External_Services
+    subgraph External Services
         DB[("Database")]
         AUTH["Authentication Service"]
         NOTIF["Notification Service"]
     end
 
-    G -->|"Browse Rooms
-Book Reservations"| HMS
+    G -->|"Browse Rooms\nBook Reservations"| HMS
     A -->|"Manage Hotel Operations"| HMS
     E -->|"Manage Assigned Tasks"| HMS
 
-    HMS <-->|"Store & Retrieve Data"| DB
-    HMS -->|"Authenticate Users"| AUTH
-    HMS -->|"Send Notifications"| NOTIF
+    HMS <--> DB
+    HMS --> AUTH
+    HMS --> NOTIF
 ```
