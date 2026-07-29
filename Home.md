@@ -1,4 +1,4 @@
 Welcome to the Hotel Lindomar wiki:
 
-* [Weekly meetings]()
-* [Sprint 0]()
+* [Weekly](Weekly)
+* [Sprint 0](Sprint-0)
