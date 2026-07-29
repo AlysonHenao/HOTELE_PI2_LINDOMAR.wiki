@@ -3,85 +3,29 @@
 ## Section 1. Project Overview
 
 ### Problem Description and Software Solution
-**Problem Description:**
-Nowadays, digital transformation has led customers to expect fast, secure, and convenient ways to book hotel accommodations. However, many small and medium-sized hotels still manage reservations through phone calls, emails, messaging applications, or manual records. These methods make it difficult to keep track of room availability, increase the risk of booking errors, and reduce operational efficiency.
+#### Problem Description
+Hotel Lindomar currently lacks an integrated platform to manage reservations, room availability, and internal hotel operations. Most of these processes depend on manual procedures or disconnected tools, making it difficult to keep information updated and increasing the possibility of operational errors. Guests do not have an online platform where they can easily browse available rooms, compare room features, or complete reservations according to their preferences. Likewise, administrators need a centralized system to oversee hotel operations, while employees require a structured way to receive and manage daily tasks such as maintenance requests. These limitations affect both customer satisfaction and operational efficiency by increasing response times, reducing information accuracy, and making communication between staff members more difficult.
 
-Hotel Lindomar faces the need to modernize its reservation and management processes by implementing a centralized digital platform. Currently, room availability, reservation management, maintenance requests, and communication between administrators and employees are handled through disconnected processes, making daily operations more time-consuming and prone to human error.
-
-The main problems identified include:
-
-- Difficulty in monitoring room availability in real time.
-- Risk of duplicate reservations and occupancy inconsistencies.
-- Manual processes for updating room information, prices, and services.
-- Lack of an online platform where guests can independently search and book rooms.
-- Absence of a structured system to manage maintenance and repair requests.
-- Inefficient communication between administrators and hotel employees.
-- No role-based access control, allowing users to potentially access information or functionalities beyond their responsibilities.
-
-These challenges negatively impact both customer satisfaction and the hotel's internal operations, resulting in delays, administrative errors, inefficient communication, and lower service quality.
+#### Software Solution
+The proposed solution is the development of *Lindomar Hotel Management System*, a web-based application that centralizes reservation management and hotel operations into a single platform. The system will provide a secure and intuitive environment where each user interacts according to their assigned role through a *Role-Based Access Control (RBAC)* model. Three user roles are defined:
 
 
-**Software Solution:**
-To address these challenges, a web-based Hotel Management System will be developed for Hotel Lindomar. The application will centralize reservation management, hotel administration, and operational processes within a single platform that is accessible from any device with an internet connection.
+* **Guest:** Guests will be able to register, log into the platform, browse available rooms, and make reservations according to their preferences. The reservation process will allow users to filter rooms by different characteristics, including room type, balcony availability, pet-friendly options, capacity, price, and additional services. They will also be able to review, modify, or cancel their reservations when permitted.
+* **Administrator:** Administrators will manage the hotel's daily operations through a dedicated dashboard. They will control room availability, manage reservations, update room information, assign maintenance tasks, monitor occupancy, and manage employee accounts and permissions.
+* **Employee:** Employees will access operational functionalities only. They will receive notifications from administrators, review assigned maintenance or repair tasks, update the progress of each activity, and report when tasks have been completed.
 
-The system will feature an intuitive interface and implement Role-Based Access Control (RBAC), ensuring that every user can only access the functionalities corresponding to their assigned role. This approach improves security, simplifies system administration, and enhances the overall user experience.
 
-_Guest_
+#### Role-Based Access Control
 
-Guests will be able to create an account and log in to access the reservation system. The platform will allow them to:
+To ensure information security and proper system management, the application will implement a Role-Based Access Control (RBAC) model.
 
-- Check room availability in real time.
-- Search for rooms using filters such as:
-  - Single room.
-  - Double room.
-  - Room with a balcony.
-  - Room without a balcony.
-  - Pet-friendly rooms.
-  - Number of guests.
-  - Price range.
-  - Included services and amenities.
-- View detailed room information, including descriptions, images, pricing, and available services.
-- Make reservations securely.
-- View their reservation history.
-- Modify or cancel reservations according to the hotel's policies.
-- Manage their personal profile information.
+- *Guests* will only have access to their personal profile and reservation-related functionalities.
+- *Employees* will access operational tasks and maintenance requests assigned by administrators.
+- *Administrators* will have complete access to hotel management features, including reservations, room management, employee administration, maintenance requests, and system monitoring.
 
-_Administrator_
+This permission structure ensures secure access to information, prevents unauthorized actions, and improves the organization's daily workflow.
 
-Administrators will have full access to the system and will be responsible for managing the hotel's daily operations. Their responsibilities include:
-
-- Managing hotel rooms.
-- Creating, editing, and removing room information.
-- Updating room prices, features, and services.
-- Controlling room availability.
-- Managing all customer reservations.
-- Approving, modifying, or canceling reservations when necessary.
-- Creating maintenance and repair requests for hotel facilities and rooms.
-- Assigning maintenance tasks to employees.
-- Sending notifications regarding pending tasks.
-- Managing employee accounts and permissions.
-- Monitoring occupancy, reservations, and room status through administrative reports.
-
-_Employee_
-
-Employees will only have access to the functionalities required to perform their operational duties. Their responsibilities include:
-
-- Receiving notifications sent by administrators.
-- Viewing assigned tasks.
-- Accessing maintenance and repair requests.
-- Updating the status of assigned tasks (Pending, In Progress, or Completed).
-- Adding comments or observations about completed work.
-- Accessing only the information necessary to perform their responsibilities.
-
-**Role-Based Access Control**
-
-The application will implement a Role-Based Access Control (RBAC) model to ensure security and proper information management.
-
-- _Guest:_ Access only to profile management and reservation-related features.
-- _Employee:_ Access only to assigned operational tasks and administrator notifications.
-- _Administrator:_ Full access to all management and administrative functionalities.
-
-This separation of permissions prevents unauthorized modifications, improves system security, and ensures that each user interacts only with the features required for their responsibilities.
+---
 
 ### Project Members and Roles
 | Team Member | Primary Role | Secondary Role | Responsibilities | Email |
@@ -91,6 +35,8 @@ This separation of permissions prevents unauthorized modifications, improves sys
 | Julián Jiménez | Software Developer | — | Implement the system's functionalities, develop both the frontend and backend according to the project plan, fix bugs, and participate in the integration of the software components. | jjimenezg3@eafit.edu.co |
 | José Luis Restrepo | Software Developer | Software Architect (when required) | Develop the system's functionalities and collaborate on the software architecture design by defining the technical structure, technologies, and development best practices. | jlrestrepot@eafit.edu.co |
 | Fabiola Valencia | UX/UI Designer | Tester | Design intuitive, user-centered interfaces, create prototypes, validate the user experience, and perform functionality and usability testing to ensure the quality of the final product. | fvalenciab@eafit.edu.co |
+
+---
 
 ### Target Audience and Context
 
