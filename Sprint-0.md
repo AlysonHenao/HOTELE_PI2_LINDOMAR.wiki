@@ -68,7 +68,73 @@ HMS --> NOTIF
 
 ### Interaction Process Description
 
-### Glossary of Terms
+# Process Description of User Interaction
+
+The **Lindomar Hotel Management System** is designed for three types of users: **Guests**, **Administrators**, and **Employees**. Each user interacts with the system according to the permissions assigned through the **Role-Based Access Control (RBAC)** model.
+
+## Guest Interaction
+
+1. The guest accesses the hotel website.
+2. If the guest does not have an account, they register; otherwise, they log in.
+3. The system authenticates the guest and grants access to guest functionalities.
+4. The guest browses the available rooms.
+5. The guest can filter rooms by:
+   - Room type
+   - Price
+   - Capacity
+   - Balcony availability
+   - Pet-friendly option
+   - Additional services
+6. The guest selects a room and proceeds with the reservation.
+7. The system verifies the room's availability for the selected dates.
+8. If the room is available, the reservation is confirmed and stored in the database.
+9. The guest can later review, modify, or cancel reservations when hotel policies allow.
+
+---
+
+## Administrator Interaction
+
+1. The administrator logs into the system.
+2. The system authenticates the administrator and displays the administrative dashboard.
+3. The administrator manages room information, including creating, updating, deleting, and changing room availability.
+4. The administrator manages guest reservations.
+5. The administrator assigns maintenance or repair tasks to employees.
+6. The administrator monitors room occupancy and hotel operations.
+7. The administrator manages employee accounts and their permissions.
+8. The system saves all changes and notifies employees whenever a new task is assigned.
+
+---
+
+## Employee Interaction
+
+1. The employee logs into the system.
+2. The system authenticates the employee and displays the assigned tasks.
+3. The employee reviews maintenance or repair requests.
+4. The employee updates the status of each task (Pending, In Progress, or Completed).
+5. The system records the progress and notifies the administrator of any updates.
+
+---
+
+# Glossary of Terms
+
+| Term | Definition |
+|------|------------|
+| **RBAC (Role-Based Access Control)** | A security model that restricts system access based on the user's assigned role. |
+| **Guest** | A user who accesses the platform to browse rooms and make reservations. |
+| **Administrator** | A user responsible for managing hotel operations, including rooms, reservations, employees, and maintenance tasks. |
+| **Employee** | A user responsible for completing operational and maintenance tasks assigned by administrators. |
+| **Reservation** | A booking made by a guest for a specific room during a selected period. |
+| **Room Availability** | The current status indicating whether a room can be reserved for a given period. |
+| **Room** | A hotel accommodation that can be reserved by guests. Each room has attributes such as capacity, price, and available amenities. |
+| **Maintenance Task** | A repair or maintenance activity assigned by an administrator to an employee. |
+| **Dashboard** | The administrative interface used to monitor and manage hotel operations. |
+| **Authentication** | The process of verifying a user's identity before granting access to the system. |
+| **Authorization** | The process of determining which actions a user is allowed to perform based on their assigned role. |
+| **Occupancy** | The current status of hotel rooms, such as occupied, available, or reserved. |
+| **Notification** | A system-generated message informing users about task assignments, updates, or reservation changes. |
+| **Room Filters** | Search options that allow guests to find rooms based on their preferences, such as price, capacity, or amenities. |
+| **User Account** | A personal profile containing the user's information and login credentials. |
+
 
 ## Section 2. Needs Assessment
 
