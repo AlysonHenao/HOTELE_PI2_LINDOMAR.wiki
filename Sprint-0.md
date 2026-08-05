@@ -141,6 +141,10 @@ The Lindomar Hotel Management System is designed for three types of users: Guest
 
 ### Functional Requirements
 
+<img height="800" src="https://github.com/user-attachments/assets/99d4ae16-dada-4e77-b97f-8cf75a67e9fe"/>
+<img height="800" alt="WhatsApp Image 2026-08-05 at 12 23 31 (2)" src="https://github.com/user-attachments/assets/4b96d45a-d032-40f6-aeec-a094edfeac59" />
+
+
 ### Competitive Analysis
 
 | Application | Company | Cost | How Lindomar Differs |
