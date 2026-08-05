@@ -156,11 +156,98 @@ The Lindomar Hotel Management System is designed for three types of users: Guest
 
 ## System Dimensions and Non-Functional Requirements
 
+Lindomar is a small/medium-sized hotel, so the expected system dimensions are deliberately modest. This is a design decision, not a limitation: it justifies keeping the architecture simple and the operating cost low.
+
+| Dimension | Estimate |
+|---|---|
+| Rooms | ~20–40 |
+| Concurrent employees | 5–15 |
+| Administrators | 1–3 |
+| Registered guests | Hundreds, with gradual growth |
+| Concurrent users at peak hours | < 50 |
+| Expected response time | < 2 s per page · < 500 ms per simple CRUD operation |
+| Availability | High during hotel service hours; no mission-critical 24/7 guarantee required |
+
+**Additional non-functional requirements:**
+
+- **Security:** the current prototype stores passwords in plain text and does not verify role permissions on the server side (it only hides options in the frontend menu). This is acceptable for a demo, **but it is a critical requirement to solve before any real use** (see [HU-22](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/22) and [HU-24](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/24)).
+- **Usability:** simple wording, clear iconography and short forms, designed for an administrator without technical experience. This principle is already applied consistently across the prototype.
+- **Accessibility:** pending formal evaluation (color contrast, keyboard navigation, font sizes); a review with the UX/UI team is recommended for an upcoming sprint.
+- **Maintainability:** a simple three-layer architecture (frontend / API / database), with no microservices or message queues, matching the size of both the team and the hotel.
+- **Operating cost:** the solution runs with `docker compose up` and can be self-hosted on a small server or a low-cost VPS, with no dependency on expensive cloud services.
+
 ## Domain Modeling
 
 ## Component Description
 
+A component is a modular part that performs a specific function within the system and interacts with other components through interfaces. The following table lists the components and subsystems of the architecture, together with the technology used to implement each one:
+
+| Component | Technology | Responsibility |
+|---|---|---|
+| **Web Frontend** | React 18 + Vite, `lucide-react` icons | Single-page application (SPA) containing the three experiences (guest, employee, administrator); consumes the backend REST API |
+| **Web server / proxy** | Nginx | Serves the compiled static frontend files and forwards `/api/*` requests to the backend |
+| **Backend API** | Java 21 + Spring Boot 3.3.2 (Spring Web, Spring Data JPA) | Exposes the REST endpoints (`/api/...`), holds the business logic (availability filters, balance calculation, cleaning-staff estimation, information assistant) and data access through JPA |
+| **Database** | PostgreSQL 16 | Persistent storage for every domain entity, with sample data loaded by `SeedData` |
+| **Orchestration** | Docker Compose | Starts and connects the three services (`postgres`, `backend`, `frontend`) on a single network with one command |
+
+The **Backend API** is internally organised into functional modules, each backed by its own JPA repository:
+
+| Module | Main endpoints | Repository |
+|---|---|---|
+| Authentication and Accounts | `/api/auth/login`, `/api/users` | `UserRepository` |
+| Rooms and Availability | `/api/rooms`, `/api/rooms/all` | `RoomRepository` |
+| Reservations | `/api/reservations` | `ReservationRepository` |
+| Service Requests | `/api/requests` | `RequestRepository` |
+| Staff Tasks | `/api/tasks` | `TaskRepository` |
+| Finance | `/api/finance` | `FinanceRepository` |
+| Indicators and Assistant | `/api/dashboard`, `/api/assistant` | *(reads from the repositories above)* |
+
+This is a **three-layer architecture** (presentation / business logic / data), intentionally simple and consistent with the principle of not over-engineering the solution for a hotel of this size.
+
 ## System Component Diagram
+
+![Lindomar system component diagram](https://raw.githubusercontent.com/wiki/jose1uis/HOTELE_PI2_LINDOMAR/component-diagram.png)
+
+The diagram uses the UML *lollipop* notation: the **solid line** connects a component to the interface it **provides**, and the **dashed line** shows which component **requires** it.
+
+| Subsystem | Components | Provided interfaces |
+|---|---|---|
+| **Guest Portal** | Room Search · Reservations · Service Request | *Manage Reservations* |
+| **Administration** | Rooms · Finance · Accounts | *Browse Rooms* · *Record Transactions* |
+| **Hotel Operations** | Request Inbox · Staff Tasks | *Handle Requests* · *Manage Tasks* |
+
+Two dependencies are worth highlighting because they correspond to the gaps closed in the `PROTOTIPO_2` branch:
+
+- *Service Request* → **Handle Requests**: the guest's request now reaches the staff inbox ([HU-17](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/17)).
+- *Reservations* → **Record Transactions**: a confirmed reservation automatically generates the income entry in the balance ([HU-14](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/14)).
+
+### Deployment View
+
+How those subsystems map onto the project's actual infrastructure:
+
+```mermaid
+flowchart TB
+    subgraph Client
+        B["User's browser<br/>(guest / employee / administrator)"]
+    end
+
+    subgraph "Docker Compose — internal network"
+        F["Frontend<br/>Nginx + React (static build)<br/>port 3000→80"]
+        API["Backend API<br/>Spring Boot (Java 21)<br/>port 8080"]
+        DB[("PostgreSQL 16<br/>persistent volume")]
+    end
+
+    B -->|"HTTP :3000"| F
+    F -->|"proxy_pass /api/*"| API
+    API -->|"JPA / JDBC"| DB
+```
+
+**Design rationale:** a monolithic three-layer architecture contained in Docker Compose was chosen because:
+
+1. The size of the hotel (see dimensions above) does not justify microservices or distributed infrastructure.
+2. Nginx as a *reverse proxy* serves the frontend and routes the API under the same origin, avoiding extra CORS configuration in production.
+3. PostgreSQL is a robust, free relational database, well suited to a domain model with clearly defined and related entities.
+4. The whole system is deployed with a single command (`docker compose up`), which matters because the hotel administrator has no technical background.
 
 # Mockups
 
