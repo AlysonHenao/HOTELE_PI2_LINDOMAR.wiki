@@ -184,7 +184,66 @@ Once the requirements had been identified and prioritized, the development effor
 
 # Architectural Design
 
-## Scope
+# Scope: MVP vs. Full Solution — LINDOMAR
+
+## 1. What the current MVP is (PROTOTIPO_2)
+
+A functional hotel management prototype with three roles (guest, employee,
+administrator), built to **validate the business flow and user experience**,
+not to run in production.
+
+### 1.1 Features included in the MVP
+
+| Module | MVP scope |
+|---|---|
+| **Authentication** | Login and guest registration. Plain-text passwords, no tokens, no session expiration. |
+| **Guest** | Account registration, room search/filters, floor-by-floor availability map, create/cancel reservations, room service requests, FAQ assistant (keyword-based, not real AI). |
+| **Employee** | Inbox of assigned tasks with status updates, inbox of guest requests to resolve. |
+| **Administrator** | Room CRUD, reservation and request management, user management, task assignment, basic operational indicators, manual financial entries, scheduled expense reminders. |
+| **Data** | PostgreSQL with seed data (`SeedData`), persisted via a Docker volume. |
+| **Deployment** | `docker compose up` (frontend + backend + DB), no separate environments (dev/stage/prod). |
+
+### 1.2 Explicit MVP limitations
+
+- No Spring Security: no server-side permission enforcement (any client could call any endpoint).
+- Passwords are unencrypted, no hashing (BCrypt, etc.).
+- No real JWT/session handling: the role is managed on the client side.
+- Minimal or missing strict business validations (reservation overlaps, real-time availability at booking time, capacity limits, etc.).
+- No real payments (the "balance" is a manual bookkeeping record, not a payment gateway).
+- No notifications (email/SMS/push) for reservations, requests, or reminders.
+- No audit trail/logs for administrative actions.
+- No automated testing (unit/integration/E2E).
+- Single hotel/property; no multi-tenant support.
+- The information assistant is a keyword-based rules engine, not a real conversational assistant.
+
+---
+
+## 2. What the Full Solution would add
+
+| Area | Full solution |
+|---|---|
+| **Security** | Spring Security + JWT/OAuth2, password hashing (BCrypt/Argon2), server-side role-based access control (`@PreAuthorize`), session expiration/refresh, CSRF/XSS protection, rate limiting. |
+| **Payments** | Real payment gateway integration (Stripe, PayU, Wompi, etc.), automatic reconciliation, electronic invoicing. |
+| **Reservations** | Real-time availability engine with overlap locking, dynamic seasonal pricing, controlled overbooking, configurable cancellation policies. |
+| **Notifications** | Email/SMS/push for confirmations, check-in/out reminders, task and request alerts, WhatsApp Business integration if applicable. |
+| **Operations** | Housekeeping module with per-room checklists, preventive maintenance, inventory/supplies management, staff shift scheduling. |
+| **Finance** | Full accounting (accounts receivable/payable), tax reporting, integration with external accounting systems, bank reconciliation. |
+| **Analytics** | Dashboard with historical metrics (occupancy, RevPAR, ADR), exportable reports, forecasting. |
+| **Multi-property** | Multi-tenant / multi-property support with independent configuration per property. |
+| **External integrations** | Channel manager (Booking.com, Expedia, Airbnb), third-party PMS, CRM. |
+| **Quality** | Automated test suite (unit, integration, E2E), CI/CD, monitoring and logging (observability), separate environments (dev/stage/prod). |
+| **Assistant** | Real conversational assistant (LLM) with guest and reservation context, not just keyword rules. |
+| **Accessibility & scalability** | WCAG compliance, scalable architecture (queues, caching, load balancing), automated backups and disaster recovery plan. |
+
+---
+
+## 3. Summary of the cut line
+
+The MVP covers the **end-to-end functional flow** (guest books → employee
+handles → administrator manages) with real, persisted data, but **it is not
+secure or production-ready**. The full solution adds the security, payments,
+external integrations, scalability, and operational quality layers a real
+hotel needs to run in production.
 
 ## System Dimensions and Non-Functional Requirements
 
