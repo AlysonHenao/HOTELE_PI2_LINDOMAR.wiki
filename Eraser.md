@@ -364,94 +364,40 @@ Es una arquitectura de **tres capas** (presentación / lógica de negocio / dato
 
 ## Diagrama de componentes del sistema
 
+![Diagrama de componentes del sistema Lindomar](https://raw.githubusercontent.com/wiki/jose1uis/HOTELE_PI2_LINDOMAR/component-diagram.png)
+
+El diagrama usa la notación *lollipop* de UML: la **línea continua** une un componente con la interfaz que **provee**, y la **línea punteada** indica qué componente la **requiere**.
+
+| Subsistema | Componentes | Interfaces que provee |
+|---|---|---|
+| **Guest Portal** | Room Search · Reservations · Service Request | *Manage Reservations* |
+| **Administration** | Rooms · Finance · Accounts | *Browse Rooms* · *Record Transactions* |
+| **Hotel Operations** | Request Inbox · Staff Tasks | *Handle Requests* · *Manage Tasks* |
+
+Dos dependencias merecen atención porque corresponden a las brechas cerradas en la rama `PROTOTIPO_2`:
+
+- *Service Request* → **Handle Requests**: la solicitud del huésped ya llega a la bandeja del personal ([HU-17](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/17)).
+- *Reservations* → **Record Transactions**: la reserva confirmada genera automáticamente el ingreso en el balance ([HU-14](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/14)).
+
+### Vista de despliegue
+
+Cómo se materializan esos subsistemas sobre la infraestructura real del proyecto:
+
 ```mermaid
 flowchart TB
+    subgraph Cliente
+        B["Navegador del usuario<br/>(huésped / empleado / administrador)"]
+    end
 
-%% ============ CAPA 1: EXPERIENCIAS (consumen) ============
-subgraph HUESPED["Portal del Huésped"]
-  BUSQ["Búsqueda y Mapa<br/>de Habitaciones"]
-  MRES["Mis Reservas"]
-  SOLI["Solicitar Atención"]
-  ASIS["Asistente"]
-end
+    subgraph "Docker Compose — red interna"
+        F["Frontend<br/>Nginx + React (build estático)<br/>puerto 3000→80"]
+        API["Backend API<br/>Spring Boot (Java 21)<br/>puerto 8080"]
+        DB[("PostgreSQL 16<br/>volumen persistente")]
+    end
 
-subgraph PERSONAL["Escritorio del Personal"]
-  MTAR["Mis Tareas"]
-  BAND["Bandeja de<br/>Solicitudes"]
-end
-
-subgraph PANEL["Panel Administrativo"]
-  GHAB["Habitaciones"]
-  GRES["Reservas"]
-  GTAR["Asignar Tareas"]
-  GFIN["Finanzas y<br/>Recordatorios"]
-end
-
-%% ============ CAPA 2: INTERFACES PROVISTAS ============
-IHAB(("Consultar<br/>habitaciones"))
-IRES(("Gestionar<br/>reservas"))
-ISOL(("Atender<br/>solicitudes"))
-ITAR(("Gestionar<br/>tareas"))
-IFIN(("Registrar<br/>movimientos"))
-IINF(("Consultar<br/>información"))
-
-%% ---- Quién REQUIERE cada interfaz (punteada) ----
-BUSQ -.-> IHAB
-GHAB -.-> IHAB
-MRES -.-> IRES
-GRES -.-> IRES
-SOLI -. "HU-17" .-> ISOL
-BAND -. "HU-17" .-> ISOL
-MTAR -.-> ITAR
-GTAR -.-> ITAR
-GFIN -.-> IFIN
-ASIS -.-> IINF
-
-%% ============ CAPA 3: SERVICIOS DE NEGOCIO ============
-subgraph SERVICIOS["Servicios de Negocio · Spring Boot"]
-  SHAB["Habitaciones y<br/>Disponibilidad"]
-  SRES["Reservas"]
-  SSOL["Solicitudes<br/>de Atención"]
-  STAR["Tareas del<br/>Personal"]
-  SFIN["Finanzas y<br/>Recordatorios"]
-  SINF["Asistente<br/>de Información"]
-end
-
-%% ---- Quién PROVEE cada interfaz (continua) ----
-IHAB --- SHAB
-IRES --- SRES
-ISOL --- SSOL
-ITAR --- STAR
-IFIN --- SFIN
-IINF --- SINF
-
-%% ---- Dependencia interna: la reserva genera el ingreso ----
-SRES -. "HU-14: ingreso automático" .-> SFIN
-
-%% ============ CAPA 4: PERSISTENCIA ============
-DB[("PostgreSQL 16")]
-SHAB --> DB
-SRES --> DB
-SSOL --> DB
-STAR --> DB
-SFIN --> DB
-SINF --> DB
-
-%% ============ ESTILOS ============
-classDef comp fill:#ffffff,stroke:#5b6b68,stroke-width:1px,color:#0b1f1d
-classDef iface fill:#f6ebd4,stroke:#a87f32,stroke-width:1.5px,color:#5e4a20
-classDef svc fill:#ffffff,stroke:#155e56,stroke-width:1px,color:#0a2e2a
-classDef datos fill:#dcf0ec,stroke:#155e56,stroke-width:2px,color:#0a2e2a
-
-class BUSQ,MRES,SOLI,ASIS,MTAR,BAND,GHAB,GRES,GTAR,GFIN comp
-class IHAB,IRES,ISOL,ITAR,IFIN,IINF iface
-class SHAB,SRES,SSOL,STAR,SFIN,SINF svc
-class DB datos
-
-style HUESPED   fill:#eff9f7,stroke:#2a9d8f,stroke-width:2px,color:#0a2e2a
-style PERSONAL  fill:#fdf0ec,stroke:#e76f51,stroke-width:2px,color:#7a3623
-style PANEL     fill:#eef3fb,stroke:#3d6c9b,stroke-width:2px,color:#1e3a5c
-style SERVICIOS fill:#f8f4ec,stroke:#a87f32,stroke-width:2px,color:#5e4a20
+    B -->|"HTTP :3000"| F
+    F -->|"proxy_pass /api/*"| API
+    API -->|"JPA / JDBC"| DB
 ```
 
 
