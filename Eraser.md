@@ -1,115 +1,138 @@
-# Eraser — Funcionalidades, Requisitos, Backlog y Arquitectura
-
-> **Nota de contexto:** Esta página complementa la [Definición del Producto](Sprint-0) del Sprint 0 con: funcionalidades diferenciales, requisitos funcionales, análisis de competencia, story mapping, backlog, planeación del Sprint 1 y diseño de arquitectura. **Actualización importante:** al revisar el código del repositorio (`/backend`, `/frontend`), se confirmó que la mayoría de las funcionalidades descritas abajo **ya están implementadas** en el prototipo funcional, no son solo una propuesta. El estado real de cada una (verificado en código) se indica explícitamente.
+> **Nota:** Esta página sigue el orden exacto del *Documento maestro — Sprint 0* (Proyecto Integrador 2): **Definición del Producto → Diseño de la Arquitectura → Diseño de Interfaces**. Los puntos ya cubiertos en [Sprint 0](Sprint-0) se reescriben aquí para que esta página quede completa y autocontenida, sin modificar esa página. **Verificación importante:** varias funcionalidades descritas aquí **ya están implementadas** en el prototipo funcional del repositorio (`/backend`, `/frontend` — `docker compose up --build`), confirmado revisando el código fuente directamente. El estado real de cada una se marca explícitamente: ✅ implementado · ⚠️ parcial · ❌ pendiente.
 >
 > **Última actualización:** 05-08-2026
 
 ---
 
-## Principios de diseño que guían estas funcionalidades
+# Definición del Producto
 
-1. **Escala reducida:** Lindomar es un hotel de tamaño pequeño/mediano. El sistema **no requiere** una infraestructura compleja (microservicios, colas de mensajería, clústeres, etc.). Se debe priorizar una arquitectura simple, mantenible y de bajo costo operativo.
-2. **Usabilidad para un administrador no técnico:** El administrador del hotel no tiene conocimientos avanzados de tecnología. Todas las pantallas e interacciones —especialmente el dashboard administrativo— deben ser intuitivas, con lenguaje claro y mínima curva de aprendizaje.
-3. **Experiencia del huésped como prioridad:** Varias funcionalidades están pensadas para reducir fricción y tiempos de espera del huésped (atención en habitación, checkout más rápido), reforzando la propuesta de valor frente a la competencia.
+## Sección 1. Generalidades del Proyecto
 
----
+### Descripción del problema y su solución software
 
-## Funcionalidades diferenciales incorporadas a la solución
+**Problema:** Hotel Lindomar actualmente no cuenta con una plataforma integrada para gestionar reservas, disponibilidad de habitaciones y operaciones internas del hotel. La mayoría de estos procesos dependen de procedimientos manuales o herramientas desconectadas, lo que dificulta mantener la información actualizada y aumenta la posibilidad de errores operativos. Los huéspedes no cuentan con una plataforma en línea donde puedan explorar fácilmente las habitaciones disponibles, comparar características o completar reservas según sus preferencias. Los administradores necesitan un sistema centralizado para supervisar las operaciones del hotel, mientras que los empleados requieren una forma estructurada de recibir y gestionar tareas diarias como solicitudes de mantenimiento. Estas limitaciones afectan tanto la satisfacción del cliente como la eficiencia operativa, aumentando tiempos de respuesta, reduciendo la precisión de la información y dificultando la comunicación entre el personal.
 
-### 1. Balance financiero (Gestión financiera)
+**Solución de software:** la solución propuesta es *Lindomar Hotel Management System*, una aplicación web que centraliza la gestión de reservas y las operaciones del hotel en una sola plataforma, con un entorno seguro e intuitivo donde cada usuario interactúa según su rol mediante un modelo de **Control de Acceso Basado en Roles (RBAC)**. Se definen tres roles:
 
-**Rol principal:** Administrador
-**Estado:** ⚠️ Implementado parcialmente — el balance (ingresos − gastos) se calcula y muestra correctamente en el dashboard, pero hoy el ingreso debe registrarse manualmente; no se genera solo al confirmar una reserva pagada. Ver [HU-14](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/14).
+- **Huésped:** se registra, inicia sesión, explora habitaciones disponibles y reserva según sus preferencias, filtrando por tipo, balcón, opción pet-friendly, capacidad, precio y servicios adicionales. Puede revisar, modificar o cancelar sus reservas cuando esté permitido.
+- **Administrador:** gestiona la operación diaria del hotel desde un dashboard dedicado: disponibilidad de habitaciones, reservas, información de habitaciones, asignación de tareas de mantenimiento, ocupación, y cuentas/permisos de empleados.
+- **Empleado:** acceso únicamente a funcionalidades operativas: recibe notificaciones, revisa tareas de mantenimiento o reparación asignadas, actualiza el progreso y reporta cuando finaliza.
 
-Cada vez que una reserva se paga, el monto se suma automáticamente al balance del hotel. Cuando se registra un gasto (mantenimiento, insumos, nómina, etc.), el sistema lo resta del balance. De esta forma el administrador tiene, en todo momento, una visión clara y actualizada de la salud financiera del hotel sin necesidad de hojas de cálculo externas.
+Adicionalmente, hoy la solución ya incorpora **funcionalidades diferenciales** orientadas a la experiencia del huésped y a la simplicidad operativa de un hotel pequeño:
+
+| # | Funcionalidad | Rol principal | Estado en el prototipo |
+|---|---|---|---|
+| 1 | **Balance financiero** — cada reserva pagada suma al balance, cada gasto registrado resta | Administrador | ⚠️ Parcial — el balance se calcula bien, pero el ingreso aún debe registrarse manualmente ([HU-14](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/14)) |
+| 2 | **Botón de atención a la habitación** — solicitar ayuda del personal con una observación opcional | Huésped → Empleado | ⚠️ Parcial — el huésped ya puede enviarla, pero el personal aún no tiene pantalla para atenderla ([HU-17](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/17)) |
+| 3 | **Asistente de información del hotel** — resuelve preguntas básicas (horarios, wifi, mascotas, piscina, check-in/out) | Huésped | ✅ Implementado (motor de reglas por palabra clave, no IA generativa todavía) |
+| 4 | **Estimación de personal de aseo** según ocupación, para agilizar el checkout | Administrador | ✅ Implementado (fórmula simple sobre ocupación y reservas activas) |
+| 5 | **Mapa de habitaciones tipo cine** — vista visual del estado de cada habitación | Administrador / Empleado | ✅ Implementado |
+| 6 | **Recordatorios programados de gastos necesarios** (insumos, mantenimiento, facturas) | Administrador | ❌ Pendiente ([HU-15](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/15)) |
 
 ```mermaid
 flowchart LR
     R["Reserva pagada"] -->|"+ monto"| B(("Balance del Hotel"))
     G["Gasto registrado"] -->|"− monto"| B
-    B --> D["Dashboard del Administrador"]
+    H["Huésped presiona<br/>botón de atención"] --> N["Solicitud + observación<br/>(opcional)"] --> P["Personal atiende<br/>y actualiza estado"]
 ```
 
-**Por qué importa:** le da al administrador —que no es experto en finanzas ni en tecnología— una sola cifra confiable y siempre actualizada, sin procesos manuales propensos a error.
+**Por qué importan:** estas funcionalidades son el diferenciador central de Lindomar frente a los PMS genéricos del mercado (ver *Análisis de la competencia* más abajo) — dan control financiero sin procesos manuales, reducen la fricción del huésped durante la estadía, y mantienen el sistema simple para un administrador sin experiencia técnica en un hotel de tamaño pequeño/mediano (no se requiere infraestructura compleja tipo microservicios).
 
----
+**Control de Acceso Basado en Roles (RBAC):** para garantizar la seguridad de la información, la aplicación implementa un modelo RBAC:
+- Los **Huéspedes** solo acceden a su perfil y a las funcionalidades de reserva.
+- Los **Empleados** acceden a tareas operativas y solicitudes asignadas por administradores.
+- Los **Administradores** tienen acceso completo a la gestión hotelera.
 
-### 2. Botón de atención a la habitación
+### Personas y roles del proyecto
 
-**Rol principal:** Huésped → Empleado
-**Estado:** ⚠️ Implementado parcialmente — el huésped ya puede enviar la solicitud con observación y ver su propio estado, pero ningún rol de staff tiene todavía una pantalla para verla y resolverla. Ver [HU-17](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/17).
+| Integrante | Rol principal | Rol secundario | Responsabilidades | Correo |
+|---|---|---|---|---|
+| Alyson Henao | Scrum Master | Arquitecta de software (si se requiere) | Liderar la metodología Scrum, planear y facilitar reuniones del equipo, remover impedimentos, monitorear el avance del proyecto y apoyar la definición de la arquitectura cuando sea necesario. | adhenaof@eafit.edu.co |
+| Emily Cardona | Diseñadora UX/UI | Tester | Diseñar la experiencia y la interfaz de usuario, crear prototipos, validar la usabilidad de la plataforma y participar en pruebas funcionales. | ecardonac2@eafit.edu.co |
+| Julián Jiménez | Desarrollador de software | — | Implementar las funcionalidades del sistema, desarrollar frontend y backend según el plan del proyecto, corregir errores y participar en la integración de componentes. | jjimenezg3@eafit.edu.co |
+| José Luis Restrepo | Desarrollador de software | Arquitecto de software (si se requiere) | Desarrollar las funcionalidades del sistema y colaborar en el diseño de la arquitectura definiendo la estructura técnica, tecnologías y buenas prácticas. | jlrestrepot@eafit.edu.co |
+| Fabiola Valencia | Diseñadora UX/UI | Tester | Diseñar interfaces intuitivas centradas en el usuario, crear prototipos, validar la experiencia de usuario y realizar pruebas de funcionalidad y usabilidad. | fvalenciab@eafit.edu.co |
 
-Desde la vista del huésped, un botón permite solicitar atención del personal del hotel directamente desde su habitación. Al presionarlo, el huésped puede (opcionalmente) dejar una observación describiendo su necesidad, para que el personal llegue mejor preparado a atenderla.
+### Público objetivo y contexto
 
 ```mermaid
-flowchart LR
-    H["Huésped presiona el botón"] --> O{"¿Deja observación?"}
-    O -->|Sí| N["Solicitud + observación"]
-    O -->|No| N2["Solicitud simple"]
-    N --> P["Notificación al personal"]
-    N2 --> P
-    P --> E["Empleado atiende y actualiza estado"]
+flowchart TB
+subgraph Usuarios
+    G["Huésped"]
+    A["Administrador"]
+    E["Empleado"]
+end
+subgraph Sistema
+    HMS["Lindomar Hotel<br/>Management System"]
+end
+subgraph Servicios_Externos
+    AUTH["Servicio de Autenticación"]
+    NOTIF["Servicio de Notificaciones"]
+end
+G -->|"Explorar habitaciones<br/>Reservar"| HMS
+A -->|"Gestionar operación del hotel"| HMS
+E -->|"Gestionar tareas asignadas"| HMS
+HMS --> AUTH
+HMS --> NOTIF
 ```
 
-**Por qué importa:** es la funcionalidad con mayor impacto directo en la **experiencia del huésped**: reduce la fricción de tener que llamar por teléfono o bajar a recepción, y agiliza la respuesta del personal.
+El sistema está dirigido a tres tipos de personas: **huéspedes** (público general que busca alojamiento y valora una experiencia ágil durante su estadía), **administradores** del hotel (sin perfil técnico, necesitan una herramienta simple para operar el negocio) y **empleados** operativos (personal de aseo/mantenimiento que necesita claridad sobre sus tareas). El sistema interactúa con servicios externos de autenticación y notificaciones.
 
----
+### Descripción del proceso de interacción
 
-### 3. Asistente de IA — Información del hotel
+**Interacción del Huésped**
+1. Accede al sitio web del hotel.
+2. Si no tiene cuenta, se registra; si ya la tiene, inicia sesión.
+3. El sistema lo autentica y habilita las funcionalidades de huésped.
+4. Explora las habitaciones disponibles.
+5. Filtra por tipo, precio, capacidad, balcón, mascotas y servicios adicionales.
+6. Selecciona una habitación y procede con la reserva.
+7. El sistema verifica disponibilidad para las fechas seleccionadas.
+8. Si está disponible, la reserva se confirma y se guarda.
+9. Puede revisar, modificar o cancelar reservas cuando las políticas del hotel lo permitan.
 
-**Rol principal:** Huésped (y opcionalmente Administrador/Empleado)
-**Estado:** ✅ Implementado como motor de reglas por palabra clave (horarios, wifi, mascotas, piscina, check-in/out), no como modelo de lenguaje real todavía — coherente con el alcance simple sugerido para el MVP.
+**Interacción del Administrador**
+1. Inicia sesión.
+2. El sistema lo autentica y muestra el dashboard administrativo.
+3. Gestiona información de habitaciones (crear, actualizar, eliminar, cambiar disponibilidad).
+4. Gestiona las reservas de los huéspedes.
+5. Asigna tareas de mantenimiento o reparación a empleados.
+6. Monitorea la ocupación y la operación del hotel.
+7. Gestiona cuentas y permisos de empleados.
+8. El sistema guarda los cambios y notifica a los empleados cuando se asigna una nueva tarea.
 
-Un agente de IA simple, entrenado con información básica del hotel (horarios, servicios, políticas, preguntas frecuentes), disponible para resolver dudas comunes sin intervención humana. No se plantea como un sistema conversacional complejo, sino como un asistente ligero enfocado en tareas e información básica.
+**Interacción del Empleado**
+1. Inicia sesión.
+2. El sistema lo autentica y muestra las tareas asignadas.
+3. Revisa solicitudes de mantenimiento o reparación.
+4. Actualiza el estado de cada tarea (Pendiente, En progreso o Completada).
+5. El sistema registra el progreso y notifica al administrador.
 
-**Por qué importa:** mejora la experiencia del huésped al dar respuestas inmediatas 24/7, y libera tiempo del personal para tareas que sí requieren atención humana.
+### Glosario de términos
 
----
+| Término | Definición |
+|---|---|
+| **RBAC (Control de Acceso Basado en Roles)** | Modelo de seguridad que restringe el acceso al sistema según el rol asignado al usuario. |
+| **Huésped** | Usuario que accede a la plataforma para explorar habitaciones y hacer reservas. |
+| **Administrador** | Usuario responsable de gestionar la operación del hotel: habitaciones, reservas, empleados y mantenimiento. |
+| **Empleado** | Usuario responsable de completar tareas operativas y de mantenimiento asignadas por administradores. |
+| **Reserva** | Reservación hecha por un huésped sobre una habitación específica durante un período determinado. |
+| **Disponibilidad de habitación** | Estado que indica si una habitación puede reservarse en un período dado. |
+| **Habitación** | Unidad de alojamiento que puede reservarse; tiene atributos como capacidad, precio y servicios. |
+| **Tarea de mantenimiento** | Actividad de reparación o mantenimiento asignada por un administrador a un empleado. |
+| **Dashboard** | Interfaz administrativa usada para monitorear y gestionar la operación del hotel. |
+| **Autenticación** | Proceso de verificar la identidad de un usuario antes de darle acceso al sistema. |
+| **Autorización** | Proceso de determinar qué acciones puede realizar un usuario según su rol. |
+| **Ocupación** | Estado actual de las habitaciones del hotel (ocupada, disponible, reservada). |
+| **Notificación** | Mensaje generado por el sistema informando sobre asignación de tareas, actualizaciones o cambios en reservas. |
+| **Filtros de habitación** | Opciones de búsqueda que permiten al huésped encontrar habitaciones según sus preferencias. |
+| **Cuenta de usuario** | Perfil personal con la información y credenciales de acceso del usuario. |
+| **Balance financiero** | Diferencia entre ingresos (reservas pagadas) y gastos registrados por el administrador. |
+| **Solicitud de atención** | Petición de servicio enviada por un huésped desde su habitación al personal del hotel. |
 
-### 4. Promedio inteligente de personal de aseo
+## Sección 2. Determinación de necesidades
 
-**Rol principal:** Administrador
-**Estado:** ✅ Implementado con una fórmula simple sobre habitaciones ocupadas y reservas activas (se muestra en el dashboard como "Estimación de personal"), tal como se recomendaba para el MVP — sin necesidad de un modelo de machine learning.
-
-El sistema incorpora un modelo estadístico que estima cuánto personal de aseo se necesita según la temporada/época del año (ocupación esperada). Esto permite planear turnos con anticipación, agilizar el proceso de *checkout* (habitaciones listas más rápido) y, en consecuencia, aumentar la capacidad de nuevas reservas.
-
-**Por qué importa:** conecta directamente una decisión operativa (cuánto personal de aseo asignar) con dos objetivos del negocio: velocidad de *checkout* y aumento de reservas.
-
----
-
-### 5. Mapa de habitaciones (vista tipo cine)
-
-**Rol principal:** Administrador / Empleado
-**Estado:** ✅ Implementado — disponible como alternativa de vista ("Mapa") dentro de la búsqueda de habitaciones.
-
-Vista visual de todas las habitaciones del hotel, similar a la selección de asientos en un cine, que muestra de un vistazo el estado de cada habitación (disponible, ocupada, en limpieza, en mantenimiento). Facilita al personal identificar rápidamente disponibilidad sin tener que revisar listas o tablas.
-
-**Por qué importa:** reduce el tiempo de gestión operativa del personal y del administrador, y es coherente con el requisito de que el sistema sea intuitivo para alguien sin conocimientos técnicos.
-
----
-
-### 6. Recordatorios programados de gastos necesarios
-
-**Rol principal:** Administrador
-**Estado:** ❌ Pendiente. Ver [HU-15](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/15).
-
-El sistema enviará recordatorios urgentes sobre acciones que impliquen gastos necesarios para el hotel (por ejemplo: reabastecimiento de insumos, mantenimiento preventivo, pagos de facturas próximas a vencer). Esto ayuda a mantener un buen inventario y evitar atrasos en pagos.
-
-**Por qué importa:** previene interrupciones operativas (falta de insumos, mantenimiento atrasado) que afectarían directamente la experiencia del huésped.
-
----
-
-## Funcionalidades por rol (actualizado)
-
-| Rol | Funcionalidades ya definidas (Sprint 0) | Funcionalidades diferenciales agregadas |
-|---|---|---|
-| **Huésped** | Registro/login, explorar habitaciones, filtrar (tipo, precio, capacidad, balcón, pet-friendly, servicios), reservar, revisar/modificar/cancelar reserva | Botón de atención a la habitación (con observación opcional); Asistente de IA para preguntas frecuentes |
-| **Administrador** | Gestionar disponibilidad y datos de habitaciones, gestionar reservas, asignar tareas de mantenimiento, monitorear ocupación, gestionar cuentas de empleados | Balance financiero (ingresos/gastos); Promedio inteligente de personal de aseo; Mapa de habitaciones tipo cine; Recordatorios de gastos necesarios |
-| **Empleado** | Recibir notificaciones, revisar tareas de mantenimiento, actualizar progreso, reportar finalización | Recibir y atender solicitudes del botón de atención a la habitación; Mapa de habitaciones tipo cine (para ubicar tareas) |
-
----
-
-## Requisitos Funcionales
+### Requisitos Funcionales
 
 > **Nota sobre el proceso de elicitación:** la rúbrica exige documentar qué técnica de elicitación se usó, quién participó y cuándo se realizó, adjuntando evidencias. Esa sesión con el equipo/cliente todavía debe registrarse formalmente — la siguiente tabla queda como plantilla pendiente de diligenciar (no se debe inventar esta evidencia).
 
@@ -143,9 +166,7 @@ A partir de la definición del producto y de una revisión directa del prototipo
 
 *(Se marca como implementado solo lo verificado directamente en el código del prototipo. Esto no reemplaza la sustentación ni pruebas de aceptación formales con el cliente.)*
 
----
-
-## Análisis de Competencia
+### Análisis de la competencia
 
 Se identificaron tres soluciones reales de gestión hotelera (PMS) dirigidas, entre otros públicos, a hoteles pequeños e independientes:
 
@@ -155,15 +176,15 @@ Se identificaron tres soluciones reales de gestión hotelera (PMS) dirigidas, en
 | **Little Hotelier** (SiteMinder) | SiteMinder Ltd. (Australia) | Aprox. €80–150/mes | Diseñado para hoteles pequeños, pero es un PMS + *channel manager* genérico. No incluye funcionalidades para la experiencia del huésped durante la estadía (botón de atención, asistente de información), ni herramientas operativas propias como el mapa de habitaciones tipo cine. |
 | **RoomRaccoon** | RoomRaccoon (Países Bajos) | Cotización por hotel; enfocado en automatización operativa para hoteles pequeños | Fuerte en automatización de *revenue management* y precios dinámicos, pero no ofrece una experiencia interactiva en tiempo real para el huésped, que es un diferenciador central de la propuesta de Lindomar. |
 
-**Ventaja competitiva de Lindomar:** a diferencia de los PMS genéricos del mercado (orientados principalmente a inventario, tarifas y distribución en OTAs), Lindomar centra su diferenciación en la **experiencia del huésped durante la estadía** (botón de atención, asistente de información) y en la **simplicidad operativa para un hotel pequeño con un administrador no técnico** (balance financiero, mapa de habitaciones tipo cine, estimación de personal de aseo) — funcionalidades que hoy no están cubiertas de forma nativa por ninguna de las tres soluciones analizadas.
+**Ventaja competitiva de Lindomar:** a diferencia de los PMS genéricos del mercado (orientados principalmente a inventario, tarifas y distribución en OTAs), Lindomar centra su diferenciación en la **experiencia del huésped durante la estadía** y en la **simplicidad operativa para un hotel pequeño con un administrador no técnico** — funcionalidades que hoy no están cubiertas de forma nativa por ninguna de las tres soluciones analizadas.
 
 *(Nota: precios de referencia pública; se recomienda verificarlos directamente con cada proveedor antes de citarlos en la sustentación, ya que cambian con frecuencia.)*
 
 **Fuentes:** [Hotel Tech Report — Los 10 mejores programas de gestión hotelera de 2026](https://hoteltechreport.com/operations/hotel-management-software) · [Mews — 10 mejores programas de gestión hotelera](https://www.mews.com/es/blog/programas-de-gestion-hotelera) · [Mara Solutions — Mejores PMS para hoteles pequeños](https://www.mara-solutions.com/post/pms-system-for-small-hotels)
 
----
+## Sección 3. User Story Mapping y Backlog del Producto
 
-## Story Mapping
+### Story Mapping
 
 Resumen del *story map* (columnas = actividades del usuario en el orden en que ocurren). Se recomienda pasarlo a una herramienta visual como Miro o Canva para la sustentación, tal como sugiere la rúbrica; esta tabla ya trae la estructura lista para trasladar:
 
@@ -186,9 +207,7 @@ Resumen del *story map* (columnas = actividades del usuario en el orden en que o
 |---|---|---|---|---|---|---|
 | Iniciar sesión ✅ | Dashboard con ocupación, balance, estimación de aseo ✅ | Editar ✅ / Crear y eliminar ⚠️ pendiente | Ver y actualizar estado ✅ | Registrar ingresos/gastos ✅ / Generación automática al reservar ⚠️ pendiente / Recordatorios ⚠️ pendiente | Asignar y priorizar ✅ | Ver equipo ✅ / Editar roles ⚠️ pendiente |
 
----
-
-## Backlog del Producto
+### Backlog
 
 El backlog completo — **24 historias de usuario en 9 épicas** — se gestiona como **GitHub Issues** en este repositorio: **[ver Backlog completo](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues)**. Cada historia está etiquetada con su épica (`epic-*`) y las seleccionadas para el Sprint 1 tienen además la etiqueta [`sprint-1`](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues?q=is%3Aissue+label%3Asprint-1).
 
@@ -205,9 +224,7 @@ El backlog completo — **24 historias de usuario en 9 épicas** — se gestiona
 | Seguridad y Calidad | 3 | `epic-seguridad` |
 | **Total** | **24** | |
 
----
-
-## Sprint 1 Planning
+### Sprint 1 Planning
 
 El prototipo actual ya cubre gran parte del flujo principal (ver columna Estado en Requisitos Funcionales). Por eso, el Sprint 1 se enfoca en **cerrar las brechas funcionales detectadas** y dar los **primeros pasos de seguridad**, priorizando lo que más impacta la experiencia real de huésped/staff:
 
@@ -220,13 +237,13 @@ El prototipo actual ya cubre gran parte del flujo principal (ver columna Estado 
 | [HU-22: Cifrado de contraseñas](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/22) | Incorporar Spring Security + BCrypt · migrar SeedData · reemplazar comparación directa de contraseñas | Ninguna contraseña en texto plano; el login sigue funcionando con cuentas demo | 8 pts | José Luis Restrepo (apoyo: Alyson Henao) |
 | [HU-15: Recordatorios de gastos necesarios](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/15) | Definir tipos de gasto que generan recordatorio · estructura de datos (concepto, fecha límite, estado) · mostrarlos en el dashboard | El administrador puede programar un recordatorio con fecha límite; el dashboard muestra los próximos a vencer | 5 pts | Julián Jiménez |
 
-*Asignación sugerida según el rol principal de cada integrante (ver tabla de equipo en [Sprint 0](Sprint-0)); el equipo debe confirmarla según disponibilidad real. Validación de criterios de aceptación a cargo de Emily Cardona y Fabiola Valencia (pruebas funcionales y de usabilidad); Alyson Henao facilita la ceremonia como Scrum Master.*
+*Asignación sugerida según el rol principal de cada integrante; el equipo debe confirmarla según disponibilidad real. Validación de criterios de aceptación a cargo de Emily Cardona y Fabiola Valencia (pruebas funcionales y de usabilidad); Alyson Henao facilita la ceremonia como Scrum Master.*
 
 ---
 
-## Diseño de Arquitectura
+# Diseño de la Arquitectura
 
-### Alcance
+## Alcance
 
 El MVP de Lindomar ya está materializado como un **prototipo funcional en este repositorio** (`docker compose up --build`), que cubre las tres experiencias definidas (huésped, empleado, administrador).
 
@@ -246,7 +263,7 @@ El MVP de Lindomar ya está materializado como un **prototipo funcional en este 
 - Asistente basado en un modelo de lenguaje real (hoy es un motor de reglas por palabra clave)
 - Autenticación de nivel productivo (cifrado de contraseñas, permisos verificados en servidor — ver [HU-22](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/22)/[HU-24](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/24))
 
-### Dimensiones del sistema y Requisitos No Funcionales
+## Dimensiones del sistema y Requisitos no funcionales
 
 Lindomar es un hotel pequeño/mediano, por lo que las dimensiones esperadas del sistema son deliberadamente modestas — es una decisión de diseño, no una limitación:
 
@@ -268,7 +285,7 @@ Lindomar es un hotel pequeño/mediano, por lo que las dimensiones esperadas del 
 - **Mantenibilidad:** arquitectura de tres capas simple (frontend / API / base de datos), sin microservicios ni colas de mensajería, acorde al tamaño del equipo y del hotel.
 - **Costo operativo:** la solución corre con `docker compose up`, autohospedable en un servidor pequeño o VPS económico, sin dependencias de servicios cloud costosos.
 
-### Modelado del Dominio
+## Modelado del dominio
 
 Entidades principales del dominio, ya implementadas en `backend/src/main/java/co/lindomar/domain/Domain.java`:
 
@@ -333,7 +350,7 @@ erDiagram
 
 *Nota: `FinanceEntry` aún no tiene relación formal con `Reservation` en el modelo actual — es justamente el vacío identificado en [HU-14](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues/14) (el ingreso no se genera automáticamente al confirmar una reserva).*
 
-### Descripción de Componentes
+## Descripción de los componentes
 
 | Componente | Tecnología | Responsabilidad |
 |---|---|---|
@@ -345,7 +362,7 @@ erDiagram
 
 Es una arquitectura de **tres capas** (presentación / lógica de negocio / datos), intencionalmente simple: coherente con el principio de no sobre-diseñar la solución para un hotel de este tamaño.
 
-### Diagrama de Componentes del Sistema
+## Diagrama de componentes del sistema
 
 ```mermaid
 flowchart TB
@@ -370,17 +387,23 @@ flowchart TB
 3. PostgreSQL es una base de datos relacional robusta y gratuita, adecuada para un modelo de dominio con entidades bien definidas y relacionadas.
 4. Todo el sistema se despliega con un solo comando (`docker compose up`), clave dado que el administrador del hotel no tiene experiencia técnica.
 
-### Mockups / Prototipo Interactivo
+---
 
-*(Pendiente — requiere una herramienta de diseño como Figma. El equipo de UX/UI [Emily Cardona, Fabiola Valencia] puede tomar como referencia las pantallas ya construidas en el prototipo funcional (`frontend/src/main.jsx`) para elaborar el prototipo interactivo formal exigido por la rúbrica, y una sesión real de pruebas con usuarios/cliente una vez esté listo.)*
+# Diseño de Interfaces
+
+## Prototipo
+
+❌ **Pendiente.** La rúbrica exige un prototipo dinámico tipo mockup-interactivo (ej. Figma) para pruebas de aceptación con el usuario. Esto requiere una herramienta de diseño que no puedo generar directamente. El equipo de UX/UI (Emily Cardona, Fabiola Valencia) puede tomar como referencia directa las pantallas ya construidas y funcionando en el prototipo de código (`frontend/src/main.jsx`: Login, Inicio de huésped, Búsqueda/Mapa de habitaciones, Reservar, Mis reservas, Atención a la habitación, Asistente, Tareas de empleado, Resumen admin, Habitaciones admin, Reservas admin, Equipo/usuarios, Tareas admin, Finanzas) para construir el prototipo interactivo formal en Figma.
+
+## Prueba de prototipo
+
+❌ **Pendiente.** Requiere una sesión real de pruebas con usuarios/cliente sobre el prototipo interactivo (una vez exista en Figma), documentando si el usuario aceptó el diseño y el desarrollo. No se puede fabricar esta evidencia.
 
 ---
 
-## Pendiente (próximos pasos del Sprint 0)
+## Pendientes que requieren al equipo (no se pueden completar desde aquí)
 
 - [ ] Sesión real de elicitación de requisitos con el equipo/cliente (técnica, fecha, participantes, evidencia)
 - [ ] Validar estas funcionalidades con el Product Owner y registrarlo en los [Acuerdos con el cliente](PO-Agreements)
-- [x] Backlog con historias de usuario en épicas → [GitHub Issues](https://github.com/jose1uis/HOTELE_PI2_LINDOMAR/issues)
-- [x] Diseño de Arquitectura (Alcance, NFR, Modelado de dominio, Componentes, Diagrama de componentes)
-- [ ] Mockups / prototipo interactivo (Figma) y prueba de prototipo con usuarios
+- [ ] Prototipo interactivo en Figma + prueba de prototipo con usuarios
 - [ ] Evidencias de ceremonias del equipo (grabaciones, fotos, actas) — ver [Weekly](Weekly)
