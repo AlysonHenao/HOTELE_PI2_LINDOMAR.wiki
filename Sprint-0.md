@@ -140,14 +140,9 @@ The Lindomar Hotel Management System is designed for three types of users: Guest
 ## Section 2. Needs Assessment
 
 ### Functional Requirements
-The functional requirements for the **Lindomar Hotel Management System** were elicited during a team meeting held on **Monday, August 3**. All project members participated in the session, along with the **Product Owner** during the first part of the meeting.
 
-The team used **discussion and collaborative analysis** as the primary elicitation technique to identify the system's functional requirements, clarify business needs, and define the priority of each requirement. Through open conversation and debate, the team evaluated the expected value of each feature and reached a consensus on its importance for the Minimum Viable Product (MVP).
-
-Once the requirements had been identified and prioritized, the development effort for each user story was estimated using the **Planning Poker** technique. This agile estimation method allowed all team members to participate actively in the estimation process, discuss different perspectives, and agree on a common effort value for each requirement.
-
-<img height="500" src="https://github.com/user-attachments/assets/99d4ae16-dada-4e77-b97f-8cf75a67e9fe"/>
-<img height="500" alt="WhatsApp Image 2026-08-05 at 12 23 31 (2)" src="https://github.com/user-attachments/assets/4b96d45a-d032-40f6-aeec-a094edfeac59" />
+<img height="800" src="https://github.com/user-attachments/assets/99d4ae16-dada-4e77-b97f-8cf75a67e9fe"/>
+<img height="800" alt="WhatsApp Image 2026-08-05 at 12 23 31 (2)" src="https://github.com/user-attachments/assets/4b96d45a-d032-40f6-aeec-a094edfeac59" />
 
 
 ### Competitive Analysis
@@ -179,71 +174,17 @@ This combination provides hotel owners with a centralized solution that covers b
 
 ### [Product Backlog](https://github.com/users/AlysonHenao/projects/6/views/6?visibleFields=%5B%22Title%22%2C%22Assignees%22%2C%22Status%22%2C376550608%2C%22Linked+pull+requests%22%2C%22Sub-issues+progress%22%5D)
 
-### [Sprint 1 Planning](https://github.com/users/AlysonHenao/projects/6)
+The functional requirements for the **Lindomar Hotel Management System** were elicited during a team meeting held on **Monday, August 3**. All project members participated in the session, along with the **Product Owner** during the first part of the meeting.
+
+The team used **discussion and collaborative analysis** as the primary elicitation technique to identify the system's functional requirements, clarify business needs, and define the priority of each requirement. Through open conversation and debate, the team evaluated the expected value of each feature and reached a consensus on its importance for the Minimum Viable Product (MVP).
+
+Once the requirements had been identified and prioritized, the development effort for each user story was estimated using the **Planning Poker** technique. This agile estimation method allowed all team members to participate actively in the estimation process, discuss different perspectives, and agree on a common effort value for each requirement.
+
+### Sprint 1 Planning
 
 # Architectural Design
 
-# Scope: MVP vs. Full Solution — LINDOMAR
-
-## 1. What the current MVP is (PROTOTIPO_2)
-
-A functional hotel management prototype with three roles (guest, employee,
-administrator), built to **validate the business flow and user experience**,
-not to run in production.
-
-### 1.1 Features included in the MVP
-
-| Module | MVP scope |
-|---|---|
-| **Authentication** | Login and guest registration. Plain-text passwords, no tokens, no session expiration. |
-| **Guest** | Account registration, room search/filters, floor-by-floor availability map, create/cancel reservations, room service requests, FAQ assistant (keyword-based, not real AI). |
-| **Employee** | Inbox of assigned tasks with status updates, inbox of guest requests to resolve. |
-| **Administrator** | Room CRUD, reservation and request management, user management, task assignment, basic operational indicators, manual financial entries, scheduled expense reminders. |
-| **Data** | PostgreSQL with seed data (`SeedData`), persisted via a Docker volume. |
-| **Deployment** | `docker compose up` (frontend + backend + DB), no separate environments (dev/stage/prod). |
-
-### 1.2 Explicit MVP limitations
-
-- No Spring Security: no server-side permission enforcement (any client could call any endpoint).
-- Passwords are unencrypted, no hashing (BCrypt, etc.).
-- No real JWT/session handling: the role is managed on the client side.
-- Minimal or missing strict business validations (reservation overlaps, real-time availability at booking time, capacity limits, etc.).
-- No real payments (the "balance" is a manual bookkeeping record, not a payment gateway).
-- No notifications (email/SMS/push) for reservations, requests, or reminders.
-- No audit trail/logs for administrative actions.
-- No automated testing (unit/integration/E2E).
-- Single hotel/property; no multi-tenant support.
-- The information assistant is a keyword-based rules engine, not a real conversational assistant.
-
----
-
-## 2. What the Full Solution would add
-
-| Area | Full solution |
-|---|---|
-| **Security** | Spring Security + JWT/OAuth2, password hashing (BCrypt/Argon2), server-side role-based access control (`@PreAuthorize`), session expiration/refresh, CSRF/XSS protection, rate limiting. |
-| **Payments** | Real payment gateway integration (Stripe, PayU, Wompi, etc.), automatic reconciliation, electronic invoicing. |
-| **Reservations** | Real-time availability engine with overlap locking, dynamic seasonal pricing, controlled overbooking, configurable cancellation policies. |
-| **Notifications** | Email/SMS/push for confirmations, check-in/out reminders, task and request alerts, WhatsApp Business integration if applicable. |
-| **Operations** | Housekeeping module with per-room checklists, preventive maintenance, inventory/supplies management, staff shift scheduling. |
-| **Finance** | Full accounting (accounts receivable/payable), tax reporting, integration with external accounting systems, bank reconciliation. |
-| **Analytics** | Dashboard with historical metrics (occupancy, RevPAR, ADR), exportable reports, forecasting. |
-| **Multi-property** | Multi-tenant / multi-property support with independent configuration per property. |
-| **External integrations** | Channel manager (Booking.com, Expedia, Airbnb), third-party PMS, CRM. |
-| **Quality** | Automated test suite (unit, integration, E2E), CI/CD, monitoring and logging (observability), separate environments (dev/stage/prod). |
-| **Assistant** | Real conversational assistant (LLM) with guest and reservation context, not just keyword rules. |
-| **Accessibility & scalability** | WCAG compliance, scalable architecture (queues, caching, load balancing), automated backups and disaster recovery plan. |
-
----
-
-## 3. Summary of the cut line
-
-The MVP covers the **end-to-end functional flow** (guest books → employee
-handles → administrator manages) with real, persisted data, but **it is not
-secure or production-ready**. The full solution adds the security, payments,
-external integrations, scalability, and operational quality layers a real
-hotel needs to run in production.
-
+## Scope
 
 ## System Dimensions and Non-Functional Requirements
 
@@ -367,60 +308,138 @@ flowchart TB
 # Mockups
 
 ## Interactive Prototype
-<img width="959" height="414" alt="image" src="https://github.com/user-attachments/assets/012430ff-0676-412c-bb3c-5a47fc028533" />
+
+### Access
+
 **Login and registration**
 Split-screen sign-in page: hotel branding and value proposition on the left, credentials form with a registration link and three demo-account shortcuts (Guest, Employee, Administrator) on the right.
-<img width="959" height="414" alt="image" src="https://github.com/user-attachments/assets/4fac5917-241c-4376-aa1e-24a2ae4c1f2d" />
 
-<img width="959" height="416" alt="image" src="https://github.com/user-attachments/assets/a24fcd60-2aad-496f-ad68-e5bd32ebff8f" />
+<img width="959" height="414" alt="image" src="https://github.com/user-attachments/assets/012430ff-0676-412c-bb3c-5a47fc028533" />
+
+### Guest Experience
+
 **Guest home**
 Personalized dashboard greeting the guest by name, with a summary card offering a quick room search and a section previewing their next stay.
 
-<img width="959" height="411" alt="image" src="https://github.com/user-attachments/assets/d07adc9d-5b72-46e5-8970-6ce148ee5486" />
+<img width="959" height="414" alt="image" src="https://github.com/user-attachments/assets/4fac5917-241c-4376-aa1e-24a2ae4c1f2d" />
+
 **Rooms**
 Room search with filters for dates, type, capacity, price, balcony, and pets, plus a toggle between list and floor-map views; results are shown as cards with type, capacity, amenities, and availability status.
 
-<img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/5b9a1448-68c8-42a1-9efa-d6746665fca0" />
+<img width="959" height="416" alt="image" src="https://github.com/user-attachments/assets/a24fcd60-2aad-496f-ad68-e5bd32ebff8f" />
+
 **My reservations**
 List view of the guest's bookings and their status; shown here in its empty state before any reservation has been made.
 
-<img width="959" height="410" alt="image" src="https://github.com/user-attachments/assets/42cc0e69-e000-46e5-bc16-c4f2e3e45fd2" />
+<img width="959" height="411" alt="image" src="https://github.com/user-attachments/assets/d07adc9d-5b72-46e5-8970-6ce148ee5486" />
+
 **Room service (Atención)**
 Request form for room attention, letting the guest specify the room number, request type, and notes, alongside a panel tracking the status of recent requests.
 
-<img width="959" height="411" alt="image" src="https://github.com/user-attachments/assets/fa340e56-0692-48fa-9398-a1940debfc81" />
+<img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/5b9a1448-68c8-42a1-9efa-d6746665fca0" />
+
 **Assistant**
 Chat-style assistant that answers common questions about hotel services, with suggested prompts such as breakfast hours, pet policy, check-in time, and pool hours.
 
-<img width="959" height="410" alt="image" src="https://github.com/user-attachments/assets/89c8d30c-6706-458c-9197-7d2a8a4d526b" />
-**Admin overview**
-Operational dashboard summarizing the day's activity: current occupancy, active reservations, open requests, and financial balance, plus an occupancy bar and staffing estimate.
+<img width="959" height="410" alt="image" src="https://github.com/user-attachments/assets/42cc0e69-e000-46e5-bc16-c4f2e3e45fd2" />
 
-<img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/212983f6-a1fa-4aee-9266-d702018fd125" />
-**Admin room management**
-Full inventory table of the hotel's rooms, showing type, capacity, price, amenities, and status, with actions to edit or delete each room and create new ones.
+### Employee Experience
 
-<img width="959" height="409" alt="image" src="https://github.com/user-attachments/assets/672b229f-5af3-4305-ac3b-cd970e047a0c" />
-**Admin reservations**
-Table listing all guest reservations with their dates, total, and status; shown here in its empty state with no bookings yet.
-
-<img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/dc206b88-5d26-4cba-b51f-4220477afc09" />
-**Admin requests**
-Overview of open, in-progress, and resolved guest requests, shown in its empty state with nothing pending.
-
-<img width="959" height="409" alt="image" src="https://github.com/user-attachments/assets/c3009e27-f1d0-4f44-8c5d-774e2bb5d0a1" />
-**Team and users**
-Directory of registered accounts showing each person's name, contact info, and assigned role (Guest, Employee, or Administrator).
-
-<img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/afff4612-75bb-4da3-ad09-10426cd2fa57" />
-**Admin task management**
-Panel for assigning staff tasks, listing each task's priority, description, assignee, due date, and current status, with an option to create new tasks.
+**Employee tasks**
+Employee's personal task dashboard with a completion-percentage ring and tasks grouped by status (pending, in progress, completed), each with an action to update it.
 
 <img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/638ff3b0-561b-494d-895e-277866e912e1" />
-Financial control panel showing total income, expenses, and balance, along with scheduled expense reminders and a one-click action to log each payment.
 
-<img width="959" height="411" alt="image" src="https://github.com/user-attachments/assets/18677b53-e4f0-424e-a878-a7e46a7ff69c" />
 **Employee requests**
 Staff view of guest requests awaiting attention, shown here in its empty state with nothing pending.
 
+<img width="959" height="411" alt="image" src="https://github.com/user-attachments/assets/18677b53-e4f0-424e-a878-a7e46a7ff69c" />
+
+### Administrator Experience
+
+**Admin overview**
+Operational dashboard summarizing the day's activity: current occupancy, active reservations, open requests, and financial balance, plus an occupancy bar and staffing estimate.
+
+<img width="959" height="411" alt="image" src="https://github.com/user-attachments/assets/fa340e56-0692-48fa-9398-a1940debfc81" />
+
+**Admin room management**
+Full inventory table of the hotel's rooms, showing type, capacity, price, amenities, and status, with actions to edit or delete each room and create new ones.
+
+<img width="959" height="410" alt="image" src="https://github.com/user-attachments/assets/89c8d30c-6706-458c-9197-7d2a8a4d526b" />
+
+**Admin reservations**
+Table listing all guest reservations with their dates, total, and status; shown here in its empty state with no bookings yet.
+
+<img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/212983f6-a1fa-4aee-9266-d702018fd125" />
+
+**Admin requests**
+Overview of open, in-progress, and resolved guest requests, shown in its empty state with nothing pending.
+
+<img width="959" height="409" alt="image" src="https://github.com/user-attachments/assets/672b229f-5af3-4305-ac3b-cd970e047a0c" />
+
+**Team and users**
+Directory of registered accounts showing each person's name, contact info, and assigned role (Guest, Employee, or Administrator).
+
+<img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/dc206b88-5d26-4cba-b51f-4220477afc09" />
+
+**Admin task management**
+Panel for assigning staff tasks, listing each task's priority, description, assignee, due date, and current status, with an option to create new tasks.
+
+<img width="959" height="409" alt="image" src="https://github.com/user-attachments/assets/c3009e27-f1d0-4f44-8c5d-774e2bb5d0a1" />
+
+**Finance**
+Financial control panel showing total income, expenses, and balance, along with scheduled expense reminders and a one-click action to log each payment.
+
+<img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/afff4612-75bb-4da3-ad09-10426cd2fa57" />
+
 ## Prototype Testing
+
+Testing was carried out manually on the running prototype, exercising the main flow of each role and verifying that the system responds correctly and that role restrictions are respected.
+
+### Test Environment
+
+| Item | Detail |
+|---|---|
+| Frontend | React + Vite, served through Nginx on port 3000 |
+| Backend | Spring Boot (REST API) on port 8080 |
+| Database | PostgreSQL 16 with a persistent volume |
+| Deployment | Docker Compose (`docker compose up --build`) |
+| Test accounts | guest@lindomar.co, employee@lindomar.co, admin@lindomar.co (password: demo123) |
+
+### Test Cases
+
+| ID | Role | Scenario | Expected Result | Status |
+|---|---|---|---|---|
+| TC-01 | Guest | Register a new account with valid data | The account is created and the session starts with the guest role | Passed |
+| TC-02 | Guest | Sign in with valid credentials | The system authenticates and loads the guest experience | Passed |
+| TC-03 | Guest | Sign in with invalid credentials | Access is denied and an error message is displayed | Passed |
+| TC-04 | Guest | Filter rooms by type, capacity, and price | Only rooms matching the criteria are listed | Passed |
+| TC-05 | Guest | Reserve an available room for valid dates | The reservation is confirmed and persisted | Passed |
+| TC-06 | Guest | Attempt to reserve a room already taken for those dates | The system rejects the reservation and reports the lack of availability | Passed |
+| TC-07 | Guest | Cancel an existing reservation | The reservation changes to cancelled status and the room is released | Passed |
+| TC-08 | Guest | Submit a room service request | The request is registered and appears in the staff inbox | Passed |
+| TC-09 | Employee | View assigned tasks | Only the tasks assigned to that employee are displayed | Passed |
+| TC-10 | Employee | Update a task's status to In Progress and Completed | The change is saved and reflected in the administrator's view | Passed |
+| TC-11 | Employee | Resolve a guest request from the inbox | The request changes to resolved and stops counting as pending | Passed |
+| TC-12 | Administrator | Create, edit, and delete a room | Changes are applied to the inventory and visible to guests | Passed |
+| TC-13 | Administrator | Assign a maintenance task to an employee | The task appears in that employee's list | Passed |
+| TC-14 | Administrator | Review occupancy and operational indicators | Metrics reflect the actual state of reservations and requests | Passed |
+| TC-15 | Administrator | Register an expense and review the balance | The movement is recorded and the financial summary is updated | Passed |
+| TC-16 | All | Verify role-based access control | Each role only sees the sections corresponding to its permissions in the interface | Passed |
+| TC-17 | All | Switch between light and dark mode | The interface changes theme consistently across every view | Passed |
+
+### Findings
+
+- The reservation flow works end to end, including validation of date availability and the automatic release of the room upon cancellation.
+- Communication between roles is confirmed: a guest request reaches the staff inbox, and a task assigned by the administrator appears for the corresponding employee.
+- Room availability is built from the hotel's real inventory, so changes made by the administrator are immediately reflected for guests.
+- A blank-screen issue when navigating between views was identified and corrected during this sprint.
+
+### Known Limitations
+
+This prototype uses simplified authentication for demonstration purposes. Before moving to production, the following must be addressed:
+
+- Implement Spring Security with encrypted passwords and server-side session management.
+- Validate permissions on the server, not only in the interface (see HU-22 and HU-24).
+- Define stricter business rules for reservation modification and cancellation policies.
+- Add automated test coverage (unit and integration) to complement manual testing.
