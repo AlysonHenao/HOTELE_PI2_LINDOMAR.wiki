@@ -174,6 +174,12 @@ This combination provides hotel owners with a centralized solution that covers b
 
 ### [Product Backlog](https://github.com/users/AlysonHenao/projects/6/views/6?visibleFields=%5B%22Title%22%2C%22Assignees%22%2C%22Status%22%2C376550608%2C%22Linked+pull+requests%22%2C%22Sub-issues+progress%22%5D)
 
+The functional requirements for the **Lindomar Hotel Management System** were elicited during a team meeting held on **Monday, August 3**. All project members participated in the session, along with the **Product Owner** during the first part of the meeting.
+
+The team used **discussion and collaborative analysis** as the primary elicitation technique to identify the system's functional requirements, clarify business needs, and define the priority of each requirement. Through open conversation and debate, the team evaluated the expected value of each feature and reached a consensus on its importance for the Minimum Viable Product (MVP).
+
+Once the requirements had been identified and prioritized, the development effort for each user story was estimated using the **Planning Poker** technique. This agile estimation method allowed all team members to participate actively in the estimation process, discuss different perspectives, and agree on a common effort value for each requirement.
+
 ### Sprint 1 Planning
 
 # Architectural Design
