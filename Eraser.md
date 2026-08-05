@@ -366,93 +366,92 @@ Es una arquitectura de **tres capas** (presentación / lógica de negocio / dato
 
 ```mermaid
 flowchart TB
-    subgraph Cliente
-        B["Navegador del usuario<br/>(huésped / empleado / administrador)"]
-    end
 
-    subgraph "Docker Compose — red interna"
-        F["Frontend<br/>Nginx + React (build estático)<br/>puerto 3000→80"]
-        API["Backend API<br/>Spring Boot (Java 21)<br/>puerto 8080"]
-        DB[("PostgreSQL 16<br/>volumen persistente")]
-    end
-
-    B -->|"HTTP :3000"| F
-    F -->|"proxy_pass /api/*"| API
-    API -->|"JPA / JDBC"| DB
-```
-```mermaid
-flowchart TB
-
-%% ===================== SUBSISTEMAS =====================
-subgraph PORTAL["Portal del Huésped"]
-  direction TB
+%% ============ CAPA 1: EXPERIENCIAS (consumen) ============
+subgraph HUESPED["Portal del Huésped"]
   BUSQ["Búsqueda y Mapa<br/>de Habitaciones"]
-  RESV["Motor de Reservas"]
-  SOLI["Solicitudes<br/>de Atención"]
-  ASIS["Asistente de<br/>Información"]
+  MRES["Mis Reservas"]
+  SOLI["Solicitar Atención"]
+  ASIS["Asistente"]
 end
 
-subgraph ADMIN["Gestión Administrativa"]
-  direction TB
-  CUEN["Cuentas y Roles<br/>RBAC"]
-  INVE["Inventario de<br/>Habitaciones"]
-  FIN["Balance<br/>Financiero"]
-  RECO["Recordatorios<br/>de Gastos"]
-end
-
-subgraph OPER["Operación del Hotel"]
-  direction TB
+subgraph PERSONAL["Escritorio del Personal"]
+  MTAR["Mis Tareas"]
   BAND["Bandeja de<br/>Solicitudes"]
-  TARE["Tareas del<br/>Personal"]
-  ASEO["Estimación de<br/>Personal de Aseo"]
 end
 
-%% ============== INTERFACES PROVISTAS ==============
-IAUT(("Autenticar y<br/>autorizar"))
-IDIS(("Consultar<br/>disponibilidad"))
+subgraph PANEL["Panel Administrativo"]
+  GHAB["Habitaciones"]
+  GRES["Reservas"]
+  GTAR["Asignar Tareas"]
+  GFIN["Finanzas y<br/>Recordatorios"]
+end
+
+%% ============ CAPA 2: INTERFACES PROVISTAS ============
+IHAB(("Consultar<br/>habitaciones"))
 IRES(("Gestionar<br/>reservas"))
-IMOV(("Registrar<br/>movimiento"))
-IATE(("Atender<br/>solicitudes"))
-ITAR(("Asignar<br/>tareas"))
+ISOL(("Atender<br/>solicitudes"))
+ITAR(("Gestionar<br/>tareas"))
+IFIN(("Registrar<br/>movimientos"))
+IINF(("Consultar<br/>información"))
 
-%% ---- Quién PROVEE cada interfaz (línea continua) ----
-CUEN --- IAUT
-INVE --- IDIS
-RESV --- IRES
-FIN  --- IMOV
-BAND --- IATE
-TARE --- ITAR
+%% ---- Quién REQUIERE cada interfaz (punteada) ----
+BUSQ -.-> IHAB
+GHAB -.-> IHAB
+MRES -.-> IRES
+GRES -.-> IRES
+SOLI -. "HU-17" .-> ISOL
+BAND -. "HU-17" .-> ISOL
+MTAR -.-> ITAR
+GTAR -.-> ITAR
+GFIN -.-> IFIN
+ASIS -.-> IINF
 
-%% ---- Quién la REQUIERE (línea punteada) ----
-BUSQ -.-> IDIS
-RESV -.-> IDIS
-RESV -. "HU-14: ingreso automático" .-> IMOV
-RECO -. "HU-15: gasto programado" .-> IMOV
-SOLI -. "HU-17: cierra el ciclo" .-> IATE
-ADMIN -.-> IRES
-ADMIN -.-> ITAR
-ASEO -.-> IDIS
-PORTAL -.-> IAUT
-OPER -.-> IAUT
+%% ============ CAPA 3: SERVICIOS DE NEGOCIO ============
+subgraph SERVICIOS["Servicios de Negocio · Spring Boot"]
+  SHAB["Habitaciones y<br/>Disponibilidad"]
+  SRES["Reservas"]
+  SSOL["Solicitudes<br/>de Atención"]
+  STAR["Tareas del<br/>Personal"]
+  SFIN["Finanzas y<br/>Recordatorios"]
+  SINF["Asistente<br/>de Información"]
+end
 
-%% ===================== PERSISTENCIA =====================
+%% ---- Quién PROVEE cada interfaz (continua) ----
+IHAB --- SHAB
+IRES --- SRES
+ISOL --- SSOL
+ITAR --- STAR
+IFIN --- SFIN
+IINF --- SINF
+
+%% ---- Dependencia interna: la reserva genera el ingreso ----
+SRES -. "HU-14: ingreso automático" .-> SFIN
+
+%% ============ CAPA 4: PERSISTENCIA ============
 DB[("PostgreSQL 16")]
-PORTAL --> DB
-ADMIN --> DB
-OPER --> DB
+SHAB --> DB
+SRES --> DB
+SSOL --> DB
+STAR --> DB
+SFIN --> DB
+SINF --> DB
 
-%% ===================== ESTILOS =====================
+%% ============ ESTILOS ============
 classDef comp fill:#ffffff,stroke:#5b6b68,stroke-width:1px,color:#0b1f1d
 classDef iface fill:#f6ebd4,stroke:#a87f32,stroke-width:1.5px,color:#5e4a20
-classDef datos fill:#dcf0ec,stroke:#155e56,stroke-width:1.5px,color:#0a2e2a
+classDef svc fill:#ffffff,stroke:#155e56,stroke-width:1px,color:#0a2e2a
+classDef datos fill:#dcf0ec,stroke:#155e56,stroke-width:2px,color:#0a2e2a
 
-class BUSQ,RESV,SOLI,ASIS,CUEN,INVE,FIN,RECO,BAND,TARE,ASEO comp
-class IAUT,IDIS,IRES,IMOV,IATE,ITAR iface
+class BUSQ,MRES,SOLI,ASIS,MTAR,BAND,GHAB,GRES,GTAR,GFIN comp
+class IHAB,IRES,ISOL,ITAR,IFIN,IINF iface
+class SHAB,SRES,SSOL,STAR,SFIN,SINF svc
 class DB datos
 
-style PORTAL fill:#eff9f7,stroke:#2a9d8f,stroke-width:2px,color:#0a2e2a
-style ADMIN  fill:#eef3fb,stroke:#3d6c9b,stroke-width:2px,color:#1e3a5c
-style OPER   fill:#fdf0ec,stroke:#e76f51,stroke-width:2px,color:#7a3623
+style HUESPED   fill:#eff9f7,stroke:#2a9d8f,stroke-width:2px,color:#0a2e2a
+style PERSONAL  fill:#fdf0ec,stroke:#e76f51,stroke-width:2px,color:#7a3623
+style PANEL     fill:#eef3fb,stroke:#3d6c9b,stroke-width:2px,color:#1e3a5c
+style SERVICIOS fill:#f8f4ec,stroke:#a87f32,stroke-width:2px,color:#5e4a20
 ```
 
 
