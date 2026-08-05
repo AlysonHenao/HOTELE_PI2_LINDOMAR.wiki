@@ -178,6 +178,30 @@ Lindomar is a small/medium-sized hotel, so the expected system dimensions are de
 
 ## Domain Modeling
 
+The domain model identifies the main business entities of the **Lindomar Hotel Management System** and the relationships between them. It provides a conceptual representation of the hotel's business processes without focusing on implementation details, serving as the foundation for the system design and future database development.
+
+### Main Entities
+
+- **Guest:** Represents customers who register in the system and make room reservations.
+- **Reservation:** Stores booking information, including check-in/check-out dates and reservation status.
+- **Room:** Represents hotel rooms, including their number, type, price, and availability status.
+- **Administrator:** Represents users responsible for managing hotel operations and assigning tasks.
+- **Employee:** Represents hotel staff responsible for carrying out operational tasks.
+- **Task:** Represents activities assigned by administrators to employees.
+
+### Main Relationships
+
+- A **Guest** can make multiple **Reservations**, while each reservation belongs to a single guest.
+- Each **Reservation** is associated with one **Room**, while a room can be booked through multiple reservations over time.
+- An **Administrator** can assign multiple **Tasks**.
+- An **Employee** can perform multiple **Tasks**.
+
+### Entity-Relationship Diagram
+
+The following Entity-Relationship (ER) diagram illustrates the main entities, their attributes, and the relationships that define the business domain of the Lindomar Hotel Management System.
+
+<img width="685" height="471" alt="image" src="https://github.com/user-attachments/assets/9e12e15a-a7a6-4765-bd95-b6a888041490" />
+
 ## Component Description
 
 A component is a modular part that performs a specific function within the system and interacts with other components through interfaces. The following table lists the components and subsystems of the architecture, together with the technology used to implement each one:
