@@ -1,9 +1,3 @@
-> **Nota:** Esta página sigue el orden exacto del *Documento maestro — Sprint 0* (Proyecto Integrador 2): **Definición del Producto → Diseño de la Arquitectura → Diseño de Interfaces**. Los puntos ya cubiertos en [Sprint 0](Sprint-0) se reescriben aquí para que esta página quede completa y autocontenida, sin modificar esa página. **Verificación importante:** varias funcionalidades descritas aquí **ya están implementadas** en el prototipo funcional del repositorio (`/backend`, `/frontend` — `docker compose up --build`), confirmado revisando el código fuente directamente. El estado real de cada una se marca explícitamente: ✅ implementado · ⚠️ parcial · ❌ pendiente.
->
-> **Última actualización:** 05-08-2026
-
----
-
 # Definición del Producto
 
 ## Sección 1. Generalidades del Proyecto
