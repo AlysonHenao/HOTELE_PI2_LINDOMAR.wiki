@@ -297,5 +297,11 @@ flowchart TB
 # Mockups
 
 ## Interactive Prototype
+<img width="1600" height="760" alt="image" src="https://github.com/user-attachments/assets/79287c80-2fff-4662-9401-50cd2b27663b" />
+
+<img width="1600" height="754" alt="image" src="https://github.com/user-attachments/assets/167b7eb9-aab3-492c-bd22-81ff7a2e0cab" />
+
+<img width="1600" height="759" alt="image" src="https://github.com/user-attachments/assets/7cde41b5-b594-4fd9-bd2d-7a1b9d8c6d4c" />
+
 
 ## Prototype Testing
