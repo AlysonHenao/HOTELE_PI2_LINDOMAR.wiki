@@ -171,6 +171,7 @@ This combination provides hotel owners with a centralized solution that covers b
 https://miro.com/app/board/uXjVH1ULqws=/?share_link_id=752436836137
 
 ### Product Backlog
+[Product Backlog](https://github.com/users/AlysonHenao/projects/6/views/6?visibleFields=%5B%22Title%22%2C%22Assignees%22%2C%22Status%22%2C376550608%2C%22Linked+pull+requests%22%2C%22Sub-issues+progress%22%5D)
 
 ### Sprint 1 Planning
 
