@@ -301,12 +301,19 @@ flowchart TB
 
 ## Interactive Prototype
 <img width="959" height="414" alt="image" src="https://github.com/user-attachments/assets/012430ff-0676-412c-bb3c-5a47fc028533" />
-
-<img width="1600" height="760" alt="image" src="https://github.com/user-attachments/assets/79287c80-2fff-4662-9401-50cd2b27663b" />
-
-<img width="1600" height="754" alt="image" src="https://github.com/user-attachments/assets/167b7eb9-aab3-492c-bd22-81ff7a2e0cab" />
-
-<img width="1600" height="759" alt="image" src="https://github.com/user-attachments/assets/7cde41b5-b594-4fd9-bd2d-7a1b9d8c6d4c" />
-
+<img width="959" height="414" alt="image" src="https://github.com/user-attachments/assets/4fac5917-241c-4376-aa1e-24a2ae4c1f2d" />
+<img width="959" height="416" alt="image" src="https://github.com/user-attachments/assets/a24fcd60-2aad-496f-ad68-e5bd32ebff8f" />
+<img width="959" height="411" alt="image" src="https://github.com/user-attachments/assets/d07adc9d-5b72-46e5-8970-6ce148ee5486" />
+<img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/5b9a1448-68c8-42a1-9efa-d6746665fca0" />
+<img width="959" height="410" alt="image" src="https://github.com/user-attachments/assets/42cc0e69-e000-46e5-bc16-c4f2e3e45fd2" />
+<img width="959" height="411" alt="image" src="https://github.com/user-attachments/assets/fa340e56-0692-48fa-9398-a1940debfc81" />
+<img width="959" height="410" alt="image" src="https://github.com/user-attachments/assets/89c8d30c-6706-458c-9197-7d2a8a4d526b" />
+<img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/212983f6-a1fa-4aee-9266-d702018fd125" />
+<img width="959" height="409" alt="image" src="https://github.com/user-attachments/assets/672b229f-5af3-4305-ac3b-cd970e047a0c" />
+<img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/dc206b88-5d26-4cba-b51f-4220477afc09" />
+<img width="959" height="409" alt="image" src="https://github.com/user-attachments/assets/c3009e27-f1d0-4f44-8c5d-774e2bb5d0a1" />
+<img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/afff4612-75bb-4da3-ad09-10426cd2fa57" />
+<img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/638ff3b0-561b-494d-895e-277866e912e1" />
+<img width="959" height="411" alt="image" src="https://github.com/user-attachments/assets/18677b53-e4f0-424e-a878-a7e46a7ff69c" />
 
 ## Prototype Testing
