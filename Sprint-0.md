@@ -165,6 +165,8 @@ This combination provides hotel owners with a centralized solution that covers b
 
 ### Story Mapping
 
+https://miro.com/app/board/uXjVH1ULqws=/?share_link_id=752436836137
+
 ### Product Backlog
 
 ### Sprint 1 Planning
