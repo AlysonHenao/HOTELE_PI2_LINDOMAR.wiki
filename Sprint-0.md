@@ -303,19 +303,59 @@ flowchart TB
 
 ## Interactive Prototype
 <img width="959" height="414" alt="image" src="https://github.com/user-attachments/assets/012430ff-0676-412c-bb3c-5a47fc028533" />
+**Login and registration**
+Split-screen sign-in page: hotel branding and value proposition on the left, credentials form with a registration link and three demo-account shortcuts (Guest, Employee, Administrator) on the right.
 <img width="959" height="414" alt="image" src="https://github.com/user-attachments/assets/4fac5917-241c-4376-aa1e-24a2ae4c1f2d" />
+
 <img width="959" height="416" alt="image" src="https://github.com/user-attachments/assets/a24fcd60-2aad-496f-ad68-e5bd32ebff8f" />
+**Guest home**
+Personalized dashboard greeting the guest by name, with a summary card offering a quick room search and a section previewing their next stay.
+
 <img width="959" height="411" alt="image" src="https://github.com/user-attachments/assets/d07adc9d-5b72-46e5-8970-6ce148ee5486" />
+**Rooms**
+Room search with filters for dates, type, capacity, price, balcony, and pets, plus a toggle between list and floor-map views; results are shown as cards with type, capacity, amenities, and availability status.
+
 <img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/5b9a1448-68c8-42a1-9efa-d6746665fca0" />
+**My reservations**
+List view of the guest's bookings and their status; shown here in its empty state before any reservation has been made.
+
 <img width="959" height="410" alt="image" src="https://github.com/user-attachments/assets/42cc0e69-e000-46e5-bc16-c4f2e3e45fd2" />
+**Room service (Atención)**
+Request form for room attention, letting the guest specify the room number, request type, and notes, alongside a panel tracking the status of recent requests.
+
 <img width="959" height="411" alt="image" src="https://github.com/user-attachments/assets/fa340e56-0692-48fa-9398-a1940debfc81" />
+**Assistant**
+Chat-style assistant that answers common questions about hotel services, with suggested prompts such as breakfast hours, pet policy, check-in time, and pool hours.
+
 <img width="959" height="410" alt="image" src="https://github.com/user-attachments/assets/89c8d30c-6706-458c-9197-7d2a8a4d526b" />
+**Admin overview**
+Operational dashboard summarizing the day's activity: current occupancy, active reservations, open requests, and financial balance, plus an occupancy bar and staffing estimate.
+
 <img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/212983f6-a1fa-4aee-9266-d702018fd125" />
+**Admin room management**
+Full inventory table of the hotel's rooms, showing type, capacity, price, amenities, and status, with actions to edit or delete each room and create new ones.
+
 <img width="959" height="409" alt="image" src="https://github.com/user-attachments/assets/672b229f-5af3-4305-ac3b-cd970e047a0c" />
+**Admin reservations**
+Table listing all guest reservations with their dates, total, and status; shown here in its empty state with no bookings yet.
+
 <img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/dc206b88-5d26-4cba-b51f-4220477afc09" />
+**Admin requests**
+Overview of open, in-progress, and resolved guest requests, shown in its empty state with nothing pending.
+
 <img width="959" height="409" alt="image" src="https://github.com/user-attachments/assets/c3009e27-f1d0-4f44-8c5d-774e2bb5d0a1" />
+**Team and users**
+Directory of registered accounts showing each person's name, contact info, and assigned role (Guest, Employee, or Administrator).
+
 <img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/afff4612-75bb-4da3-ad09-10426cd2fa57" />
+**Admin task management**
+Panel for assigning staff tasks, listing each task's priority, description, assignee, due date, and current status, with an option to create new tasks.
+
 <img width="959" height="413" alt="image" src="https://github.com/user-attachments/assets/638ff3b0-561b-494d-895e-277866e912e1" />
+Financial control panel showing total income, expenses, and balance, along with scheduled expense reminders and a one-click action to log each payment.
+
 <img width="959" height="411" alt="image" src="https://github.com/user-attachments/assets/18677b53-e4f0-424e-a878-a7e46a7ff69c" />
+**Employee requests**
+Staff view of guest requests awaiting attention, shown here in its empty state with nothing pending.
 
 ## Prototype Testing
