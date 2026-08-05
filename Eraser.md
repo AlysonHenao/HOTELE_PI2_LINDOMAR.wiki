@@ -380,6 +380,81 @@ flowchart TB
     F -->|"proxy_pass /api/*"| API
     API -->|"JPA / JDBC"| DB
 ```
+```mermaid
+flowchart TB
+
+%% ===================== SUBSISTEMAS =====================
+subgraph PORTAL["Portal del Huésped"]
+  direction TB
+  BUSQ["Búsqueda y Mapa<br/>de Habitaciones"]
+  RESV["Motor de Reservas"]
+  SOLI["Solicitudes<br/>de Atención"]
+  ASIS["Asistente de<br/>Información"]
+end
+
+subgraph ADMIN["Gestión Administrativa"]
+  direction TB
+  CUEN["Cuentas y Roles<br/>RBAC"]
+  INVE["Inventario de<br/>Habitaciones"]
+  FIN["Balance<br/>Financiero"]
+  RECO["Recordatorios<br/>de Gastos"]
+end
+
+subgraph OPER["Operación del Hotel"]
+  direction TB
+  BAND["Bandeja de<br/>Solicitudes"]
+  TARE["Tareas del<br/>Personal"]
+  ASEO["Estimación de<br/>Personal de Aseo"]
+end
+
+%% ============== INTERFACES PROVISTAS ==============
+IAUT(("Autenticar y<br/>autorizar"))
+IDIS(("Consultar<br/>disponibilidad"))
+IRES(("Gestionar<br/>reservas"))
+IMOV(("Registrar<br/>movimiento"))
+IATE(("Atender<br/>solicitudes"))
+ITAR(("Asignar<br/>tareas"))
+
+%% ---- Quién PROVEE cada interfaz (línea continua) ----
+CUEN --- IAUT
+INVE --- IDIS
+RESV --- IRES
+FIN  --- IMOV
+BAND --- IATE
+TARE --- ITAR
+
+%% ---- Quién la REQUIERE (línea punteada) ----
+BUSQ -.-> IDIS
+RESV -.-> IDIS
+RESV -. "HU-14: ingreso automático" .-> IMOV
+RECO -. "HU-15: gasto programado" .-> IMOV
+SOLI -. "HU-17: cierra el ciclo" .-> IATE
+ADMIN -.-> IRES
+ADMIN -.-> ITAR
+ASEO -.-> IDIS
+PORTAL -.-> IAUT
+OPER -.-> IAUT
+
+%% ===================== PERSISTENCIA =====================
+DB[("PostgreSQL 16")]
+PORTAL --> DB
+ADMIN --> DB
+OPER --> DB
+
+%% ===================== ESTILOS =====================
+classDef comp fill:#ffffff,stroke:#5b6b68,stroke-width:1px,color:#0b1f1d
+classDef iface fill:#f6ebd4,stroke:#a87f32,stroke-width:1.5px,color:#5e4a20
+classDef datos fill:#dcf0ec,stroke:#155e56,stroke-width:1.5px,color:#0a2e2a
+
+class BUSQ,RESV,SOLI,ASIS,CUEN,INVE,FIN,RECO,BAND,TARE,ASEO comp
+class IAUT,IDIS,IRES,IMOV,IATE,ITAR iface
+class DB datos
+
+style PORTAL fill:#eff9f7,stroke:#2a9d8f,stroke-width:2px,color:#0a2e2a
+style ADMIN  fill:#eef3fb,stroke:#3d6c9b,stroke-width:2px,color:#1e3a5c
+style OPER   fill:#fdf0ec,stroke:#e76f51,stroke-width:2px,color:#7a3623
+```
+
 
 **Justificación del diseño:** se eligió una arquitectura monolítica de tres capas, contenida en Docker Compose, porque:
 1. El tamaño del hotel (ver dimensiones arriba) no justifica microservicios ni infraestructura distribuida.
