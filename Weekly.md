@@ -7,7 +7,6 @@
 | Jose Luis Restrepo |
 | Julián Jimenez | 
 
-**Evidence:**
 
 
 # Weekly 2 (11-08-2026)
