@@ -300,8 +300,6 @@ flowchart TB
 # Mockups
 
 ## Interactive Prototype
-<img width="959" height="414" alt="image" src="https://github.com/user-attachments/assets/119892e9-c940-400d-b0df-971ab9024246" />
-
 <img width="959" height="414" alt="image" src="https://github.com/user-attachments/assets/012430ff-0676-412c-bb3c-5a47fc028533" />
 
 <img width="1600" height="760" alt="image" src="https://github.com/user-attachments/assets/79287c80-2fff-4662-9401-50cd2b27663b" />
