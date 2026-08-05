@@ -142,6 +142,27 @@ The Lindomar Hotel Management System is designed for three types of users: Guest
 
 ### Competitive Analysis
 
+| Application | Company | Cost | How Lindomar Differs |
+|-------------|----------|------|----------------------|
+| **Cloudbeds** | Cloudbeds Inc. | Custom pricing (quote-based, typically starting around USD $100/month depending on hotel size). | Cloudbeds is a complete commercial hotel management platform focused on hotels of all sizes. Lindomar is specifically designed for small and medium-sized hotels, offering a simpler interface, lower operational complexity, integrated employee task management, and a lightweight architecture that can be self-hosted at a lower cost. |
+| **Little Hotelier** | SiteMinder | Starts at approximately USD $109/month. | Little Hotelier focuses on reservations, channel management, and front desk operations. Lindomar extends these features by integrating maintenance task assignments, employee notifications, and role-based internal operations within a single platform developed specifically for the hotel's workflow. |
+| **HotelRunner** | HotelRunner Inc. | Subscription plans with custom pricing based on hotel needs. | HotelRunner emphasizes online booking, distribution channels, and digital marketing. Lindomar focuses on operational management inside the hotel, combining reservation management, room administration, maintenance requests, employee task tracking, and role-based access control in one simplified system. |
+
+### Competitive Advantage
+
+Unlike commercial Property Management Systems (PMS), **Lindomar Hotel Management System** is specifically designed for small and medium-sized hotels that need an affordable, easy-to-maintain, and customizable solution.
+
+The system integrates:
+
+- Online room reservation with advanced room filters.
+- Role-Based Access Control (RBAC).
+- Room and availability management.
+- Employee task assignment and maintenance request tracking.
+- Reservation management for guests and administrators.
+- Lightweight architecture based on Docker, Spring Boot, React, and PostgreSQL, allowing low deployment and maintenance costs.
+
+This combination provides hotel owners with a centralized solution that covers both customer-facing services and internal hotel operations without requiring expensive enterprise software.
+
 ## Section 3. User Story Mapping and Product Backlog
 
 ### Story Mapping
