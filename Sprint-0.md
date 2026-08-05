@@ -68,11 +68,9 @@ HMS --> NOTIF
 
 ### Interaction Process Description
 
-### Process Description of User Interaction
-
 The Lindomar Hotel Management System is designed for three types of users: Guests, Administrators, and Employees. Each user interacts with the system according to the permissions assigned through the Role-Based Access Control (RBAC) model.
 
-### Guest Interaction
+#### Guest Interaction
 
 1. The guest accesses the hotel website.
 2. If the guest does not have an account, they register; otherwise, they log in.
@@ -92,7 +90,7 @@ The Lindomar Hotel Management System is designed for three types of users: Guest
 
 ---
 
-### Administrator Interaction
+#### Administrator Interaction
 
 1. The administrator logs into the system.
 2. The system authenticates the administrator and displays the administrative dashboard.
@@ -105,7 +103,7 @@ The Lindomar Hotel Management System is designed for three types of users: Guest
 
 ---
 
-### Employee Interaction
+#### Employee Interaction
 
 1. The employee logs into the system.
 2. The system authenticates the employee and displays the assigned tasks.
