@@ -4,16 +4,19 @@
 
 ### Problem Description and Software Solution
 #### Problem Description
-Hotel Lindomar currently lacks an integrated platform to manage reservations, room availability, and internal hotel operations. Most of these processes depend on manual procedures or disconnected tools, making it difficult to keep information updated and increasing the possibility of operational errors. Guests do not have an online platform where they can easily browse available rooms, compare room features, or complete reservations according to their preferences. Likewise, administrators need a centralized system to oversee hotel operations, while employees require a structured way to receive and manage daily tasks such as maintenance requests. These limitations affect both customer satisfaction and operational efficiency by increasing response times, reducing information accuracy, and making communication between staff members more difficult.
+
+Hotel Lindomar currently lacks an integrated platform to manage reservations, room availability, and internal hotel operations. Most of these processes rely on manual procedures or disconnected tools, which makes it difficult to keep information up to date and increases the likelihood of operational errors.
+Guests have no online platform where they can easily browse available rooms, compare features, or complete bookings based on their preferences. Administrators need a centralized system to oversee hotel operations, while employees require a structured way to receive and manage daily tasks such as maintenance requests.
+These limitations affect both customer satisfaction and operational efficiency, increasing response times, reducing the accuracy of information, and hindering communication among staff.
 
 #### Software Solution
-The proposed solution is the development of *Lindomar Hotel Management System*, a web-based application that centralizes reservation management and hotel operations into a single platform. The system will provide a secure and intuitive environment where each user interacts according to their assigned role through a *Role-Based Access Control (RBAC)* model. Three user roles are defined:
+The proposed solution is the **Lindomar Hotel Management System**, a web application that centralizes reservation management and hotel operations on a single platform, with a secure and intuitive environment where each user interacts according to their role through a **Role-Based Access Control (RBAC)** model.
 
+Three roles are defined:
 
-* **Guest:** Guests will be able to register, log into the platform, browse available rooms, and make reservations according to their preferences. The reservation process will allow users to filter rooms by different characteristics, including room type, balcony availability, pet-friendly options, capacity, price, and additional services. They will also be able to review, modify, or cancel their reservations when permitted.
-* **Administrator:** Administrators will manage the hotel's daily operations through a dedicated dashboard. They will control room availability, manage reservations, update room information, assign maintenance tasks, monitor occupancy, and manage employee accounts and permissions.
-* **Employee:** Employees will access operational functionalities only. They will receive notifications from administrators, review assigned maintenance or repair tasks, update the progress of each activity, and report when tasks have been completed.
-
+- **Guest:** registers, logs in, browses available rooms, and books according to their preferences, filtering by type, balcony, pet-friendly option, capacity, price, and additional services. Can review, modify, or cancel their reservations when allowed.
+- **Administrator:** manages the hotel's daily operations from a dedicated dashboard: room availability, reservations, room information, maintenance task assignment, occupancy, and employee accounts/permissions.
+- **Employee:** access limited to operational functionality: receives notifications, reviews assigned maintenance or repair tasks, updates progress, and reports upon completion.
 
 #### Role-Based Access Control
 
@@ -70,36 +73,36 @@ HMS --> NOTIF
 
 The Lindomar Hotel Management System is designed for three types of users: Guests, Administrators, and Employees. Each user interacts with the system according to the permissions assigned through the Role-Based Access Control (RBAC) model.
 
-#### Guest Interaction
+## Guest Interaction
 
-1. The guest accesses the hotel website.
-2. If the guest does not have an account, they register; otherwise, they log in.
-3. The system authenticates the guest and grants access to guest functionalities.
-4. The guest browses the available rooms.
-5. The guest can filter rooms by:
-   - Room type
-   - Price
-   - Capacity
-   - Balcony availability
-   - Pet-friendly option
-   - Additional services
-6. The guest selects a room and proceeds with the reservation.
-7. The system verifies the room's availability for the selected dates.
-8. If the room is available, the reservation is confirmed and stored in the database.
-9. The guest can later review, modify, or cancel reservations when hotel policies allow.
+1. Accesses the hotel website.
+2. If they don't have an account, they register; if they already have one, they log in.
+3. The system authenticates them and enables guest functionality.
+4. Browses the available rooms.
+5. Filters by type, price, capacity, balcony, pets, and additional services.
+6. Selects a room and proceeds with the reservation.
+7. The system checks availability for the selected dates.
+8. If available, the reservation is confirmed and saved.
+9. Can review, modify, or cancel reservations when the hotel's policies allow it.
 
----
+## Administrator Interaction
 
-#### Administrator Interaction
+1. Logs in.
+2. The system authenticates them and displays the administrative dashboard.
+3. Manages room information (create, update, delete, change availability).
+4. Manages guest reservations.
+5. Assigns maintenance or repair tasks to employees.
+6. Monitors hotel occupancy and operations.
+7. Manages employee accounts and permissions.
+8. The system saves the changes and notifies employees when a new task is assigned.
 
-1. The administrator logs into the system.
-2. The system authenticates the administrator and displays the administrative dashboard.
-3. The administrator manages room information, including creating, updating, deleting, and changing room availability.
-4. The administrator manages guest reservations.
-5. The administrator assigns maintenance or repair tasks to employees.
-6. The administrator monitors room occupancy and hotel operations.
-7. The administrator manages employee accounts and their permissions.
-8. The system saves all changes and notifies employees whenever a new task is assigned.
+## Employee Interaction
+
+1. Logs in.
+2. The system authenticates them and displays their assigned tasks.
+3. Reviews maintenance or repair requests.
+4. Updates the status of each task (Pending, In Progress, or Completed).
+5. The system records the progress and notifies the administrator.
 
 ---
 
