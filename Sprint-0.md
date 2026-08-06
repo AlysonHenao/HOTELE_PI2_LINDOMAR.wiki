@@ -188,6 +188,90 @@ Once the requirements had been identified and prioritized, the development effor
 
 ### Sprint 1 Planning
 
+# Sprint 1 Planning
+
+## Sprint Details
+| Field | Value |
+|---|---|
+| Sprint | Sprint 1 |
+| Duration | 3 weeks |
+| Start date | Monday, August 11, 2026 |
+| End date | Sunday, August 31, 2026 |
+| Tracking | Weekly 2 (11-08), Weekly 3 (18-08), Weekly 4 (25-08) |
+| Sprint Review (with Product Owner) | Monday, September 1, 2026 |
+| Sprint Retrospective | Monday, September 1, 2026, after the review |
+
+## Sprint Goal
+> By the end of Sprint 1, a guest can register, log in, search for an available room, and book it; and the administrator can maintain the room inventory and view all reservations. All business rules are validated on the server and verified with tests.
+
+Note: most of this functionality already exists in the working prototype. Sprint 1 is not about building it from scratch — it is about **hardening** it: moving from "works in the demo" to "meets the acceptance criteria, validates on the server, and is tested."
+
+## Committed Scope (sized in the GitHub Backlog, labeled `Sprint 1`)
+
+| HU | Title | Size (GitHub label) | Points |
+|---|---|---|---|
+| HU-01 | Guest Registration | M | 3 |
+| HU-02 | User Login | M | 3 |
+| HU-04 | Search Available Rooms | S | 2 |
+| HU-06 | View Room Details | S | 2 |
+| HU-08 | Create Reservation | L | 5 |
+| HU-16 | Create Room | M | 3 |
+| HU-17 | Edit Room Information | S | 2 |
+| HU-18 | Update Room Status | M | 3 |
+| HU-20 | View Guest Reservations | M | 3 |
+
+Point conversion used: S = 2, M = 3, L = 5 (GitHub only stores letter sizes; points are derived for capacity planning).
+
+**Subtotal: 26 points**
+
+## Technical Debt
+
+| ID | Task | Points |
+|---|---|---|
+| TT-01 | Split `HotelController` into module-based controllers + service layer | 3 |
+| TT-02 | Hash passwords with BCrypt | 2 |
+
+**Subtotal: 5 points**
+
+## Total Sprint Commitment: 31 points
+
+## Pending Sizing — not yet part of the GitHub Sprint 1 backlog
+
+The following user stories (finance module and cleaning staff recommendation) have **no S/M/L size label and are not tagged `Sprint 1`** in the GitHub backlog as of this planning. They must be sized and explicitly added to the sprint during Sprint Planning before they can be committed.
+
+| HU | Title | Priority (GitHub label) | Size |
+|---|---|---|---|
+| HU-30 | Record Hotel Income | Should | Not sized |
+| HU-31 | Record Hotel Expenses | Should | Not sized |
+| HU-32 | View Financial Balance | Should | Not sized |
+| HU-36 | Schedule Expense Reminders | Could | Not sized |
+| HU-37 | Cleaning Staff Recommendation | Could | Not sized |
+
+## Definition of Ready (DoR)
+A story enters the sprint only if it has: written acceptance criteria, an estimated size (S/M/L), a MoSCoW priority, and an approved mockup if it touches the UI.
+
+## Definition of Done (DoD)
+A story is done when:
+1. Code is on a `feature/HU-XX` branch, reviewed via Pull Request, and merged to `main`.
+2. **All** acceptance criteria written in the issue are met.
+3. Validation happens on the server, not only in the UI.
+4. There is at least one automated test if business logic is involved.
+5. It works on a clean `docker compose up --build`.
+6. No unhandled errors in the browser console or backend exceptions.
+7. The issue is closed, linked to its PR, and moved to "Done" on the board.
+
+## Risks
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Monolithic files (`HotelController`, `main.jsx`) causing merge conflicts | High | TT-01 first, within the first 3 days |
+| Plain-text passwords (HU-24 out of scope this sprint) | High | TT-02 covers hashing; server-side role enforcement moves to Sprint 2 |
+| No automated tests today | Medium | DoD requires them starting this sprint |
+| Finance/cleaning-staff stories not yet sized or scheduled | Medium | Size and confirm scope in Sprint Planning before committing |
+
+## Tracking
+Burndown chart over the committed points, updated at each weekly. Add **In Progress** and **In Review** columns to the "Lindomar Project" board — it currently only has Backlog and Done.
+
 # Architectural Design
 
 # Scope: MVP vs. Full Solution — LINDOMAR
