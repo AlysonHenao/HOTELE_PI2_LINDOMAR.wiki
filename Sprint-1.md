@@ -12,6 +12,13 @@ Para resolverlo se propone el Lindomar Hotel Management System, una aplicación 
 * _Empleado:_ recibe y actualiza tareas de mantenimiento asignadas.
 
 ### Misión y Visión
+* **Misión**: Brindar a hoteles pequeños y medianos una plataforma digital simple, accesible y confiable que centralice la gestión de reservas y operaciones internas, mejorando la experiencia del huésped y la eficiencia del personal, sin la complejidad ni el costo de un software empresarial.
+
+* **Visión**: Convertirnos en la solución de referencia para la gestión operativa de hoteles pequeños y medianos en la región, destacando por su facilidad de uso, bajo costo de implementación y capacidad de adaptarse al flujo de trabajo real de cada hotel.
+
+* **Coherencia con la solución propuesta**: El Lindomar Hotel Management System materializa esta misión al ofrecer una arquitectura ligera (Docker, Spring Boot, React, PostgreSQL) que puede autoalojarse a bajo costo, con una interfaz pensada para administradores sin experiencia técnica — coherente con la necesidad de hoteles pequeños que no pueden costear plataformas empresariales como Cloudbeds o Little Hotelier.
+
+* **Propuesta de valor**: A diferencia de los PMS comerciales orientados a hoteles de todos los tamaños, Lindomar está diseñado específicamente para hoteles pequeños y medianos que necesitan una solución asequible, fácil de mantener y personalizable, integrando en una sola plataforma la gestión de reservas, habitaciones, tareas de empleados y control de acceso por roles.
 
 ## Sección 2. Análisis del Mercado
 
