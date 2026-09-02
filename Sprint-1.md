@@ -34,7 +34,7 @@ El mercado ya demuestra que existe interés por implementar tecnología. Solucio
 
 Sin embargo, muchas de estas plataformas se concentran principalmente en reservas, facturación y conexión con plataformas como Booking o Expedia. Lindomar busca complementar este enfoque, poniendo mayor atención en la **operación interna del hotel**, como la coordinación de empleados, las solicitudes de los huéspedes y el seguimiento de tareas de limpieza y mantenimiento.
 
-## Referencias
+#### Referencias
 
 - Asociación Hotelera y Turística de Colombia (Cotelco). (2026). *Informes y análisis del comportamiento del sector de alojamiento turístico en Colombia*. https://cotelco.org/
 
