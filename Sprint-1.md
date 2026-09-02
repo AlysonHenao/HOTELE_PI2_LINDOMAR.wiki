@@ -34,7 +34,31 @@ El mercado ya demuestra que existe interés por implementar tecnología. Solucio
 
 Sin embargo, muchas de estas plataformas se concentran principalmente en reservas, facturación y conexión con plataformas como Booking o Expedia. Lindomar busca complementar este enfoque, poniendo mayor atención en la **operación interna del hotel**, como la coordinación de empleados, las solicitudes de los huéspedes y el seguimiento de tareas de limpieza y mantenimiento.
 
-**Fuentes consultadas:** Cotelco y DANE - Encuesta Mensual de Alojamiento (2026); Portafolio, Infobae, Forbes Colombia y LaFM (coberturas 2026 sobre ocupación, ingresos y empleo hotelero); Observatorio de Turismo - Proyecto Armenia; Hosteltur, LobbyPMS, Loggro, Hosroom y Mini Hotel Colombia (panorama de software PMS en Colombia).
+## Referencias
+
+- Asociación Hotelera y Turística de Colombia (Cotelco). (2026). *Informes y análisis del comportamiento del sector de alojamiento turístico en Colombia*. https://cotelco.org/
+
+- Departamento Administrativo Nacional de Estadística (DANE). (2026). *Encuesta Mensual de Alojamiento (EMA)*. https://www.dane.gov.co/index.php/estadisticas-por-tema/servicios/encuesta-mensual-de-alojamiento-ema
+
+- Forbes Colombia. (2026). *Información y análisis sobre la disminución de la ocupación, los ingresos y el empleo en el sector hotelero colombiano*.
+
+- Hosteltur. (2026). *Análisis sobre tendencias, tecnología y transformación digital en el sector hotelero*.
+
+- Infobae Colombia. (2026). *Cobertura sobre la caída de la ocupación hotelera, los ingresos y la situación del alojamiento formal en Colombia durante el primer semestre de 2026*.
+
+- La FM. (2026). *Cobertura sobre la situación del sector hotelero, ocupación, ingresos y empleo durante 2026*.
+
+- Loggro. (2026). *Soluciones tecnológicas para la gestión y digitalización empresarial*.
+
+- LobbyPMS. (2026). *Plataforma de gestión hotelera: reservas, habitaciones, canales de venta, facturación y reportes*. https://lobbypms.com/
+
+- Mini Hotel Colombia. (2026). *Solución PMS para la gestión de pequeños hoteles y alojamientos*.
+
+- Observatorio de Turismo – Proyecto Armenia. (2026). *Información y análisis sobre el comportamiento y las tendencias del sector turístico y de alojamiento*.
+
+- Portafolio. (2026). *Análisis sobre el comportamiento económico y turístico del sector hotelero colombiano*.
+
+- Hosroom. (2026). *Soluciones tecnológicas para la gestión de hoteles y alojamientos*.
 
 
 ### Segmentación del Mercado
