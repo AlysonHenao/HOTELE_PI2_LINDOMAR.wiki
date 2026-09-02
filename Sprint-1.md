@@ -36,7 +36,6 @@ Sin embargo, muchas de estas plataformas se concentran principalmente en reserva
 
 **Fuentes consultadas:** Cotelco y DANE - Encuesta Mensual de Alojamiento (2026); Portafolio, Infobae, Forbes Colombia y LaFM (coberturas 2026 sobre ocupación, ingresos y empleo hotelero); Observatorio de Turismo - Proyecto Armenia; Hosteltur, LobbyPMS, Loggro, Hosroom y Mini Hotel Colombia (panorama de software PMS en Colombia).
 
----
 
 ### Segmentación del Mercado
 
@@ -59,7 +58,6 @@ Por nivel de digitalización encontramos tres grupos:
 
 Por esto, Lindomar se enfocará inicialmente en **hoteles independientes de 20 a 40 habitaciones en Colombia**, que necesiten una solución sencilla y económica para organizar su operación.
 
----
 
 ### Clientes Objetivo
 
