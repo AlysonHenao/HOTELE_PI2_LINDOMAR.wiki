@@ -111,6 +111,3 @@ Se eligieron estas herramientas porque:
 - CodeQL detecta patrones de código inseguro directamente en el PR, complementando (sin reemplazar) las tareas técnicas ya planeadas.
 - No introduce fricción operativa: los resultados aparecen como alertas o checks directamente en GitHub, igual que el pipeline de CI ya configurado.
 
-### Relación con hallazgos existentes
-
-Estas herramientas no reemplazan las tareas de seguridad ya identificadas (HU-22, HU-24, TT-02), sino que sirven para detectar nuevos riesgos a medida que el código crece, y evitar que se introduzcan vulnerabilidades adicionales durante el desarrollo del Sprint 1 en adelante.
