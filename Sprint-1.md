@@ -93,4 +93,24 @@ Mediante Branch Protection Rules en GitHub, se configura `main` para que un Pull
 
 **Justificación:** Se eligió GitHub Actions porque está nativamente integrado con el repositorio (sin necesidad de configurar un servicio externo como Jenkins o CircleCI), es gratuito para repositorios de este tamaño, y permite definir fácilmente los checks obligatorios que se conectan directamente con las branch protection rules ya configuradas para GitHub Flow.
 
+### Herramientas propuestas: Dependabot + CodeQL (GitHub Advanced Security)
 
+Dado que el prototipo actual (PROTOTIPO_2) tiene limitaciones de seguridad conocidas y documentadas (contraseñas en texto plano, sin Spring Security, sin validación de permisos en el servidor — ver HU-22 y HU-24), el equipo incorpora dos herramientas de análisis de seguridad integradas nativamente en GitHub:
+
+| Herramienta | Qué analiza | Frecuencia |
+|---|---|---|
+| **Dependabot** | Vulnerabilidades conocidas (CVEs) en dependencias del proyecto (librerías de Maven/npm) | Automático, semanal + al agregar dependencias |
+| **CodeQL** | Análisis estático de seguridad del código fuente (SQL injection, XSS, manejo inseguro de credenciales, etc.) | En cada Pull Request hacia `main` |
+
+### Justificación
+
+Se eligieron estas herramientas porque:
+
+- Están integradas de forma nativa en GitHub, sin costo adicional y sin necesidad de configurar un servicio externo como SonarQube o Snyk.
+- Dependabot cubre el riesgo de dependencias desactualizadas o con vulnerabilidades reportadas, algo crítico dado que el backend usa Spring Boot y el frontend usa múltiples paquetes npm.
+- CodeQL detecta patrones de código inseguro directamente en el PR, complementando (sin reemplazar) las tareas técnicas ya planeadas como TT-02 (hash de contraseñas con BCrypt).
+- No introduce fricción operativa: los resultados aparecen como alertas o checks directamente en GitHub, igual que el pipeline de CI ya configurado.
+
+### Relación con hallazgos existentes
+
+Estas herramientas no reemplazan las tareas de seguridad ya identificadas (HU-22, HU-24, TT-02), sino que sirven para detectar nuevos riesgos a medida que el código crece, y evitar que se introduzcan vulnerabilidades adicionales durante el desarrollo del Sprint 1 en adelante.
