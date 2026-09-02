@@ -56,7 +56,7 @@ Para resolverlo se propone el Lindomar Hotel Management System, una aplicación 
 
 **Estrategia usada:** GitHub Flow
 
-Hotel Lindomar Management System sigue GitHub Flow como estrategia de ramificación (branching strategy), dado que el equipo es pequeño (5 personas) y el proyecto no requiere múltiples versiones en producción simultáneamente.
+Hotel Lindomar Management System sigue GitHub Flow como estrategia de ramificación, dado que el equipo es pequeño (5 personas) y el proyecto no requiere múltiples versiones en producción simultáneamente.
 
 **Reglas del flujo:** main es la única rama de larga duración y siempre debe estar en estado desplegable (docker compose up --build funcional).
 Cada historia de usuario o tarea técnica se desarrolla en una rama corta llamada feature/HU-XX (ejemplo: feature/HU-01, feature/TT-02).
@@ -95,7 +95,7 @@ Mediante Branch Protection Rules en GitHub, se configura `main` para que un Pull
 
 ### Herramientas de análisis de seguridad y vulnerabilidades
 
-Dado que el prototipo actual (PROTOTIPO_2) tiene limitaciones de seguridad conocidas y documentadas (contraseñas en texto plano, sin Spring Security, sin validación de permisos en el servidor — ver HU-22 y HU-24), el equipo incorpora dos herramientas de análisis de seguridad integradas nativamente en GitHub:
+Dado que el prototipo actual tiene limitaciones de seguridad conocidas y documentadas (contraseñas en texto plano, sin Spring Security, sin validación de permisos en el servidor), el equipo incorpora dos herramientas de análisis de seguridad integradas nativamente en GitHub:
 
 | Herramienta | Qué analiza | Frecuencia |
 |---|---|---|
@@ -108,7 +108,7 @@ Se eligieron estas herramientas porque:
 
 - Están integradas de forma nativa en GitHub, sin costo adicional y sin necesidad de configurar un servicio externo como SonarQube o Snyk.
 - Dependabot cubre el riesgo de dependencias desactualizadas o con vulnerabilidades reportadas, algo crítico dado que el backend usa Spring Boot y el frontend usa múltiples paquetes npm.
-- CodeQL detecta patrones de código inseguro directamente en el PR, complementando (sin reemplazar) las tareas técnicas ya planeadas como TT-02 (hash de contraseñas con BCrypt).
+- CodeQL detecta patrones de código inseguro directamente en el PR, complementando (sin reemplazar) las tareas técnicas ya planeadas.
 - No introduce fricción operativa: los resultados aparecen como alertas o checks directamente en GitHub, igual que el pipeline de CI ya configurado.
 
 ### Relación con hallazgos existentes
