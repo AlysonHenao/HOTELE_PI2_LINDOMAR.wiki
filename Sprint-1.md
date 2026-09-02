@@ -51,3 +51,46 @@ Para resolverlo se propone el Lindomar Hotel Management System, una aplicación 
 ## Análisis estático de código
 
 ## Extras
+
+### Branching Strategy
+
+**Estrategia usada:** GitHub Flow
+
+Hotel Lindomar Management System sigue GitHub Flow como estrategia de ramificación (branching strategy), dado que el equipo es pequeño (5 personas) y el proyecto no requiere múltiples versiones en producción simultáneamente.
+
+**Reglas del flujo:** main es la única rama de larga duración y siempre debe estar en estado desplegable (docker compose up --build funcional).
+Cada historia de usuario o tarea técnica se desarrolla en una rama corta llamada feature/HU-XX (ejemplo: feature/HU-01, feature/TT-02).
+Al terminar el desarrollo, se abre un Pull Request (PR) hacia main.
+El PR debe cumplir la Definition of Done antes de poder fusionarse (criterios de aceptación cumplidos, validación en servidor, pruebas si aplica, sin errores en consola). Una vez aprobado y fusionado, la rama feature/HU-XX se elimina.
+
+**Justificación:** GitHub Flow se eligió porque:
+
+* Es más simple que GitFlow (no requiere ramas develop, release o hotfix), lo cual reduce la sobrecarga de gestión para un equipo pequeño.
+* A diferencia de Trunk Based Development, permite revisión de código vía PR antes de integrar a main, dando un espacio de control de calidad que el equipo necesita al no tener aún un pipeline de CI/CD maduro.
+* Mantiene main siempre estable y desplegable, alineado con el objetivo del Sprint 1 de tener un MVP funcional en todo momento.
+
+### Pipeline de Integración
+
+**Herramienta:** GitHub Actions
+
+El equipo implementa un pipeline de integración continua usando GitHub Actions, integrado directamente en el repositorio del proyecto. El pipeline se ejecuta automáticamente en cada Pull Request hacia main y verifica que el código cumpla los estándares de calidad antes de permitir la fusión.
+
+**Etapas del pipeline (jobs)**
+
+| Job | Qué valida | Herramienta |
+|---|---|---|
+| Backend Build & Test | Compila el backend (Java 21 + Spring Boot) y ejecuta las pruebas automatizadas (JUnit) | Maven/Gradle |
+| Backend Static Analysis | Verifica estándares de nombramiento y calidad de código | Checkstyle / SpotBugs |
+| Frontend Build & Lint | Compila el frontend (React + Vite) y valida las reglas de linting | npm/Vite + ESLint |
+| Docker Build Check | Verifica que la imagen se construya correctamente (`docker compose build`) | Docker |
+
+**Regla de bloqueo**
+
+Mediante Branch Protection Rules en GitHub, se configura `main` para que un Pull Request no pueda fusionarse hasta que:
+
+1. Todos los checks del pipeline estén en estado ✅ (green).
+2. Exista al menos 1 aprobación de revisión de pares (approval).
+
+**Justificación:** Se eligió GitHub Actions porque está nativamente integrado con el repositorio (sin necesidad de configurar un servicio externo como Jenkins o CircleCI), es gratuito para repositorios de este tamaño, y permite definir fácilmente los checks obligatorios que se conectan directamente con las branch protection rules ya configuradas para GitHub Flow.
+
+
