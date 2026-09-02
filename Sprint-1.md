@@ -24,59 +24,66 @@ Para resolverlo se propone el Lindomar Hotel Management System, una aplicación 
 
 ### Investigación de mercado
 
-El sector hotelero formal en Colombia atraviesa un momento de presión estructural que hace especialmente relevante contar con herramientas de gestión eficientes y de bajo costo:
+Detrás de las cifras del sector hotelero colombiano hay una situación que afecta especialmente a los hoteles pequeños. Para un hotel como Lindomar, una menor ocupación significa habitaciones vacías y menos ingresos, mientras los gastos de nómina, servicios y mantenimiento continúan.
 
-- **Caída sostenida de la ocupación:** la ocupación hotelera nacional pasó de 61,4% en 2022 a 56,7% en 2025, y cerró el primer semestre de 2026 en 47,4% (DANE - Encuesta Mensual de Alojamiento, análisis Cotelco), su cuarto año consecutivo de descenso.
-- **Los hoteles pequeños son los más golpeados:** los establecimientos de 1 a 50 habitaciones —el segmento donde se ubica Lindomar— registran una ocupación cercana al 46%, muy por debajo de los hoteles grandes (>200 habitaciones), que superan el 60%. En el primer semestre de 2026, el 65,6% de los hoteles pequeños reportó caída en ventas (Cotelco).
-- **Presión de costos:** el incremento del salario mínimo (23% en 2026) y la reforma laboral golpean con más fuerza a los hoteles pequeños, que perdieron un 15,1% de su empleo formal en el último año, frente al 6,9% de los hoteles grandes (Observatorio de Turismo / DANE).
-- **Competencia informal:** entre 2019 y 2025 las viviendas turísticas sin registro formal (RNT) crecieron 609%, generando una competencia desigual para los hoteles formales que sí asumen cargas tributarias y laborales.
+Colombia ha presentado una disminución en la ocupación hotelera, pasando de **61,4% en 2022 a 47,4% durante el primer semestre de 2026**, según datos del DANE y análisis de Cotelco. Esta situación afecta con mayor fuerza a los establecimientos pequeños, que presentan niveles de ocupación inferiores a los hoteles de mayor tamaño.
 
-Este contexto genera un mercado de "hacer más con menos": los hoteles pequeños y medianos necesitan reducir costos operativos y mejorar su eficiencia interna, pero no pueden asumir el precio ni la complejidad de un PMS empresarial.
+Además, el aumento de los costos laborales y el crecimiento del alojamiento informal han generado mayor presión sobre estos negocios. Por esta razón, mejorar la eficiencia de la operación se vuelve cada vez más importante. Una reserva equivocada, una tarea que se pierde entre mensajes de WhatsApp o una solicitud de un huésped que no se atiende a tiempo pueden representar pérdidas para el hotel.
 
-En paralelo, el mercado de software de gestión hotelera (PMS) para este segmento ya está en expansión en Colombia. Plataformas como **LobbyPMS** (más de 500 hoteles en Colombia y Latinoamérica, nacida como spin-off apoyado por la Universidad Nacional y MinTIC), **MiniHotel PMS** (más de 1.400 alojamientos) y **Segurihotel** confirman que existe demanda real y validada por hoteles pequeños y medianos que buscan digitalizar sus operaciones sin asumir el costo de soluciones como Cloudbeds u Opera PMS. Sin embargo, la mayoría de estas herramientas se enfocan en el motor de reservas y el channel manager (conexión con OTAs como Booking o Expedia), y dejan en segundo plano la **gestión operativa interna** (tareas de mantenimiento, comunicación entre roles, solicitudes de huéspedes en tiempo real), que es justamente el vacío que Lindomar busca cubrir.
+El mercado ya demuestra que existe interés por implementar tecnología. Soluciones como **LobbyPMS** y **MiniHotel PMS** muestran que los hoteles pequeños están dispuestos a utilizar herramientas digitales cuando estas son sencillas y accesibles.
 
-**Fuentes consultadas:** Cotelco (Asociación Hotelera y Turística de Colombia) y DANE - Encuesta Mensual de Alojamiento (2026); Observatorio de Turismo - Proyecto Armenia; Portafolio, Infobae y Forbes Colombia (coberturas 2026 sobre ocupación y empleo hotelero); Hosteltur, Loggro y Hosroom (panorama de software PMS en Colombia).
+Sin embargo, muchas de estas plataformas se concentran principalmente en reservas, facturación y conexión con plataformas como Booking o Expedia. Lindomar busca complementar este enfoque, poniendo mayor atención en la **operación interna del hotel**, como la coordinación de empleados, las solicitudes de los huéspedes y el seguimiento de tareas de limpieza y mantenimiento.
+
+**Fuentes consultadas:** Cotelco y DANE - Encuesta Mensual de Alojamiento (2026); Portafolio, Infobae, Forbes Colombia y LaFM (coberturas 2026 sobre ocupación, ingresos y empleo hotelero); Observatorio de Turismo - Proyecto Armenia; Hosteltur, LobbyPMS, Loggro, Hosroom y Mini Hotel Colombia (panorama de software PMS en Colombia).
+
+---
 
 ### Segmentación del Mercado
 
-El mercado se segmenta considerando el tamaño del hotel y su nivel de madurez digital, ya que ambos factores determinan la capacidad de pago y la necesidad real de un sistema como Lindomar.
+Para definir el mercado de Lindomar se tienen en cuenta principalmente el **tamaño del hotel y su nivel de digitalización**.
 
-**Por tamaño del establecimiento:**
+**Por tamaño**, el segmento principal son los hoteles de **20 a 40 habitaciones**, ya que tienen suficiente movimiento para necesitar una herramienta de gestión, pero normalmente no cuentan con el presupuesto o la necesidad de utilizar sistemas empresariales complejos.
 
-| Segmento | Habitaciones | Relevancia para Lindomar |
+| Segmento | Habitaciones | ¿Por qué importa? |
 | --- | --- | --- |
-| Micro-hoteles / hostales | 1–20 | Alto potencial, pero con presupuesto muy limitado; buscan la solución más simple posible |
-| **Hoteles pequeños (segmento objetivo)** | **20–40** | **Coincide con el dimensionamiento definido para Lindomar en Sprint 0; suficiente volumen de operación para justificar un sistema, sin la complejidad de una cadena** |
-| Hoteles medianos | 51–150 | Potencial secundario; probablemente ya usan algún PMS comercial, requeriría diferenciación adicional |
-| Hoteles grandes / cadenas | +150 | Fuera de alcance; ya cuentan con sistemas empresariales (Opera PMS, Cloudbeds Enterprise) |
+| Micro-hoteles / hostales | 1–20 | Tienen necesidades similares, pero su presupuesto puede limitar la adopción de software. |
+| **Hoteles pequeños (objetivo)** | **20–40** | **Segmento principal de Lindomar y acorde con el dimensionamiento definido en Sprint 0.** |
+| Hoteles medianos | 51–150 | Posible mercado futuro, aunque muchos ya utilizan PMS comerciales. |
+| Hoteles grandes / cadenas | +150 | Fuera del alcance inicial por utilizar sistemas empresariales más robustos. |
 
-**Por nivel de madurez digital:**
+Por nivel de digitalización encontramos tres grupos:
 
-- **Operación manual o en Excel/papel:** hoteles que gestionan reservas, tareas y finanzas sin ningún sistema digital. Es el segmento con mayor dolor y el más receptivo a un cambio, pero requiere una curva de adopción sencilla.
-- **Usan solo un motor de reservas u OTA (Booking/Airbnb):** tienen presencia digital de cara al huésped, pero ninguna herramienta para coordinar al personal interno (mantenimiento, limpieza, solicitudes).
-- **Ya usan un PMS comercial general:** cubren reservas y facturación, pero según los hallazgos de la investigación, estas plataformas priorizan el channel manager y dejan débil la gestión operativa interna (tareas y comunicación entre roles), que es el diferencial de Lindomar.
+- **Hoteles que trabajan manualmente:** utilizan Excel, WhatsApp y cuadernos para organizar reservas y tareas.
+- **Hoteles que utilizan OTAs:** tienen presencia en plataformas como Booking o Airbnb, pero mantienen gran parte de su operación interna de forma manual.
+- **Hoteles con PMS:** tienen digitalizadas las reservas y otros procesos, pero pueden seguir teniendo dificultades para coordinar las tareas internas.
 
-**Segmento priorizado:** hoteles independientes (no cadenas) de 20 a 40 habitaciones, en Colombia, sin equipo de TI propio, que actualmente operan de forma manual o con herramientas dispersas (Excel, WhatsApp, cuadernos) para coordinar reservas y tareas del personal.
+Por esto, Lindomar se enfocará inicialmente en **hoteles independientes de 20 a 40 habitaciones en Colombia**, que necesiten una solución sencilla y económica para organizar su operación.
+
+---
 
 ### Clientes Objetivo
 
-**Cliente objetivo primario — Administrador/propietario de hotel pequeño**
+#### El administrador del hotel — quien decide si compra o no
 
-- Dueño o gerente de un hotel independiente de 20-40 habitaciones, sin formación técnica ni personal de sistemas.
-- Preocupación principal: sostener la ocupación y los ingresos en un entorno donde la ocupación de su segmento (~46%) y las ventas vienen cayendo, mientras los costos laborales suben.
-- Hoy coordina reservas, mantenimiento y equipo por medios informales (Excel, WhatsApp, papel), lo que le genera errores, doble reserva de habitaciones y falta de visibilidad sobre lo que pasa en el hotel en tiempo real.
-- Busca una herramienta con una relación costo-beneficio clara: no puede pagar tarifas de software empresarial (Cloudbeds, Opera) ni asumir la complejidad de implementación de esos sistemas, pero sí valora poder autohospedar la solución con `docker compose up` a bajo costo, como ya se definió en el diseño arquitectónico de Lindomar (Sprint 0).
-- Prioriza la simplicidad de uso por encima de funciones avanzadas: quiere ver ocupación, reservas y tareas pendientes de un vistazo, no un dashboard complejo pensado para una cadena hotelera.
+Es el propietario, gerente o administrador del hotel. Es quien debe controlar reservas, disponibilidad, empleados y problemas del día a día. Actualmente puede tener esta información repartida entre Excel, WhatsApp y otros medios.
 
-**Cliente objetivo secundario — Huésped que reserva directamente**
+Lindomar busca facilitar su trabajo ofreciéndole una visión clara de las reservas, habitaciones disponibles y tareas pendientes, sin exigir conocimientos técnicos avanzados. La idea es que pueda implementar y utilizar el sistema fácilmente.
 
-- Viajero nacional (el turismo doméstico es el que más ha caído según Cotelco, por lo que recuperar reservas directas es clave para el hotel) que busca alojamiento y valora poder filtrar por tipo de habitación, precio, capacidad y servicios sin pasar por comisiones de OTAs.
-- Espera un proceso de reserva simple y una comunicación fluida con el hotel durante su estadía (solicitudes de atención a la habitación).
+#### El huésped — quien reserva directamente
 
-**Usuario objetivo interno — Empleado operativo**
+Es la persona que utiliza la plataforma para consultar y realizar una reserva. Busca encontrar rápidamente una habitación según características como precio, capacidad, balcón o posibilidad de llevar mascotas.
 
-- Personal de mantenimiento/limpieza que hoy recibe tareas de forma verbal o por mensajes sueltos, sin trazabilidad.
-- Necesita un canal claro y simple para ver sus tareas asignadas y actualizar su estado, sin curva de aprendizaje.
+Además, durante su estadía puede utilizar Lindomar para realizar solicitudes y comunicarse con el hotel de una manera más organizada.
+
+#### El empleado — quien utiliza el sistema todos los días
+
+Principalmente corresponde al personal de limpieza y mantenimiento. Actualmente puede recibir instrucciones mediante mensajes o de manera verbal, lo que facilita que algunas tareas se olviden o no tengan seguimiento.
+
+Con Lindomar podrá consultar sus tareas, conocer qué debe realizar y actualizar su estado cuando las termine, facilitando también el seguimiento por parte del administrador.
+
+Estos tres perfiles corresponden a los roles definidos en Lindomar desde el Sprint 0 mediante **RBAC: Huésped, Administrador y Empleado**. Cada uno tiene necesidades diferentes, pero todos forman parte de una misma operación.
+
+Por eso, Lindomar busca **conectar la gestión de reservas con la operación diaria del hotel**, reduciendo procesos manuales y mejorando la comunicación entre administradores, empleados y huéspedes.
 
 
 ## Sección 3. Producto o Servicio
