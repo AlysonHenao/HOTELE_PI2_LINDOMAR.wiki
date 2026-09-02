@@ -78,8 +78,6 @@ El mercado se segmenta considerando el tamaño del hotel y su nivel de madurez d
 - Personal de mantenimiento/limpieza que hoy recibe tareas de forma verbal o por mensajes sueltos, sin trazabilidad.
 - Necesita un canal claro y simple para ver sus tareas asignadas y actualizar su estado, sin curva de aprendizaje.
 
-Estos tres perfiles validan directamente el modelo de roles (Huésped, Administrador, Empleado) definido en el RBAC de Lindomar desde el Sprint 0: cada uno tiene una necesidad distinta, y el valor del producto está en resolver las tres de forma integrada en una sola plataforma económica.
-
 
 ## Sección 3. Producto o Servicio
 
