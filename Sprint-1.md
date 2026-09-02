@@ -137,7 +137,7 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 Hotel Lindomar Management System sigue GitHub Flow como estrategia de ramificación, dado que el equipo es pequeño (5 personas) y el proyecto no requiere múltiples versiones en producción simultáneamente.
 
 **Reglas del flujo:** main es la única rama de larga duración y siempre debe estar en estado desplegable (docker compose up --build funcional).
-Cada historia de usuario o tarea técnica se desarrolla en una rama corta llamada feature/HU-XX (ejemplo: feature/HU-01, feature/TT-02).
+Cada historia de usuario o tarea técnica se desarrolla en una rama corta con un nombre descriptivo (por ejemplo: `feature/HU-01`, `feature/TT-02` o `feature/EXTRA-02-ci`).
 Al terminar el desarrollo, se abre un Pull Request (PR) hacia main.
 El PR debe cumplir la Definition of Done antes de poder fusionarse (criterios de aceptación cumplidos, validación en servidor, pruebas si aplica, sin errores en consola). Una vez aprobado y fusionado, la rama feature/HU-XX se elimina.
 
@@ -157,17 +157,18 @@ El equipo implementa un pipeline de integración continua usando GitHub Actions,
 
 | Job | Qué valida | Herramienta |
 |---|---|---|
-| Backend Build & Test | Compila el backend (Java 21 + Spring Boot) y ejecuta las pruebas automatizadas (JUnit) | Maven/Gradle |
-| Backend Static Analysis | Verifica estándares de nombramiento y calidad de código | Checkstyle / SpotBugs |
-| Frontend Build & Lint | Compila el frontend (React + Vite) y valida las reglas de linting | npm/Vite + ESLint |
+| Backend Build & Test | Compila el backend con Java 21 y ejecuta las pruebas automatizadas (JUnit) mediante `mvn verify` | Maven |
+| Frontend Build | Instala las dependencias con `npm ci` y compila el frontend (React + Vite) | npm/Vite |
 | Docker Build Check | Verifica que la imagen se construya correctamente (`docker compose build`) | Docker |
 
 **Regla de bloqueo**
 
-Mediante Branch Protection Rules en GitHub, se configura `main` para que un Pull Request no pueda fusionarse hasta que:
+Mediante Branch Protection Rules en GitHub, `main` debe configurarse para que un Pull Request no pueda fusionarse hasta que:
 
 1. Todos los checks del pipeline estén en estado ✅ (green).
 2. Exista al menos 1 aprobación de revisión de pares (approval).
+
+La aprobación de pares ya está configurada. Después de fusionar el PR del pipeline, la persona propietaria del repositorio debe agregar como verificaciones obligatorias `Backend - Build and test`, `Frontend - Build` y `Docker - Build images`, ya que este cambio requiere permisos administrativos.
 
 **Justificación:** Se eligió GitHub Actions porque está nativamente integrado con el repositorio (sin necesidad de configurar un servicio externo como Jenkins o CircleCI), es gratuito para repositorios de este tamaño, y permite definir fácilmente los checks obligatorios que se conectan directamente con las branch protection rules ya configuradas para GitHub Flow.
 
@@ -177,7 +178,7 @@ Dado que el prototipo actual tiene limitaciones de seguridad conocidas y documen
 
 | Herramienta | Qué analiza | Frecuencia |
 |---|---|---|
-| **Dependabot** | Vulnerabilidades conocidas (CVEs) en dependencias del proyecto (librerías de Maven/npm) | Automático, semanal + al agregar dependencias |
+| **Dependabot** | Versiones y vulnerabilidades conocidas (CVEs) en dependencias Maven/npm | Revisión semanal de versiones; alertas de seguridad cuando GitHub detecta una dependencia vulnerable |
 | **CodeQL** | Análisis estático de seguridad del código fuente (SQL injection, XSS, manejo inseguro de credenciales, etc.) | En cada Pull Request hacia `main` |
 
 ### Justificación
@@ -185,7 +186,7 @@ Dado que el prototipo actual tiene limitaciones de seguridad conocidas y documen
 Se eligieron estas herramientas porque:
 
 - Están integradas de forma nativa en GitHub, sin costo adicional y sin necesidad de configurar un servicio externo como SonarQube o Snyk.
-- Dependabot cubre el riesgo de dependencias desactualizadas o con vulnerabilidades reportadas, algo crítico dado que el backend usa Spring Boot y el frontend usa múltiples paquetes npm.
+- Dependabot realiza actualizaciones semanales mediante `.github/dependabot.yml`. Las actualizaciones de seguridad dependen además de que Dependabot Alerts y Dependabot Security Updates estén habilitados en la configuración del repositorio.
 - CodeQL detecta patrones de código inseguro directamente en el PR, complementando (sin reemplazar) las tareas técnicas ya planeadas.
 - No introduce fricción operativa: los resultados aparecen como alertas o checks directamente en GitHub, igual que el pipeline de CI ya configurado.
 
