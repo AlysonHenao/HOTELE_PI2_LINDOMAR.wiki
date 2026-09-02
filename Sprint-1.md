@@ -93,7 +93,7 @@ Mediante Branch Protection Rules en GitHub, se configura `main` para que un Pull
 
 **Justificación:** Se eligió GitHub Actions porque está nativamente integrado con el repositorio (sin necesidad de configurar un servicio externo como Jenkins o CircleCI), es gratuito para repositorios de este tamaño, y permite definir fácilmente los checks obligatorios que se conectan directamente con las branch protection rules ya configuradas para GitHub Flow.
 
-### Herramientas propuestas: Dependabot + CodeQL (GitHub Advanced Security)
+### Herramientas de análisis de seguridad y vulnerabilidades
 
 Dado que el prototipo actual (PROTOTIPO_2) tiene limitaciones de seguridad conocidas y documentadas (contraseñas en texto plano, sin Spring Security, sin validación de permisos en el servidor — ver HU-22 y HU-24), el equipo incorpora dos herramientas de análisis de seguridad integradas nativamente en GitHub:
 
