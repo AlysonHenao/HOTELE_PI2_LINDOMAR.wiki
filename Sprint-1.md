@@ -79,8 +79,6 @@ Principalmente corresponde al personal de limpieza y mantenimiento. Actualmente 
 
 Con Lindomar podrá consultar sus tareas, conocer qué debe realizar y actualizar su estado cuando las termine, facilitando también el seguimiento por parte del administrador.
 
-Estos tres perfiles corresponden a los roles definidos en Lindomar desde el Sprint 0 mediante **RBAC: Huésped, Administrador y Empleado**. Cada uno tiene necesidades diferentes, pero todos forman parte de una misma operación.
-
 Por eso, Lindomar busca **conectar la gestión de reservas con la operación diaria del hotel**, reduciendo procesos manuales y mejorando la comunicación entre administradores, empleados y huéspedes.
 
 
