@@ -186,7 +186,6 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 | CP-21 | CA-02 | Ingresar como admin/empleado y buscar reservas de un cliente | Muestra solo las reservas de ese cliente |
 | CP-22 | CA-01 | Huésped sin reservas abre "Mis reservas" | Lista vacía, sin error |
 
----
 
 ### Ejecución de Pruebas y Reporte de Errores
 
@@ -217,7 +216,6 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 Todo CP que quede en "Falló" debe generar un Issue tipo `bug` en GitHub: pasos para reproducir, resultado esperado vs. obtenido, evidencia, y referencia a la HU/CP que lo detectó. Anota el número del Issue en la columna "Bug reportado".
 
----
 
 ### Conexión HU–CP–Errores
 
