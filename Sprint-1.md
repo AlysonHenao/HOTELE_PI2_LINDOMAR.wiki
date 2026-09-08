@@ -106,21 +106,107 @@ Con Lindomar podrá consultar sus tareas, conocer qué debe realizar y actualiza
 Por eso, Lindomar busca **conectar la gestión de reservas con la operación diaria del hotel**, reduciendo procesos manuales y mejorando la comunicación entre administradores, empleados y huéspedes.
 
 
-## Sección 3. Producto o Servicio
+# Diseño de Casos de Pruebas Funcionales – Sprint 1
 
-### Descripción del Producto/Servicio
+## 1. Casos de Prueba (CP)
 
-### Propuesta de Valor
+### HU-01: Registro de huésped
+**CA-01:** Dado que el usuario no tiene cuenta, cuando completa el formulario de registro con datos válidos, entonces el sistema crea la cuenta y permite iniciar sesión.
+**CA-02:** Dado que el correo ya está registrado, cuando el usuario intenta registrarse con ese correo, entonces el sistema muestra un error y no crea la cuenta duplicada.
 
-# Diseño de casos de Pruebas Funcionales
+| CP-ID | CA | Pasos | Resultado esperado | Resultado | Evidencia |
+|-------|----|-------|---------------------|-----------|-----------|
+| CP-01 | CA-01 | Ir a "Registrarse" → llenar nombre, correo, contraseña válidos → enviar | Cuenta creada, redirige a login/dashboard | Pendiente | |
+| CP-02 | CA-02 | Registrarse con un correo ya existente (ej. huesped@lindomar.co) | Mensaje de error, no crea duplicado | Pendiente | |
+| CP-03 | CA-01 | Enviar formulario con campos vacíos o contraseña muy corta | Mensaje de validación, no crea cuenta | Pendiente | |
 
-## Casos de Pruebas (CP)
+### HU-02: Login
+**CA-01:** Dado un usuario registrado, cuando ingresa credenciales correctas, entonces accede a su panel según su rol (huésped/empleado/administrador).
+**CA-02:** Dado credenciales incorrectas, cuando intenta iniciar sesión, entonces el sistema muestra un error y no otorga acceso.
 
-### Casos de Pruebas
+| CP-ID | CA | Pasos | Resultado esperado | Resultado | Evidencia |
+|-------|----|-------|---------------------|-----------|-----------|
+| CP-04 | CA-01 | Login con huesped@lindomar.co / demo123 | Accede al panel de huésped | Pendiente | |
+| CP-05 | CA-01 | Login con empleado@lindomar.co / demo123 | Accede al panel de empleado | Pendiente | |
+| CP-06 | CA-01 | Login con admin@lindomar.co / demo123 | Accede al panel de administrador | Pendiente | |
+| CP-07 | CA-02 | Login con contraseña incorrecta | Mensaje de error, no ingresa | Pendiente | |
 
-### Ejecución de Pruebas y Reportes de Errores
+### HU-04: Buscar habitaciones disponibles
+**CA-01:** Dado un rango de fechas y filtros, cuando el huésped busca, entonces el sistema muestra solo las habitaciones disponibles que cumplen los filtros.
+**CA-02:** Dado que no hay habitaciones que cumplan los filtros, cuando busca, entonces el sistema muestra un mensaje de "sin resultados".
 
-### Conexión HU-CP-Errores
+| CP-ID | CA | Pasos | Resultado esperado | Resultado | Evidencia |
+|-------|----|-------|---------------------|-----------|-----------|
+| CP-08 | CA-01 | Buscar con fechas válidas y filtro de capacidad/tipo | Lista solo habitaciones disponibles que cumplen filtro | Pendiente | |
+| CP-09 | CA-02 | Buscar con filtros que ninguna habitación cumple | Mensaje "sin resultados", sin errores | Pendiente | |
+| CP-10 | CA-01 | Buscar con fecha de salida anterior a la de entrada | Mensaje de validación, no ejecuta búsqueda | Pendiente | |
+
+### HU-06: Ver detalle de habitación
+**CA-01:** Dado que una habitación existe, cuando el huésped selecciona verla, entonces el sistema muestra su información completa (fotos, precio, capacidad, servicios).
+
+| CP-ID | CA | Pasos | Resultado esperado | Resultado | Evidencia |
+|-------|----|-------|---------------------|-----------|-----------|
+| CP-11 | CA-01 | Seleccionar una habitación desde el listado de búsqueda | Muestra detalle completo (fotos, precio, capacidad) | Pendiente | |
+| CP-12 | CA-01 | Acceder a una habitación inexistente/eliminada (URL directa) | Mensaje de error o "no encontrado" | Pendiente | |
+
+### HU-08: Hacer reserva
+**CA-01:** Dada una habitación disponible en las fechas seleccionadas, cuando el huésped confirma la reserva, entonces el sistema la crea y descuenta la disponibilidad.
+**CA-02:** Dado que las fechas seleccionadas ya están reservadas, cuando el huésped intenta confirmar, entonces el sistema muestra un error y no crea la reserva.
+
+| CP-ID | CA | Pasos | Resultado esperado | Resultado | Evidencia |
+|-------|----|-------|---------------------|-----------|-----------|
+| CP-13 | CA-01 | Seleccionar habitación disponible, elegir fechas válidas, confirmar | Reserva creada, aparece en "Mis reservas" | Pendiente | |
+| CP-14 | CA-02 | Intentar reservar una habitación ya ocupada en esas fechas | Mensaje de error, no crea reserva duplicada | Pendiente | |
+| CP-15 | CA-01 | Intentar reservar con fecha de salida antes de la de entrada | Mensaje de validación, no crea reserva | Pendiente | |
+
+### HU-16: Editar información de habitación
+**CA-01:** Dado que el administrador edita datos de una habitación existente, cuando guarda cambios válidos, entonces el sistema actualiza la información.
+**CA-02:** Dado que deja campos obligatorios vacíos o con datos inválidos, cuando intenta guardar, entonces el sistema muestra error y no guarda.
+
+| CP-ID | CA | Pasos | Resultado esperado | Resultado | Evidencia |
+|-------|----|-------|---------------------|-----------|-----------|
+| CP-16 | CA-01 | Editar precio/descripción de una habitación existente y guardar | Cambios reflejados en el listado y detalle | Pendiente | |
+| CP-17 | CA-02 | Guardar con precio negativo o campos vacíos | Mensaje de error, no guarda | Pendiente | |
+
+### HU-17: Editar el estado de la habitación
+**CA-01:** Dado una habitación existente, cuando el admin/empleado cambia su estado (disponible/ocupada/mantenimiento), entonces el sistema lo actualiza y se refleja en el mapa de disponibilidad.
+
+| CP-ID | CA | Pasos | Resultado esperado | Resultado | Evidencia |
+|-------|----|-------|---------------------|-----------|-----------|
+| CP-18 | CA-01 | Cambiar estado de una habitación a "mantenimiento" | Estado actualizado, visible en el mapa | Pendiente | |
+| CP-19 | CA-01 | Cambiar estado de una habitación con reserva activa | Verificar comportamiento esperado (bloqueo o alerta) | Pendiente | |
+
+### HU-18: Ver las reservaciones de un cliente
+**CA-01:** Dado un huésped autenticado, cuando accede a "Mis reservas", entonces ve el listado de sus reservas.
+**CA-02:** Dado un empleado/administrador, cuando consulta las reservas de un cliente específico, entonces el sistema muestra solo las de ese cliente.
+
+| CP-ID | CA | Pasos | Resultado esperado | Resultado | Evidencia |
+|-------|----|-------|---------------------|-----------|-----------|
+| CP-20 | CA-01 | Ingresar como huésped y abrir "Mis reservas" | Lista sus reservas activas y pasadas | Pendiente | |
+| CP-21 | CA-02 | Ingresar como admin/empleado y buscar reservas de un cliente | Muestra solo las reservas de ese cliente | Pendiente | |
+| CP-22 | CA-01 | Huésped sin reservas abre "Mis reservas" | Lista vacía, sin error | Pendiente | |
+
+---
+
+## 2. Ejecución de Pruebas y Reporte de Errores
+
+- Ejecutar cada CP marcando **Resultado: Pasó / Falló** y adjuntar evidencia (captura/video).
+- Todo CP que falle genera un Issue tipo `bug` en GitHub con: pasos para reproducir, resultado esperado vs. obtenido, evidencia, y referencia a la HU y al CP que lo detectó.
+
+---
+
+## 3. Conexión HU–CP–Errores
+
+| HU | CA | CP | Resultado | Bug (si aplica) |
+|----|----|----|-----------|------------------|
+| HU-01 Registro | CA-01/02 | CP-01, CP-02, CP-03 | Pendiente | — |
+| HU-02 Login | CA-01/02 | CP-04 a CP-07 | Pendiente | — |
+| HU-04 Buscar habitaciones | CA-01/02 | CP-08, CP-09, CP-10 | Pendiente | — |
+| HU-06 Ver detalle habitación | CA-01 | CP-11, CP-12 | Pendiente | — |
+| HU-08 Hacer reserva | CA-01/02 | CP-13, CP-14, CP-15 | Pendiente | — |
+| HU-16 Editar info. habitación | CA-01/02 | CP-16, CP-17 | Pendiente | — |
+| HU-17 Editar estado habitación | CA-01 | CP-18, CP-19 | Pendiente | — |
+| HU-18 Ver reservas de cliente | CA-01/02 | CP-20, CP-21, CP-22 | Pendiente | — |
 
 # Calidad del Software
 
