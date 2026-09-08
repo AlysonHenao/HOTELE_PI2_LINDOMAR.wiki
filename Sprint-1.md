@@ -106,7 +106,7 @@ Con Lindomar podrá consultar sus tareas, conocer qué debe realizar y actualiza
 Por eso, Lindomar busca **conectar la gestión de reservas con la operación diaria del hotel**, reduciendo procesos manuales y mejorando la comunicación entre administradores, empleados y huéspedes.
 
 
-# Diseño de Casos de Pruebas Funcionales 
+## Diseño de Casos de Pruebas Funcionales 
 
 ## Casos de Prueba (CP)
 
