@@ -106,9 +106,9 @@ Con Lindomar podrá consultar sus tareas, conocer qué debe realizar y actualiza
 Por eso, Lindomar busca **conectar la gestión de reservas con la operación diaria del hotel**, reduciendo procesos manuales y mejorando la comunicación entre administradores, empleados y huéspedes.
 
 
-# Diseño de Casos de Pruebas Funcionales – Sprint 1
+# Diseño de Casos de Pruebas Funcionales 
 
-## 1. Casos de Prueba (CP)
+## Casos de Prueba (CP)
 
 ### HU-01: Registro de huésped
 **CA-01:** Dado que el usuario no tiene cuenta, cuando completa el formulario de registro con datos válidos, entonces el sistema crea la cuenta y permite iniciar sesión.
@@ -188,14 +188,14 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 ---
 
-## 2. Ejecución de Pruebas y Reporte de Errores
+## Ejecución de Pruebas y Reporte de Errores
 
 - Ejecutar cada CP marcando **Resultado: Pasó / Falló** y adjuntar evidencia (captura/video).
 - Todo CP que falle genera un Issue tipo `bug` en GitHub con: pasos para reproducir, resultado esperado vs. obtenido, evidencia, y referencia a la HU y al CP que lo detectó.
 
 ---
 
-## 3. Conexión HU–CP–Errores
+## Conexión HU–CP–Errores
 
 | HU | CA | CP | Resultado | Bug (si aplica) |
 |----|----|----|-----------|------------------|
