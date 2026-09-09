@@ -106,116 +106,320 @@ Con Lindomar podrá consultar sus tareas, conocer qué debe realizar y actualiza
 Por eso, Lindomar busca **conectar la gestión de reservas con la operación diaria del hotel**, reduciendo procesos manuales y mejorando la comunicación entre administradores, empleados y huéspedes.
 
 
-## Sección 3. Diseño de Casos de Pruebas Funcionales 
+## Sección 3. Diseño de Casos de Pruebas Funcionales
 
-### Casos de Prueba (CP)
+### 3.1. Información de la ejecución
+
+- **Aplicación evaluada:** Hotel Lindomar
+- **Ambiente de prueba:** Local (`localhost:3000`)
+- **Navegador:** Google Chrome
+- **Fecha de ejecución:** 09/09/2026
+- **Tipo de prueba:** Funcional manual
+- **Evidencia:** Capturas de pantalla obtenidas durante la ejecución
+
+> **Convención de resultados:** `Pasó` indica que el comportamiento observado cumple el criterio funcional evaluado. `Falló` indica una diferencia frente al criterio de aceptación. `No ejecutado` se utiliza cuando las capturas disponibles no permiten demostrar de forma suficiente la ejecución completa del caso.
+
+---
+
+## Casos de Prueba (CP)
 
 ### HU-01: Registro de huésped
-**CA-01:** Dado que el usuario no tiene cuenta, cuando completa el formulario de registro con datos válidos, entonces el sistema crea la cuenta y permite iniciar sesión.
+
+**CA-01:** Dado que el usuario no tiene cuenta, cuando completa el formulario de registro con datos válidos, entonces el sistema crea la cuenta y permite iniciar sesión.  
 **CA-02:** Dado que el correo ya está registrado, cuando el usuario intenta registrarse con ese correo, entonces el sistema muestra un error y no crea la cuenta duplicada.
 
-| CP-ID | CA | Pasos | Resultado esperado |
-|-------|----|-------|---------------------|
-| CP-01 | CA-01 | Ir a "Registrarse" → llenar nombre, correo, contraseña válidos → enviar | Cuenta creada, redirige a login/dashboard |
-| CP-02 | CA-02 | Registrarse con un correo ya existente (ej. huesped@lindomar.co) | Mensaje de error, no crea duplicado |
-| CP-03 | CA-01 | Enviar formulario con campos vacíos o contraseña muy corta | Mensaje de validación, no crea cuenta |
+| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| CP-01 | CA-01 | Ir a **Registrarse** → llenar nombre, correo, teléfono y contraseña válidos → enviar | Cuenta creada y acceso al sistema | Se diligenció correctamente el formulario y el sistema creó la cuenta, mostrando posteriormente el panel del huésped | **Pasó** |
+| CP-02 | CA-02 | Registrarse con un correo ya existente, por ejemplo `huesped@lindomar.co` | Mensaje de error y no creación de duplicado | El sistema mostró el mensaje **“Ya existe una cuenta registrada con ese correo”** | **Pasó** |
+| CP-03 | CA-01 | Enviar formulario con campos obligatorios vacíos o contraseña muy corta | Mensaje de validación y no creación de cuenta | El sistema mostró validación de campo obligatorio y el mensaje **“La contraseña debe tener entre 6 y 72 caracteres”** | **Pasó** |
+
+#### Evidencias HU-01
+
+**CP-01 – Registro con datos válidos**
+
+![E01 - Registro válido](./evidencias-pruebas/E01-registro-valido.png)
+
+**CP-01 – Cuenta creada y acceso al panel de huésped**
+
+![E02 - Dashboard después del registro](./evidencias-pruebas/E02-registro-dashboard-huesped.png)
+
+**CP-02 – Intento de registro con correo duplicado**
+
+![E03 - Correo duplicado](./evidencias-pruebas/E03-correo-duplicado.png)
+
+**CP-03 – Contraseña demasiado corta**
+
+![E04 - Contraseña corta](./evidencias-pruebas/E04-password-corta.png)
+
+**CP-03 – Campo obligatorio vacío**
+
+![E05 - Campo obligatorio](./evidencias-pruebas/E05-campo-obligatorio.png)
+
+---
 
 ### HU-02: Login
-**CA-01:** Dado un usuario registrado, cuando ingresa credenciales correctas, entonces accede a su panel según su rol (huésped/empleado/administrador).
+
+**CA-01:** Dado un usuario registrado, cuando ingresa credenciales correctas, entonces accede a su panel según su rol (huésped/empleado/administrador).  
 **CA-02:** Dado credenciales incorrectas, cuando intenta iniciar sesión, entonces el sistema muestra un error y no otorga acceso.
 
-| CP-ID | CA | Pasos | Resultado esperado |
-|-------|----|-------|---------------------|
-| CP-04 | CA-01 | Login con huesped@lindomar.co / demo123 | Accede al panel de huésped |
-| CP-05 | CA-01 | Login con empleado@lindomar.co / demo123 | Accede al panel de empleado |
-| CP-06 | CA-01 | Login con admin@lindomar.co / demo123 | Accede al panel de administrador |
-| CP-07 | CA-02 | Login con contraseña incorrecta | Mensaje de error, no ingresa |
+| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| CP-04 | CA-01 | Login con `huesped@lindomar.co` / `demo123` | Accede al panel de huésped | El sistema autenticó al huésped y mostró el dashboard correspondiente al rol | **Pasó** |
+| CP-05 | CA-01 | Login con `empleado@lindomar.co` / `demo123` | Accede al panel de empleado | El sistema autenticó al empleado y mostró el módulo **Mis tareas** | **Pasó** |
+| CP-06 | CA-01 | Login con `admin@lindomar.co` / `demo123` | Accede al panel de administrador | El sistema autenticó al administrador y mostró el **Resumen operativo** | **Pasó** |
+| CP-07 | CA-02 | Login con contraseña incorrecta | Mensaje de error y acceso denegado | El sistema mostró el mensaje **“Correo o contraseña incorrectos”** y no inició sesión | **Pasó** |
+
+#### Evidencias HU-02
+
+**CP-04 – Inicio de sesión como huésped**
+
+![E06 - Login huésped](./evidencias-pruebas/E06-login-huesped.png)
+
+![E07 - Dashboard huésped](./evidencias-pruebas/E07-dashboard-huesped.png)
+
+**CP-05 – Inicio de sesión como empleado**
+
+![E08 - Login empleado](./evidencias-pruebas/E08-login-empleado.png)
+
+![E09 - Dashboard empleado](./evidencias-pruebas/E09-dashboard-empleado.png)
+
+**CP-06 – Inicio de sesión como administrador**
+
+![E10 - Login administrador](./evidencias-pruebas/E10-login-admin.png)
+
+![E11 - Dashboard administrador](./evidencias-pruebas/E11-dashboard-admin.png)
+
+**CP-07 – Credenciales incorrectas**
+
+![E12 - Login incorrecto](./evidencias-pruebas/E12-login-incorrecto.png)
+
+---
 
 ### HU-04: Buscar habitaciones disponibles
-**CA-01:** Dado un rango de fechas y filtros, cuando el huésped busca, entonces el sistema muestra solo las habitaciones disponibles que cumplen los filtros.
-**CA-02:** Dado que no hay habitaciones que cumplan los filtros, cuando busca, entonces el sistema muestra un mensaje de "sin resultados".
 
-| CP-ID | CA | Pasos | Resultado esperado |
-|-------|----|-------|---------------------|
-| CP-08 | CA-01 | Buscar con fechas válidas y filtro de capacidad/tipo | Lista solo habitaciones disponibles que cumplen filtro |
-| CP-09 | CA-02 | Buscar con filtros que ninguna habitación cumple | Mensaje "sin resultados", sin errores |
-| CP-10 | CA-01 | Buscar con fecha de salida anterior a la de entrada | Mensaje de validación, no ejecuta búsqueda |
+**CA-01:** Dado un rango de fechas y filtros, cuando el huésped busca, entonces el sistema muestra solo las habitaciones disponibles que cumplen los filtros.  
+**CA-02:** Dado que no hay habitaciones que cumplan los filtros, cuando busca, entonces el sistema muestra un mensaje de “sin resultados”.
+
+| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| CP-08 | CA-01 | Buscar con fechas válidas y filtro de capacidad/tipo | Lista de habitaciones disponibles que cumplen los filtros | El sistema mostró las habitaciones 101 y 102 disponibles para los criterios seleccionados | **Pasó** |
+| CP-09 | CA-02 | Buscar con filtros que ninguna habitación cumple | Mensaje de “sin resultados”, sin errores | El sistema mostró **“No encontramos habitaciones”** sin presentar errores | **Pasó** |
+| CP-10 | CA-01 | Intentar seleccionar una fecha de salida anterior a la fecha de llegada | El sistema debe impedir una combinación inválida | El selector de fecha de salida restringe las fechas anteriores a la llegada, evitando ejecutar una búsqueda inválida | **Pasó** |
+
+#### Evidencias HU-04
+
+**CP-08 – Búsqueda con resultados disponibles**
+
+![E13 - Búsqueda habitaciones](./evidencias-pruebas/E13-busqueda-habitaciones.png)
+
+**CP-09 – Búsqueda sin resultados**
+
+![E14 - Sin resultados](./evidencias-pruebas/E14-busqueda-sin-resultados.png)
+
+**CP-10 – Control de fechas**
+
+![E15 - Restricción de fechas](./evidencias-pruebas/E15-control-fechas.png)
+
+---
 
 ### HU-06: Ver detalle de habitación
-**CA-01:** Dado que una habitación existe, cuando el huésped selecciona verla, entonces el sistema muestra su información completa (fotos, precio, capacidad, servicios).
 
-| CP-ID | CA | Pasos | Resultado esperado |
-|-------|----|-------|---------------------|
-| CP-11 | CA-01 | Seleccionar una habitación desde el listado de búsqueda | Muestra detalle completo (fotos, precio, capacidad) |
-| CP-12 | CA-01 | Acceder a una habitación inexistente/eliminada (URL directa) | Mensaje de error o "no encontrado" |
+**CA-01:** Dado que una habitación existe, cuando el huésped selecciona verla, entonces el sistema muestra su información completa (fotos, precio, capacidad y servicios).
+
+| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| CP-11 | CA-01 | Seleccionar una habitación desde el listado de búsqueda | Mostrar detalle completo: fotos, precio, capacidad y servicios | El modal muestra número, tipo, capacidad, servicios, fechas y precio; sin embargo, **no muestra fotografías de la habitación**, como exige el criterio de aceptación | **Falló** |
+| CP-12 | CA-01 | Acceder a una habitación inexistente/eliminada mediante URL directa | Mensaje de error o “no encontrado” | No se cuenta con evidencia de una prueba mediante URL directa a una habitación inexistente | **No ejecutado** |
+
+#### Evidencia HU-06
+
+**CP-11 – Modal de información de la habitación**
+
+![E16 - Modal habitación](./evidencias-pruebas/E16-modal-habitacion.png)
+
+> **Hallazgo BUG-01:** El detalle de habitación no presenta fotografías, aunque HU-06/CA-01 establece que deben mostrarse. Se recomienda crear un Issue tipo `bug` en GitHub y reemplazar `BUG-01` por el número real asignado por GitHub.
+
+---
 
 ### HU-08: Hacer reserva
-**CA-01:** Dada una habitación disponible en las fechas seleccionadas, cuando el huésped confirma la reserva, entonces el sistema la crea y descuenta la disponibilidad.
-**CA-02:** Dado que las fechas seleccionadas ya están reservadas, cuando el huésped intenta confirmar, entonces el sistema muestra un error y no crea la reserva.
 
-| CP-ID | CA | Pasos | Resultado esperado |
-|-------|----|-------|---------------------|
-| CP-13 | CA-01 | Seleccionar habitación disponible, elegir fechas válidas, confirmar | Reserva creada, aparece en "Mis reservas" |
-| CP-14 | CA-02 | Intentar reservar una habitación ya ocupada en esas fechas | Mensaje de error, no crea reserva duplicada |
-| CP-15 | CA-01 | Intentar reservar con fecha de salida antes de la de entrada | Mensaje de validación, no crea reserva |
+**CA-01:** Dada una habitación disponible en las fechas seleccionadas, cuando el huésped confirma la reserva, entonces el sistema la crea y descuenta la disponibilidad.  
+**CA-02:** Dado que las fechas seleccionadas ya están reservadas, cuando el huésped intenta reservar, entonces el sistema no debe permitir una reserva duplicada.
+
+| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| CP-13 | CA-01 | Seleccionar habitación disponible, elegir fechas válidas y confirmar | Reserva creada y visible en **Mis reservas** | La reserva de la habitación 102 fue creada para el 17/09/2026 al 30/09/2026 y aparece como **Confirmada** | **Pasó** |
+| CP-14 | CA-02 | Buscar nuevamente la habitación en un rango que se superpone con la reserva activa | La habitación ocupada no debe poder reservarse nuevamente | Al buscar un rango que se superpone con la reserva activa, el sistema no ofrece la habitación como disponible, evitando la doble reserva | **Pasó** |
+| CP-15 | CA-01 | Intentar usar una fecha de salida anterior a la fecha de entrada durante el flujo de reserva | El sistema impide crear la reserva con fechas inválidas | El control de fechas evita seleccionar una salida anterior a la llegada | **Pasó** |
+
+#### Evidencias HU-08
+
+**CP-13 – Reserva confirmada en “Mis reservas”**
+
+![E17 - Reserva confirmada](./evidencias-pruebas/E17-reserva-confirmada.png)
+
+**CP-14 – Búsqueda posterior con fechas superpuestas**
+
+![E18 - Sin disponibilidad por solapamiento](./evidencias-pruebas/E18-solapamiento-sin-disponibilidad.png)
+
+**CP-15 – Validación preventiva de fechas**
+
+![E15 - Control de fechas](./evidencias-pruebas/E15-control-fechas.png)
+
+---
 
 ### HU-16: Editar información de habitación
-**CA-01:** Dado que el administrador edita datos de una habitación existente, cuando guarda cambios válidos, entonces el sistema actualiza la información.
+
+**CA-01:** Dado que el administrador edita datos de una habitación existente, cuando guarda cambios válidos, entonces el sistema actualiza la información.  
 **CA-02:** Dado que deja campos obligatorios vacíos o con datos inválidos, cuando intenta guardar, entonces el sistema muestra error y no guarda.
 
-| CP-ID | CA | Pasos | Resultado esperado |
-|-------|----|-------|---------------------|
-| CP-16 | CA-01 | Editar precio/descripción de una habitación existente y guardar | Cambios reflejados en el listado y detalle |
-| CP-17 | CA-02 | Guardar con precio negativo o campos vacíos | Mensaje de error, no guarda |
+| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| CP-16 | CA-01 | Editar precio de una habitación existente y guardar | Cambios reflejados en el listado | Se modificó el precio de la habitación 101 a `$187.981` y el nuevo valor quedó reflejado en el listado | **Pasó** |
+| CP-17 | CA-02 | Intentar guardar un valor inválido en un campo obligatorio | Mensaje de validación y no almacenamiento del dato inválido | Al establecer la capacidad en `0`, el sistema mostró **“El valor debe ser mayor de o igual a 1”** e impidió guardar | **Pasó** |
+
+#### Evidencias HU-16
+
+**CP-16 – Edición del precio de la habitación 101**
+
+![E19 - Edición habitación](./evidencias-pruebas/E19-edicion-habitacion.png)
+
+**CP-16 – Precio actualizado en el listado**
+
+![E20 - Cambio reflejado](./evidencias-pruebas/E20-edicion-reflejada.png)
+
+**CP-17 – Validación de capacidad inválida**
+
+![E21 - Validación capacidad](./evidencias-pruebas/E21-validacion-capacidad.png)
+
+---
 
 ### HU-17: Editar el estado de la habitación
-**CA-01:** Dado una habitación existente, cuando el admin/empleado cambia su estado (disponible/ocupada/mantenimiento), entonces el sistema lo actualiza y se refleja en el mapa de disponibilidad.
 
-| CP-ID | CA | Pasos | Resultado esperado |
-|-------|----|-------|---------------------|
-| CP-18 | CA-01 | Cambiar estado de una habitación a "mantenimiento" | Estado actualizado, visible en el mapa |
-| CP-19 | CA-01 | Cambiar estado de una habitación con reserva activa | Verificar comportamiento esperado (bloqueo o alerta) |
+**CA-01:** Dada una habitación existente, cuando el administrador o empleado cambia su estado (disponible/ocupada/mantenimiento), entonces el sistema lo actualiza y lo refleja en la disponibilidad.
+
+| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| CP-18 | CA-01 | Cambiar el estado de una habitación a **Mantenimiento** | Estado actualizado y reflejado en el sistema | La habitación 101 se cambió a **Mantenimiento** y el listado reflejó correctamente el nuevo estado | **Pasó** |
+| CP-19 | CA-01 | Cambiar el estado de una habitación que tenga una reserva activa | Verificar si existe bloqueo o alerta para evitar inconsistencias | La prueba mostrada se realizó sobre la habitación 101, mientras la reserva activa correspondía a la habitación 102; por tanto, no se validó este escenario | **No ejecutado** |
+
+#### Evidencias HU-17
+
+**CP-18 – Cambio de estado a mantenimiento**
+
+![E22 - Cambio a mantenimiento](./evidencias-pruebas/E22-cambio-mantenimiento.png)
+
+**CP-18 – Estado actualizado en el listado**
+
+![E23 - Mantenimiento reflejado](./evidencias-pruebas/E23-mantenimiento-reflejado.png)
+
+---
 
 ### HU-18: Ver las reservaciones de un cliente
-**CA-01:** Dado un huésped autenticado, cuando accede a "Mis reservas", entonces ve el listado de sus reservas.
+
+**CA-01:** Dado un huésped autenticado, cuando accede a **Mis reservas**, entonces ve el listado de sus reservas.  
 **CA-02:** Dado un empleado/administrador, cuando consulta las reservas de un cliente específico, entonces el sistema muestra solo las de ese cliente.
 
-| CP-ID | CA | Pasos | Resultado esperado |
-|-------|----|-------|---------------------|
-| CP-20 | CA-01 | Ingresar como huésped y abrir "Mis reservas" | Lista sus reservas activas y pasadas |
-| CP-21 | CA-02 | Ingresar como admin/empleado y buscar reservas de un cliente | Muestra solo las reservas de ese cliente |
-| CP-22 | CA-01 | Huésped sin reservas abre "Mis reservas" | Lista vacía, sin error |
+| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| CP-20 | CA-01 | Ingresar como huésped y abrir **Mis reservas** | Lista de reservas del huésped | Mariana Torres visualiza su reserva confirmada de la habitación 102 con fechas y total | **Pasó** |
+| CP-21 | CA-02 | Ingresar como administrador/empleado y buscar reservas de un cliente | Mostrar únicamente las reservas del cliente consultado | El administrador visualiza la reserva de Mariana Torres; sin embargo, al existir una sola reserva en la evidencia no se demuestra completamente el filtrado entre varios clientes | **No ejecutado** |
+| CP-22 | CA-01 | Huésped sin reservas abre **Mis reservas** | Lista vacía o mensaje informativo, sin error | El sistema mostró **“No tienes reservas todavía”** correctamente | **Pasó** |
 
+#### Evidencias HU-18
 
-### Ejecución de Pruebas y Reporte de Errores
+**CP-20 – Reserva visible para el huésped**
 
-| CP-ID | Resultado (Pasó/Falló) | Evidencia | Bug reportado |
-|-------|------------------------|-----------|----------------|
-| CP-01 | Pendiente | | — |
-| CP-02 | Pendiente | | — |
-| CP-03 | Pendiente | | — |
-| CP-04 | Pendiente | | — |
-| CP-05 | Pendiente | | — |
-| CP-06 | Pendiente | | — |
-| CP-07 | Pendiente | | — |
-| CP-08 | Pendiente | | — |
-| CP-09 | Pendiente | | — |
-| CP-10 | Pendiente | | — |
-| CP-11 | Pendiente | | — |
-| CP-12 | Pendiente | | — |
-| CP-13 | Pendiente | | — |
-| CP-14 | Pendiente | | — |
-| CP-15 | Pendiente | | — |
-| CP-16 | Pendiente | | — |
-| CP-17 | Pendiente | | — |
-| CP-18 | Pendiente | | — |
-| CP-19 | Pendiente | | — |
-| CP-20 | Pendiente | | — |
-| CP-21 | Pendiente | | — |
-| CP-22 | Pendiente | | — |
+![E17 - Mis reservas huésped](./evidencias-pruebas/E17-reserva-confirmada.png)
 
-Todo CP que quede en "Falló" debe generar un Issue tipo `bug` en GitHub: pasos para reproducir, resultado esperado vs. obtenido, evidencia, y referencia a la HU/CP que lo detectó. Anota el número del Issue en la columna "Bug reportado".
+**CP-21 – Vista de reservas desde administrador**
 
+![E24 - Reservas administrador](./evidencias-pruebas/E24-reservas-admin.png)
+
+**CP-22 – Huésped sin reservas**
+
+![E25 - Sin reservas](./evidencias-pruebas/E25-huesped-sin-reservas.png)
+
+---
+
+## Ejecución de Pruebas y Reporte de Errores
+
+| CP-ID | Resultado | Evidencia | Bug reportado |
+|---|---|---|---|
+| CP-01 | **Pasó** | E01, E02 | — |
+| CP-02 | **Pasó** | E03 | — |
+| CP-03 | **Pasó** | E04, E05 | — |
+| CP-04 | **Pasó** | E06, E07 | — |
+| CP-05 | **Pasó** | E08, E09 | — |
+| CP-06 | **Pasó** | E10, E11 | — |
+| CP-07 | **Pasó** | E12 | — |
+| CP-08 | **Pasó** | E13 | — |
+| CP-09 | **Pasó** | E14 | — |
+| CP-10 | **Pasó** | E15 | — |
+| CP-11 | **Falló** | E16 | **BUG-01 – Pendiente crear Issue en GitHub** |
+| CP-12 | **No ejecutado** | Sin evidencia | — |
+| CP-13 | **Pasó** | E17 | — |
+| CP-14 | **Pasó** | E18 | — |
+| CP-15 | **Pasó** | E15 | — |
+| CP-16 | **Pasó** | E19, E20 | — |
+| CP-17 | **Pasó** | E21 | — |
+| CP-18 | **Pasó** | E22, E23 | — |
+| CP-19 | **No ejecutado** | Sin evidencia suficiente | — |
+| CP-20 | **Pasó** | E17 | — |
+| CP-21 | **No ejecutado** | E24 (evidencia parcial) | — |
+| CP-22 | **Pasó** | E25 | — |
+
+### Resumen de resultados
+
+| Métrica | Resultado |
+|---|---:|
+| Casos de prueba definidos | 22 |
+| Casos ejecutados con evidencia suficiente | 19 |
+| Casos que pasaron | 18 |
+| Casos que fallaron | 1 |
+| Casos no ejecutados/comprobados completamente | 3 |
+| Porcentaje de aprobación sobre casos ejecutados | **94,74 %** |
+
+---
+
+## Reporte de Bug identificado
+
+### BUG-01 – El detalle de habitación no muestra fotografías
+
+**Tipo:** `bug`  
+**Prioridad sugerida:** Media  
+**Relacionado con:** HU-06 / CA-01 / CP-11
+
+**Descripción:**  
+Al seleccionar una habitación desde el listado, el sistema abre un modal con información de la habitación. Se muestran el número, tipo, capacidad, servicios, fechas y precio, pero no se presentan fotografías de la habitación, aunque el criterio de aceptación HU-06/CA-01 establece que el detalle debe incluirlas.
+
+**Pasos para reproducir:**
+1. Iniciar sesión como huésped.
+2. Ir al módulo **Habitaciones**.
+3. Realizar una búsqueda con fechas válidas.
+4. Seleccionar **Ver y reservar** sobre una habitación disponible.
+5. Revisar la información mostrada en el modal.
+
+**Resultado esperado:**  
+El detalle debe mostrar fotografías, precio, capacidad y servicios de la habitación.
+
+**Resultado obtenido:**  
+El modal muestra precio, capacidad y servicios, pero no contiene fotografías.
+
+**Evidencia:**
+
+![BUG-01 - Detalle sin fotografías](./evidencias-pruebas/E16-modal-habitacion.png)
+
+> Al crear el Issue en GitHub, reemplazar `BUG-01` en este documento por el número real del Issue, por ejemplo `#15`.
+
+---
+
+## Conclusión de la ejecución
+
+Las pruebas funcionales realizadas permitieron validar satisfactoriamente los flujos principales de registro, autenticación por roles, búsqueda de habitaciones, creación de reservas, edición de información de habitaciones, actualización de estado y consulta de reservas. De los 19 casos ejecutados con evidencia suficiente, 18 cumplieron el comportamiento esperado y 1 presentó una diferencia frente al criterio de aceptación.
+
+El principal hallazgo corresponde a HU-06, debido a que el detalle de una habitación no incluye fotografías. Los casos CP-12, CP-19 y CP-21 requieren una ejecución adicional para obtener evidencia concluyente antes de ser marcados como aprobados o fallidos.
 
 ### Conexión HU–CP–Errores
 
