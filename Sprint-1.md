@@ -387,33 +387,30 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 ## Reporte de Bug identificado
 
-### BUG-01 – El detalle de habitación no muestra fotografías
+### BUG #59 – HU-06 / CP-11: El detalle de habitación no muestra fotografías
 
 **Tipo:** `bug`  
-**Prioridad sugerida:** Media  
-**Relacionado con:** HU-06 / CA-01 / CP-11
+**Severidad:** Media  
+**Relacionado con:** HU-06 - Ver detalle de habitación / CP-11
 
 **Descripción:**  
-Al seleccionar una habitación desde el listado, el sistema abre un modal con información de la habitación. Se muestran el número, tipo, capacidad, servicios, fechas y precio, pero no se presentan fotografías de la habitación, aunque el criterio de aceptación HU-06/CA-01 establece que el detalle debe incluirlas.
+Durante la ejecución del caso de prueba CP-11 correspondiente a la HU-06, se evidenció que al seleccionar una habitación desde el listado, el sistema muestra el detalle con información como tipo, capacidad, servicios, fechas y precio; sin embargo, no presenta las fotografías de la habitación.
 
-**Pasos para reproducir:**
-1. Iniciar sesión como huésped.
-2. Ir al módulo **Habitaciones**.
-3. Realizar una búsqueda con fechas válidas.
-4. Seleccionar **Ver y reservar** sobre una habitación disponible.
-5. Revisar la información mostrada en el modal.
+Este comportamiento genera el incumplimiento del resultado esperado definido para el detalle de habitación.
 
 **Resultado esperado:**  
-El detalle debe mostrar fotografías, precio, capacidad y servicios de la habitación.
+El sistema debe mostrar la información completa de la habitación, incluyendo fotografías, precio, capacidad, servicios y características principales.
 
 **Resultado obtenido:**  
-El modal muestra precio, capacidad y servicios, pero no contiene fotografías.
+El sistema muestra precio, capacidad, servicios y demás información de la habitación, pero no muestra fotografías.
+
+**Issue reportado:** [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59)
 
 **Evidencia:**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/131c1f36-a691-400e-934e-d7be8d55f504" alt="Issue #59 - Detalle de habitación sin fotografías" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/131c1f36-a691-400e-934e-d7be8d55f504" alt="CP-11 - HU-06 detalle de habitación sin fotografías" width="900"></p>
 
-> **Hallazgo [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59):** El detalle de habitación no presenta fotografías, aunque HU-06 establece que deben mostrarse.
+> **Hallazgo [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59):** Durante la ejecución del CP-11 de la HU-06 se identificó que el detalle de habitación no muestra las fotografías correspondientes.
 
 ---
 
