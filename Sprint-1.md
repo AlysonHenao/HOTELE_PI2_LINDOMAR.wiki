@@ -239,7 +239,7 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 <p align="center"><img src="https://github.com/user-attachments/assets/131c1f36-a691-400e-934e-d7be8d55f504" alt="CP-11 - Detalle de habitación sin fotografías" width="900"></p>
 
-> **Hallazgo BUG-01:** El detalle de habitación no presenta fotografías, aunque HU-06/CA-01 establece que deben mostrarse. Se recomienda crear un Issue tipo `bug` en GitHub y reemplazar `BUG-01` por el número real asignado por GitHub.
+> **Hallazgo #12:** El detalle de habitación no presenta fotografías, aunque HU-06/CA-01 establece que deben mostrarse.
 
 ---
 
@@ -311,7 +311,7 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 <p align="center"><img src="https://github.com/user-attachments/assets/195220bb-e3b0-42cb-9a15-0a0fe47220f0" alt="CP-18 - Cambio de estado a mantenimiento" width="900"></p>
 
-**CP-18 – Estado actualizado en el listado**
+**CP-19 – Estado actualizado en el listado**
 
 <p align="center"><img src="https://github.com/user-attachments/assets/5259d52e-6e33-4fb8-aa53-a36fe344464c" alt="CP-18 - Estado actualizado en el listado" width="900"></p>
 
@@ -332,13 +332,17 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 #### Evidencias HU-18
 
-**CP-20 – Vista de reservas desde administrador**
+**CP-20 – Reserva visible para el huésped**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/53f783dd-2115-484e-92c0-7c96be423187" alt="CP-20 - Vista de reservas desde administrador" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/ab77b78d-26ee-4402-97cb-57f30b848b5e" alt="CP-20 - Reserva visible para el huésped" width="900"></p>
 
-**CP-21 – Huésped sin reservas**
+**CP-21 – Vista de reservas desde administrador**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/5d66aeb0-252c-4e96-919a-c57c2ebbc5f1" alt="CP-21 - Huésped sin reservas" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/53f783dd-2115-484e-92c0-7c96be423187" alt="CP-21 - Vista de reservas desde administrador" width="900"></p>
+
+**CP-22 – Huésped sin reservas**
+
+<p align="center"><img src="https://github.com/user-attachments/assets/5d66aeb0-252c-4e96-919a-c57c2ebbc5f1" alt="CP-22 - Huésped sin reservas" width="900"></p>
 
 ---
 
@@ -356,7 +360,7 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 | CP-08 | **Pasó** | E13 | — |
 | CP-09 | **Pasó** | E14 | — |
 | CP-10 | **Pasó** | E15 | — |
-| CP-11 | **Falló** | E16 | **BUG-01 – Pendiente crear Issue en GitHub** |
+| CP-11 | **Falló** | E16 | [#12](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/12) |
 | CP-12 | **No ejecutado** | Sin evidencia | — |
 | CP-13 | **Pasó** | E17 | — |
 | CP-14 | **Pasó** | E18 | — |
