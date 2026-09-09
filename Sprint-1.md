@@ -423,15 +423,16 @@ El principal hallazgo corresponde a HU-06, debido a que el detalle de una habita
 ### Conexión HU–CP–Errores
 
 | HU | CA | CP | Bug (si aplica) |
-|----|----|----|------------------|
+|---|---|---|---|
 | HU-01 Registro | CA-01/02 | CP-01, CP-02, CP-03 | — |
 | HU-02 Login | CA-01/02 | CP-04 a CP-07 | — |
 | HU-04 Buscar habitaciones | CA-01/02 | CP-08, CP-09, CP-10 | — |
-| HU-06 Ver detalle habitación | CA-01 | CP-11, CP-12 | — |
+| HU-06 Ver detalle de habitación | CA-01 | CP-11, CP-12 | [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) |
 | HU-08 Hacer reserva | CA-01/02 | CP-13, CP-14, CP-15 | — |
-| HU-16 Editar info. habitación | CA-01/02 | CP-16, CP-17 | — |
-| HU-17 Editar estado habitación | CA-01 | CP-18, CP-19 | — |
-| HU-18 Ver reservas de cliente | CA-01/02 | CP-20, CP-21, CP-22 | — |
+| HU-17 Editar información de habitación | CA-01/02 | CP-16, CP-17 | — |
+| HU-18 Editar estado de habitación | CA-01 | CP-18, CP-19 | — |
+| HU-09 Ver mis reservas | CA-01 | CP-20, CP-22 | — |
+| HU-20 Ver reservas de huéspedes | CA-01 | CP-21 | — |
 
 # Calidad del Software
 
