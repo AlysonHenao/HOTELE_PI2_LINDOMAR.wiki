@@ -150,7 +150,9 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 **CP-03 – Contraseña demasiado corta**
 
-<img width="649" height="607" alt="image" src="https://github.com/user-attachments/assets/db41eee1-84ed-4fe3-a192-469a11a516f8" />
+<img src="https://github.com/user-attachments/assets/db41eee1-84ed-4fe3-a192-469a11a516f8"
+       alt="Evidencia CP-01"
+       width="850">
 
 **CP-03 – Campo obligatorio vacío**
 
