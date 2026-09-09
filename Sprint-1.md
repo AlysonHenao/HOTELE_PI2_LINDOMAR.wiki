@@ -138,23 +138,23 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 **CP-01 – Registro con datos válidos**
 
-![E01 - Registro válido](./evidencias-pruebas/E01-registro-valido.png)
+<img width="1365" height="681" alt="image" src="https://github.com/user-attachments/assets/4c99b210-b329-4916-9909-1de8f2b7f347" />
 
 **CP-01 – Cuenta creada y acceso al panel de huésped**
 
-![E02 - Dashboard después del registro](./evidencias-pruebas/E02-registro-dashboard-huesped.png)
+<img width="1362" height="680" alt="image" src="https://github.com/user-attachments/assets/ce3dd6fd-c842-44ec-9e4e-81064991f7bb" />
 
 **CP-02 – Intento de registro con correo duplicado**
 
-![E03 - Correo duplicado](./evidencias-pruebas/E03-correo-duplicado.png)
+<img width="648" height="661" alt="image" src="https://github.com/user-attachments/assets/02abdcc0-fa8e-4765-9e96-4517fd2df0f4" />
 
 **CP-03 – Contraseña demasiado corta**
 
-![E04 - Contraseña corta](./evidencias-pruebas/E04-password-corta.png)
+<img width="649" height="607" alt="image" src="https://github.com/user-attachments/assets/db41eee1-84ed-4fe3-a192-469a11a516f8" />
 
 **CP-03 – Campo obligatorio vacío**
 
-![E05 - Campo obligatorio](./evidencias-pruebas/E05-campo-obligatorio.png)
+<img width="645" height="592" alt="image" src="https://github.com/user-attachments/assets/afdb02d9-5268-4a35-8f07-1ffdec088056" />
 
 ---
 
@@ -174,26 +174,25 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 **CP-04 – Inicio de sesión como huésped**
 
-![E06 - Login huésped](./evidencias-pruebas/E06-login-huesped.png)
+<img width="648" height="598" alt="image" src="https://github.com/user-attachments/assets/7e5ca4f4-e689-4d77-bca8-55921665d09e" />
 
-![E07 - Dashboard huésped](./evidencias-pruebas/E07-dashboard-huesped.png)
+<img width="1365" height="637" alt="image" src="https://github.com/user-attachments/assets/5532376e-8f37-4378-ad05-9960def7b10f" />
 
 **CP-05 – Inicio de sesión como empleado**
 
-![E08 - Login empleado](./evidencias-pruebas/E08-login-empleado.png)
+<img width="649" height="601" alt="image" src="https://github.com/user-attachments/assets/efd49489-4079-4fa1-aa5e-5a21f6f9b60f" />
 
-![E09 - Dashboard empleado](./evidencias-pruebas/E09-dashboard-empleado.png)
+<img width="1365" height="640" alt="image" src="https://github.com/user-attachments/assets/5fffe514-c9fc-429a-bb51-793548a2423d" />
 
 **CP-06 – Inicio de sesión como administrador**
 
-![E10 - Login administrador](./evidencias-pruebas/E10-login-admin.png)
+<img width="649" height="595" alt="image" src="https://github.com/user-attachments/assets/b7467cf0-5159-4778-a95f-d50801faed52" />
 
-![E11 - Dashboard administrador](./evidencias-pruebas/E11-dashboard-admin.png)
+<img width="1365" height="679" alt="image" src="https://github.com/user-attachments/assets/38e64d32-5c4e-49cb-abbe-bb22b9abd241" />
 
 **CP-07 – Credenciales incorrectas**
 
-![E12 - Login incorrecto](./evidencias-pruebas/E12-login-incorrecto.png)
-
+<img width="647" height="593" alt="image" src="https://github.com/user-attachments/assets/4460459a-21cb-4ab8-abc8-53b54b3188c1" />
 ---
 
 ### HU-04: Buscar habitaciones disponibles
@@ -211,16 +210,15 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 **CP-08 – Búsqueda con resultados disponibles**
 
-![E13 - Búsqueda habitaciones](./evidencias-pruebas/E13-busqueda-habitaciones.png)
+<img width="1365" height="647" alt="image" src="https://github.com/user-attachments/assets/69285614-dd97-4117-88df-57e6a00ecae2" />
 
 **CP-09 – Búsqueda sin resultados**
 
-![E14 - Sin resultados](./evidencias-pruebas/E14-busqueda-sin-resultados.png)
+<img width="1365" height="674" alt="image" src="https://github.com/user-attachments/assets/acf2441d-6c54-47d3-8a67-d6e9b9ae8955" />
 
 **CP-10 – Control de fechas**
 
-![E15 - Restricción de fechas](./evidencias-pruebas/E15-control-fechas.png)
-
+<img width="1365" height="640" alt="image" src="https://github.com/user-attachments/assets/d724fa47-2a0b-4179-9ee8-4acc4cc1820e" />
 ---
 
 ### HU-06: Ver detalle de habitación
@@ -236,7 +234,10 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 **CP-11 – Modal de información de la habitación**
 
-![E16 - Modal habitación](./evidencias-pruebas/E16-modal-habitacion.png)
+<img width="1363" height="675" alt="image" src="https://github.com/user-attachments/assets/50c76f38-fe7d-4d68-86bf-0734168d9a40" />
+
+<img width="1365" height="681" alt="image" src="https://github.com/user-attachments/assets/131c1f36-a691-400e-934e-d7be8d55f504" />
+
 
 > **Hallazgo BUG-01:** El detalle de habitación no presenta fotografías, aunque HU-06/CA-01 establece que deben mostrarse. Se recomienda crear un Issue tipo `bug` en GitHub y reemplazar `BUG-01` por el número real asignado por GitHub.
 
@@ -257,16 +258,15 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 **CP-13 – Reserva confirmada en “Mis reservas”**
 
-![E17 - Reserva confirmada](./evidencias-pruebas/E17-reserva-confirmada.png)
+<img width="1365" height="679" alt="image" src="https://github.com/user-attachments/assets/ab77b78d-26ee-4402-97cb-57f30b848b5e" />
 
 **CP-14 – Búsqueda posterior con fechas superpuestas**
 
-![E18 - Sin disponibilidad por solapamiento](./evidencias-pruebas/E18-solapamiento-sin-disponibilidad.png)
+<img width="1364" height="680" alt="image" src="https://github.com/user-attachments/assets/6fa760f5-2489-4cb7-8610-3b3eeb31163d" />
 
 **CP-15 – Validación preventiva de fechas**
 
-![E15 - Control de fechas](./evidencias-pruebas/E15-control-fechas.png)
-
+<img width="1362" height="677" alt="image" src="https://github.com/user-attachments/assets/d2eee9ae-b066-4fe6-a692-ab2aff24dfaf" />
 ---
 
 ### HU-16: Editar información de habitación
@@ -283,16 +283,15 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 **CP-16 – Edición del precio de la habitación 101**
 
-![E19 - Edición habitación](./evidencias-pruebas/E19-edicion-habitacion.png)
+<img width="1363" height="676" alt="image" src="https://github.com/user-attachments/assets/ddd733f0-26b7-4750-b83d-d5761723066f" />
 
 **CP-16 – Precio actualizado en el listado**
 
-![E20 - Cambio reflejado](./evidencias-pruebas/E20-edicion-reflejada.png)
+<img width="1127" height="86" alt="image" src="https://github.com/user-attachments/assets/18e15ddc-35d5-45d7-92e7-b363758c554f" />
 
 **CP-17 – Validación de capacidad inválida**
 
-![E21 - Validación capacidad](./evidencias-pruebas/E21-validacion-capacidad.png)
-
+<img width="1365" height="673" alt="image" src="https://github.com/user-attachments/assets/2b0a6588-5568-4acc-9b6b-5222b79a92b9" />
 ---
 
 ### HU-17: Editar el estado de la habitación
@@ -308,11 +307,13 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 **CP-18 – Cambio de estado a mantenimiento**
 
-![E22 - Cambio a mantenimiento](./evidencias-pruebas/E22-cambio-mantenimiento.png)
+<img width="1365" height="598" alt="image" src="https://github.com/user-attachments/assets/195220bb-e3b0-42cb-9a15-0a0fe47220f0" />
 
 **CP-18 – Estado actualizado en el listado**
 
-![E23 - Mantenimiento reflejado](./evidencias-pruebas/E23-mantenimiento-reflejado.png)
+<img width="1120" height="70" alt="image" src="https://github.com/user-attachments/assets/5259d52e-6e33-4fb8-aa53-a36fe344464c" />
+
+<img width="1365" height="679" alt="image" src="https://github.com/user-attachments/assets/1264a22c-333d-469e-acdb-c71fa498510d" />
 
 ---
 
@@ -329,17 +330,13 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 #### Evidencias HU-18
 
-**CP-20 – Reserva visible para el huésped**
+**CP-20 – Vista de reservas desde administrador**
 
-![E17 - Mis reservas huésped](./evidencias-pruebas/E17-reserva-confirmada.png)
+<img width="1365" height="676" alt="image" src="https://github.com/user-attachments/assets/53f783dd-2115-484e-92c0-7c96be423187" />
 
-**CP-21 – Vista de reservas desde administrador**
+**CP-21 – Huésped sin reservas**
 
-![E24 - Reservas administrador](./evidencias-pruebas/E24-reservas-admin.png)
-
-**CP-22 – Huésped sin reservas**
-
-![E25 - Sin reservas](./evidencias-pruebas/E25-huesped-sin-reservas.png)
+<img width="1361" height="672" alt="image" src="https://github.com/user-attachments/assets/5d66aeb0-252c-4e96-919a-c57c2ebbc5f1" />
 
 ---
 
