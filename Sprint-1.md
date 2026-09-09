@@ -269,7 +269,7 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 ---
 
-### HU-16: Editar información de habitación
+### HU-17: Editar información de habitación
 
 **CA-01:** Dado que el administrador edita datos de una habitación existente, cuando guarda cambios válidos, entonces el sistema actualiza la información.  
 **CA-02:** Dado que deja campos obligatorios vacíos o con datos inválidos, cuando intenta guardar, entonces el sistema muestra error y no guarda.
@@ -295,7 +295,7 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 ---
 
-### HU-17: Editar el estado de la habitación
+### HU-18: Editar el estado de la habitación
 
 **CA-01:** Dada una habitación existente, cuando el administrador o empleado cambia su estado (disponible/ocupada/mantenimiento), entonces el sistema lo actualiza y lo refleja en la disponibilidad.
 
@@ -318,7 +318,7 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 ---
 
-### HU-18: Ver las reservaciones de un cliente
+### HU-20: Ver las reservaciones de un cliente
 
 **CA-01:** Dado un huésped autenticado, cuando accede a **Mis reservas**, entonces ve el listado de sus reservas.  
 **CA-02:** Dado un empleado/administrador, cuando consulta las reservas de un cliente específico, entonces el sistema muestra solo las de ese cliente.
