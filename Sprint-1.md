@@ -239,8 +239,7 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 <p align="center"><img src="https://github.com/user-attachments/assets/131c1f36-a691-400e-934e-d7be8d55f504" alt="CP-11 - Detalle de habitación sin fotografías" width="900"></p>
 
-> **Hallazgo #12:** El detalle de habitación no presenta fotografías, aunque HU-06/CA-01 establece que deben mostrarse.
-
+> **Hallazgo #51:** El detalle de habitación no presenta fotografías, aunque HU-06/CA-01 establece que deben mostrarse.
 ---
 
 ### HU-08: Hacer reserva
@@ -360,7 +359,7 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 | CP-08 | **Pasó** | E13 | — |
 | CP-09 | **Pasó** | E14 | — |
 | CP-10 | **Pasó** | E15 | — |
-| CP-11 | **Falló** | E16 | [#12](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/12) |
+| CP-11 | **Falló** | E16 | **#51** |
 | CP-12 | **No ejecutado** | Sin evidencia | — |
 | CP-13 | **Pasó** | E17 | — |
 | CP-14 | **Pasó** | E18 | — |
