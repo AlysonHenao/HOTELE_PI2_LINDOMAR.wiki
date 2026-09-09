@@ -411,9 +411,9 @@ El modal muestra precio, capacidad y servicios, pero no contiene fotografías.
 
 **Evidencia:**
 
-![BUG-01 - Detalle sin fotografías](./evidencias-pruebas/E16-modal-habitacion.png)
+<p align="center"><img src="https://github.com/user-attachments/assets/131c1f36-a691-400e-934e-d7be8d55f504" alt="Issue #59 - Detalle de habitación sin fotografías" width="900"></p>
 
-> Al crear el Issue en GitHub, reemplazar `BUG-01` en este documento por el número real del Issue, por ejemplo `#15`.
+> **Hallazgo [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59):** El detalle de habitación no presenta fotografías, aunque HU-06 establece que deben mostrarse.
 
 ---
 
