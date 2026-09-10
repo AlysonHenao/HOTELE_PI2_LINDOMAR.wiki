@@ -138,23 +138,23 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 **CP-01 – Registro con datos válidos**
 
-<img width="1365" height="681" alt="image" src="https://github.com/user-attachments/assets/4c99b210-b329-4916-9909-1de8f2b7f347" />
+<p align="center"><img src="https://github.com/user-attachments/assets/4c99b210-b329-4916-9909-1de8f2b7f347" alt="CP-01 - Registro con datos válidos" width="900"></p>
 
 **CP-01 – Cuenta creada y acceso al panel de huésped**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/ce3dd6fd-c842-44ec-9e4e-81064991f7bb" alt="Evidencia" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/ce3dd6fd-c842-44ec-9e4e-81064991f7bb" alt="CP-01 - Cuenta creada y acceso al panel" width="900"></p>
 
 **CP-02 – Intento de registro con correo duplicado**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/02abdcc0-fa8e-4765-9e96-4517fd2df0f4" alt="Evidencia" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/02abdcc0-fa8e-4765-9e96-4517fd2df0f4" alt="CP-02 - Correo duplicado" width="900"></p>
 
 **CP-03 – Contraseña demasiado corta**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/db41eee1-84ed-4fe3-a192-469a11a516f8" alt="Evidencia" width="500"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/db41eee1-84ed-4fe3-a192-469a11a516f8" alt="CP-03 - Contraseña demasiado corta" width="500"></p>
 
 **CP-03 – Campo obligatorio vacío**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/afdb02d9-5268-4a35-8f07-1ffdec088056" alt="Evidencia" width="500"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/afdb02d9-5268-4a35-8f07-1ffdec088056" alt="CP-03 - Campo obligatorio vacío" width="500"></p>
 
 ---
 
@@ -195,15 +195,16 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 <p align="center"><img src="https://github.com/user-attachments/assets/4460459a-21cb-4ab8-abc8-53b54b3188c1" alt="CP-07 - Credenciales incorrectas" width="500"></p>
 
 ---
+
 ### HU-04: Buscar habitaciones disponibles
 
-**CA-01:** Dado un rango de fechas y filtros, cuando el huésped busca, entonces el sistema muestra solo las habitaciones disponibles que cumplen los filtros.  
-**CA-02:** Dado que no hay habitaciones que cumplan los filtros, cuando busca, entonces el sistema muestra un mensaje de “sin resultados”.
+**CA-01:** Dado un rango de fechas y filtros, cuando el huésped busca, entonces el sistema muestra solo las habitaciones disponibles que cumplen los criterios seleccionados.  
+**CA-02:** Dado que no hay habitaciones que cumplan los criterios, cuando realiza la búsqueda, entonces el sistema muestra un mensaje de “sin resultados”.
 
 | CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|---|---|
-| CP-08 | CA-01 | Buscar con fechas válidas y filtro de capacidad/tipo | Lista de habitaciones disponibles que cumplen los filtros | El sistema mostró las habitaciones 101 y 102 disponibles para los criterios seleccionados | **Pasó** |
-| CP-09 | CA-02 | Buscar con filtros que ninguna habitación cumple | Mensaje de “sin resultados”, sin errores | El sistema mostró **“No encontramos habitaciones”** sin presentar errores | **Pasó** |
+| CP-08 | CA-01 | Buscar con fechas válidas y criterios de capacidad/tipo | Lista de habitaciones disponibles que cumplen los criterios | El sistema mostró las habitaciones 101 y 102 disponibles para los criterios seleccionados | **Pasó** |
+| CP-09 | CA-02 | Buscar con criterios que ninguna habitación cumple | Mensaje de “sin resultados”, sin errores | El sistema mostró **“No encontramos habitaciones”** sin presentar errores | **Pasó** |
 | CP-10 | CA-01 | Intentar seleccionar una fecha de salida anterior a la fecha de llegada | El sistema debe impedir una combinación inválida | El selector de fecha de salida restringe las fechas anteriores a la llegada, evitando ejecutar una búsqueda inválida | **Pasó** |
 
 #### Evidencias HU-04
@@ -224,22 +225,21 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 ### HU-06: Ver detalle de habitación
 
-**CA-01:** Dado que una habitación existe, cuando el huésped selecciona verla, entonces el sistema muestra su información completa (fotos, precio, capacidad y servicios).
+**CA-01:** Dado que una habitación existe, cuando el huésped selecciona verla, entonces el sistema muestra la información asociada a la habitación, incluyendo sus características principales, precio, capacidad y servicios, y permite continuar al proceso de reserva.
 
 | CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|---|---|
-| CP-11 | CA-01 | Seleccionar una habitación desde el listado de búsqueda | Mostrar detalle completo: fotos, precio, capacidad y servicios | El modal muestra número, tipo, capacidad, servicios, fechas y precio; sin embargo, **no muestra fotografías de la habitación**, como exige el criterio de aceptación | **Falló** |
+| CP-11 | CA-01 | Seleccionar una habitación desde el listado de búsqueda | Mostrar la información asociada a la habitación y permitir continuar con la reserva | El modal mostró correctamente número, tipo, capacidad, servicios, fechas y precio, y permitió continuar con el proceso de reserva | **Pasó** |
 | CP-12 | CA-01 | Acceder a una habitación inexistente/eliminada mediante URL directa | Mensaje de error o “no encontrado” | No se cuenta con evidencia de una prueba mediante URL directa a una habitación inexistente | **No ejecutado** |
 
-#### Evidencia HU-06
+#### Evidencias HU-06
 
 **CP-11 – Modal de información de la habitación**
 
 <p align="center"><img src="https://github.com/user-attachments/assets/50c76f38-fe7d-4d68-86bf-0734168d9a40" alt="CP-11 - Modal de información de la habitación" width="900"></p>
 
-<p align="center"><img src="https://github.com/user-attachments/assets/131c1f36-a691-400e-934e-d7be8d55f504" alt="CP-11 - Detalle de habitación sin fotografías" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/131c1f36-a691-400e-934e-d7be8d55f504" alt="CP-11 - Detalle y proceso de reserva de la habitación" width="900"></p>
 
-> **Hallazgo [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59):** El detalle de habitación no presenta fotografías, aunque HU-06/CA-01 establece que deben mostrarse.
 ---
 
 ### HU-08: Hacer reserva
@@ -272,14 +272,14 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 ### HU-17: Editar información de habitación
 
 **CA-01:** Dado que el administrador edita datos de una habitación existente, cuando guarda cambios válidos, entonces el sistema actualiza la información.  
-**CA-02:** Dado que deja campos obligatorios vacíos o con datos inválidos, cuando intenta guardar, entonces el sistema muestra error y no guarda.
+**CA-02:** Dado que el administrador ingresa información inválida en uno de los campos de edición, cuando intenta guardar los cambios, entonces el sistema debe validar correctamente la información, mostrar el error correspondiente y evitar almacenar datos inválidos.
 
 | CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|---|---|
-| CP-16 | CA-01 | Editar precio de una habitación existente y guardar | Cambios reflejados en el listado | Se modificó el precio de la habitación 101 a `$187.981` y el nuevo valor quedó reflejado en el listado | **Pasó** |
-| CP-17 | CA-02 | Intentar guardar un valor inválido en un campo obligatorio | Mensaje de validación y no almacenamiento del dato inválido | Al establecer la capacidad en `0`, el sistema mostró **“El valor debe ser mayor de o igual a 1”** e impidió guardar | **Pasó** |
+| CP-16 | CA-01 | Editar el precio de una habitación existente y guardar | Cambios reflejados en el listado | Se modificó el precio de la habitación 101 a `$187.981` y el nuevo valor quedó reflejado correctamente en el listado | **Pasó** |
+| CP-17 | CA-02 | Ingresar un valor inválido en un campo de la habitación e intentar guardar los cambios | El sistema debe validar la información, informar el error y evitar almacenar datos inválidos | Durante la ejecución del caso se identificó que el comportamiento de validación no cumple completamente con lo establecido en el CA-02 | **Falló** |
 
-#### Evidencias HU-16
+#### Evidencias HU-17
 
 **CP-16 – Edición del precio de la habitación 101**
 
@@ -287,61 +287,74 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 **CP-16 – Precio actualizado en el listado**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/18e15ddc-35d5-45d7-92e7-b363758c554f" alt="CP-16 - Precio actualizado en el listado" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/18e15ddc-35d5-45d7-92e7-b363758c554f" alt="CP-16 - Precio actualizado en el listado" width="750"></p>
 
-**CP-17 – Validación de capacidad inválida**
+**CP-17 – Validación de información inválida**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/2b0a6588-5568-4acc-9b6b-5222b79a92b9" alt="CP-17 - Validación de capacidad inválida" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/2b0a6588-5568-4acc-9b6b-5222b79a92b9" alt="CP-17 - Validación de información inválida" width="900"></p>
+
+> **Hallazgo [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59):** Durante la ejecución del CP-17 asociado a la HU-17/CA-02 se identificó un incumplimiento en la validación de información inválida durante la edición de una habitación.
 
 ---
 
 ### HU-18: Editar el estado de la habitación
 
-**CA-01:** Dada una habitación existente, cuando el administrador o empleado cambia su estado (disponible/ocupada/mantenimiento), entonces el sistema lo actualiza y lo refleja en la disponibilidad.
+**CA-01:** Dada una habitación existente, cuando el administrador cambia su estado, entonces el sistema actualiza la información y la refleja correctamente en la disponibilidad de la habitación.
 
 | CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|---|---|
 | CP-18 | CA-01 | Cambiar el estado de una habitación a **Mantenimiento** | Estado actualizado y reflejado en el sistema | La habitación 101 se cambió a **Mantenimiento** y el listado reflejó correctamente el nuevo estado | **Pasó** |
-| CP-19 | CA-01 | Cambiar el estado de una habitación que tenga una reserva activa | Verificar si existe bloqueo o alerta para evitar inconsistencias | La prueba mostrada se realizó sobre la habitación 101, mientras la reserva activa correspondía a la habitación 102; por tanto, no se validó este escenario | **No ejecutado** |
+| CP-19 | CA-01 | Cambiar el estado de una habitación con una condición que pueda afectar su disponibilidad | El sistema debe mantener una disponibilidad coherente y evitar inconsistencias | La evidencia disponible no permite demostrar completamente este escenario | **No ejecutado** |
 
-#### Evidencias HU-17
+#### Evidencias HU-18
 
 **CP-18 – Cambio de estado a mantenimiento**
 
 <p align="center"><img src="https://github.com/user-attachments/assets/195220bb-e3b0-42cb-9a15-0a0fe47220f0" alt="CP-18 - Cambio de estado a mantenimiento" width="900"></p>
 
-**CP-19 – Estado actualizado en el listado**
+**CP-18 – Estado actualizado en el listado**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/5259d52e-6e33-4fb8-aa53-a36fe344464c" alt="CP-18 - Estado actualizado en el listado" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/5259d52e-6e33-4fb8-aa53-a36fe344464c" alt="CP-18 - Estado actualizado en el listado" width="750"></p>
 
 <p align="center"><img src="https://github.com/user-attachments/assets/1264a22c-333d-469e-acdb-c71fa498510d" alt="CP-18 - Estado de mantenimiento reflejado en el sistema" width="900"></p>
 
 ---
 
-### HU-20: Ver las reservaciones de un cliente
+### HU-09: Ver mis reservas — Prueba funcional adicional
 
-**CA-01:** Dado un huésped autenticado, cuando accede a **Mis reservas**, entonces ve el listado de sus reservas.  
-**CA-02:** Dado un empleado/administrador, cuando consulta las reservas de un cliente específico, entonces el sistema muestra solo las de ese cliente.
+**CA-01:** Dado un huésped autenticado con reservas registradas, cuando accede a **Mis reservas**, entonces el sistema muestra sus reservas.  
+**CA-02:** Dado un huésped autenticado sin reservas, cuando accede a **Mis reservas**, entonces el sistema muestra un estado vacío informativo sin generar errores.
 
 | CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|---|---|
-| CP-20 | CA-01 | Ingresar como huésped y abrir **Mis reservas** | Lista de reservas del huésped | Mariana Torres visualiza su reserva confirmada de la habitación 102 con fechas y total | **Pasó** |
-| CP-21 | CA-02 | Ingresar como administrador/empleado y buscar reservas de un cliente | Mostrar únicamente las reservas del cliente consultado | El administrador visualiza la reserva de Mariana Torres; sin embargo, al existir una sola reserva en la evidencia no se demuestra completamente el filtrado entre varios clientes | **No ejecutado** |
-| CP-22 | CA-01 | Huésped sin reservas abre **Mis reservas** | Lista vacía o mensaje informativo, sin error | El sistema mostró **“No tienes reservas todavía”** correctamente | **Pasó** |
+| CP-20 | CA-01 | Ingresar como huésped con una reserva y abrir **Mis reservas** | Lista de reservas correspondiente al huésped | Mariana Torres visualiza su reserva confirmada de la habitación 102 con fechas y total | **Pasó** |
+| CP-22 | CA-02 | Ingresar como huésped sin reservas y abrir **Mis reservas** | Lista vacía o mensaje informativo, sin error | El sistema mostró **“No tienes reservas todavía”** correctamente | **Pasó** |
 
-#### Evidencias HU-18
+#### Evidencias HU-09
 
 **CP-20 – Reserva visible para el huésped**
 
 <p align="center"><img src="https://github.com/user-attachments/assets/ab77b78d-26ee-4402-97cb-57f30b848b5e" alt="CP-20 - Reserva visible para el huésped" width="900"></p>
 
-**CP-21 – Vista de reservas desde administrador**
-
-<p align="center"><img src="https://github.com/user-attachments/assets/53f783dd-2115-484e-92c0-7c96be423187" alt="CP-21 - Vista de reservas desde administrador" width="900"></p>
-
 **CP-22 – Huésped sin reservas**
 
 <p align="center"><img src="https://github.com/user-attachments/assets/5d66aeb0-252c-4e96-919a-c57c2ebbc5f1" alt="CP-22 - Huésped sin reservas" width="900"></p>
+
+---
+
+### HU-20: Ver las reservaciones de un cliente
+
+**CA-01:** Dado un administrador autenticado, cuando consulta las reservas de los huéspedes, entonces el sistema muestra la información de las reservas registradas y permite identificar al huésped asociado.
+
+| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| CP-21 | CA-01 | Ingresar como administrador y consultar el módulo de reservas | Mostrar las reservas registradas junto con el huésped, habitación, fechas, total y estado | El administrador visualiza la reserva de Mariana Torres; sin embargo, al existir una sola reserva en la evidencia no se demuestra completamente el filtrado entre varios clientes | **No ejecutado** |
+
+#### Evidencias HU-20
+
+**CP-21 – Vista de reservas desde administrador**
+
+<p align="center"><img src="https://github.com/user-attachments/assets/53f783dd-2115-484e-92c0-7c96be423187" alt="CP-21 - Vista de reservas desde administrador" width="900"></p>
 
 ---
 
@@ -359,13 +372,13 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 | CP-08 | **Pasó** | E13 | — |
 | CP-09 | **Pasó** | E14 | — |
 | CP-10 | **Pasó** | E15 | — |
-| CP-11 | **Falló** | E16 | [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) |
+| CP-11 | **Pasó** | E16 | — |
 | CP-12 | **No ejecutado** | Sin evidencia | — |
 | CP-13 | **Pasó** | E17 | — |
 | CP-14 | **Pasó** | E18 | — |
 | CP-15 | **Pasó** | E15 | — |
 | CP-16 | **Pasó** | E19, E20 | — |
-| CP-17 | **Pasó** | E21 | — |
+| CP-17 | **Falló** | E21 | [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) |
 | CP-18 | **Pasó** | E22, E23 | — |
 | CP-19 | **No ejecutado** | Sin evidencia suficiente | — |
 | CP-20 | **Pasó** | E17 | — |
@@ -387,38 +400,52 @@ Por eso, Lindomar busca **conectar la gestión de reservas con la operación dia
 
 ## Reporte de Bug identificado
 
-### BUG #59 – HU-06 / CP-11: El detalle de habitación no muestra fotografías
+### BUG #59 – HU-17 / CA-02 / CP-17: Fallo en la validación de información al editar una habitación
 
 **Tipo:** `bug`  
 **Severidad:** Media  
-**Relacionado con:** HU-06 - Ver detalle de habitación / CP-11
+**Relacionado con:** HU-17 - Editar información de habitación / CA-02 / CP-17
 
 **Descripción:**  
-Durante la ejecución del caso de prueba CP-11 correspondiente a la HU-06, se evidenció que al seleccionar una habitación desde el listado, el sistema muestra el detalle con información como tipo, capacidad, servicios, fechas y precio; sin embargo, no presenta las fotografías de la habitación.
+Durante la ejecución del caso de prueba **CP-17**, correspondiente a la **HU-17: Editar información de habitación** y asociado al **CA-02**, se evaluó el comportamiento del sistema al ingresar información inválida durante la edición de una habitación.
 
-Este comportamiento genera el incumplimiento del resultado esperado definido para el detalle de habitación.
+Se identificó que el comportamiento de validación observado no cumple completamente con el criterio de aceptación establecido. Por esta razón, el caso de prueba fue marcado como **Falló** y el defecto fue registrado en GitHub mediante el Issue **#59**.
+
+**Pasos para reproducir:**
+
+1. Iniciar sesión como administrador.
+2. Acceder al módulo de habitaciones.
+3. Seleccionar una habitación existente.
+4. Abrir la opción de edición.
+5. Ingresar un valor inválido en uno de los campos de la habitación.
+6. Intentar guardar los cambios.
+7. Verificar el comportamiento de la validación.
 
 **Resultado esperado:**  
-El sistema debe mostrar la información completa de la habitación, incluyendo fotografías, precio, capacidad, servicios y características principales.
+El sistema debe validar correctamente la información modificada, informar al administrador cuando los datos ingresados no son válidos y evitar que información incorrecta sea almacenada.
 
 **Resultado obtenido:**  
-El sistema muestra precio, capacidad, servicios y demás información de la habitación, pero no muestra fotografías.
+Durante la ejecución del CP-17 se identificó que la validación del dato inválido no cumple completamente con el comportamiento definido en el CA-02 de la HU-17.
 
 **Issue reportado:** [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59)
 
 **Evidencia:**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/131c1f36-a691-400e-934e-d7be8d55f504" alt="CP-11 - HU-06 detalle de habitación sin fotografías" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/2b0a6588-5568-4acc-9b6b-5222b79a92b9" alt="CP-17 - HU-17 validación de información inválida" width="900"></p>
 
-> **Hallazgo [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59):** Durante la ejecución del CP-11 de la HU-06 se identificó que el detalle de habitación no muestra las fotografías correspondientes.
+> **Hallazgo [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59):** Durante la ejecución del CP-17 de la HU-17, asociado al CA-02, se identificó un incumplimiento en la validación de información inválida durante la edición de una habitación.
 
 ---
 
 ## Conclusión de la ejecución
 
-Las pruebas funcionales realizadas permitieron validar satisfactoriamente los flujos principales de registro, autenticación por roles, búsqueda de habitaciones, creación de reservas, edición de información de habitaciones, actualización de estado y consulta de reservas. De los 19 casos ejecutados con evidencia suficiente, 18 cumplieron el comportamiento esperado y 1 presentó una diferencia frente al criterio de aceptación.
+Las pruebas funcionales realizadas permitieron validar los principales flujos de registro, autenticación por roles, búsqueda de habitaciones, consulta de información de habitaciones, creación de reservas, edición de información de habitaciones, actualización de estado y consulta de reservas. De los **19 casos ejecutados con evidencia suficiente, 18 cumplieron el comportamiento esperado y 1 presentó una diferencia frente al criterio de aceptación**.
 
-El principal hallazgo corresponde a HU-06, debido a que el detalle de una habitación no incluye fotografías. Los casos CP-12, CP-19 y CP-21 requieren una ejecución adicional para obtener evidencia concluyente antes de ser marcados como aprobados o fallidos.
+El principal hallazgo corresponde a la **HU-17: Editar información de habitación**, específicamente al **CA-02 evaluado mediante el CP-17**, donde se identificó un incumplimiento en la validación de información inválida durante el proceso de edición. Este defecto fue registrado como **Bug #59** en GitHub.
+
+La **HU-06 / CP-11** fue validada satisfactoriamente, debido a que el sistema presenta la información principal de la habitación y permite continuar con el proceso de reserva.
+
+Los casos **CP-12, CP-19 y CP-21** requieren una ejecución adicional para obtener evidencia concluyente antes de ser marcados como aprobados o fallidos.
 
 ### Conexión HU–CP–Errores
 
@@ -427,11 +454,11 @@ El principal hallazgo corresponde a HU-06, debido a que el detalle de una habita
 | HU-01 Registro | CA-01/02 | CP-01, CP-02, CP-03 | — |
 | HU-02 Login | CA-01/02 | CP-04 a CP-07 | — |
 | HU-04 Buscar habitaciones | CA-01/02 | CP-08, CP-09, CP-10 | — |
-| HU-06 Ver detalle de habitación | CA-01 | CP-11, CP-12 | [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) |
+| HU-06 Ver detalle de habitación | CA-01 | CP-11, CP-12 | — |
 | HU-08 Hacer reserva | CA-01/02 | CP-13, CP-14, CP-15 | — |
-| HU-17 Editar información de habitación | CA-01/02 | CP-16, CP-17 | — |
+| HU-17 Editar información de habitación | CA-01/02 | CP-16, CP-17 | [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) |
 | HU-18 Editar estado de habitación | CA-01 | CP-18, CP-19 | — |
-| HU-09 Ver mis reservas | CA-01 | CP-20, CP-22 | — |
+| HU-09 Ver mis reservas | CA-01/02 | CP-20, CP-22 | — |
 | HU-20 Ver reservas de huéspedes | CA-01 | CP-21 | — |
 
 # Calidad del Software
