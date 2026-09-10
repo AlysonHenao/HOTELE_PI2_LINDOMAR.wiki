@@ -442,7 +442,7 @@ El proyecto sigue estándares de nombramiento oficiales y reconocidos por la com
 
 #### Backend (Java 21 + Spring)
 
-Se sigue la [**Google Java Style Guide**](https://google.github.io/styleguide/javaguide.html), complementada por las [**Code Conventions for the Java Programming Language**](https://www.oracle.com/java/technologies/javase/codeconventions-contents.html) de Oracle.
+Se sigue la Google Java Style Guide, complementada por las Code Conventions for the Java Programming Language de Oracle.
 
 | Elemento | Convención | Ejemplo |
 |---|---|---|
