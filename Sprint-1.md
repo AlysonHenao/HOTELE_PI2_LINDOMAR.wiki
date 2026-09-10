@@ -452,7 +452,48 @@ Se sigue la Google Java Style Guide, complementada por las Code Conventions for 
 | Paquetes | minúsculas, sin guiones | `com.lindomar.reservas` |
 | Tablas y columnas (BD) | `snake_case` | `tabla_reservas`, `fecha_salida` |
 
-## Análisis estático de código
+## Análisis Estático de Código
+
+### Herramientas seleccionadas
+
+Dado que el proyecto tiene dos stacks distintos (backend en Java/Spring Boot y frontend en React), se selecciona una herramienta de análisis estático por cada uno, más un formateador automático para cada stack:
+
+| Stack | Análisis estático | Formateador automático |
+|---|---|---|
+| Backend (Java) | **Checkstyle** | **Spotless** (con `google-java-format`) |
+| Frontend (React/JS) | **ESLint** | **Prettier** |
+
+### Justificación de la elección
+
+**Checkstyle (backend)**
+Se eligió Checkstyle porque es el estándar más usado en la comunidad Java/Spring Boot, tiene una configuración predefinida ampliamente adoptada (`google_checks.xml`), y permite **forzar estándares de nombramiento** de forma explícita: nombres de clases en PascalCase, métodos y variables en camelCase, constantes en UPPER_SNAKE_CASE, etc. Se configura en **modo estricto basado en la guía de estilo de Google**, ya que es un estándar reconocido por la comunidad y no requiere que el equipo diseñe reglas desde cero.
+
+**Spotless (backend)**
+Se complementa Checkstyle con Spotless porque Checkstyle por sí solo solo reporta errores, no los corrige. Spotless usa `google-java-format` para reformatear automáticamente el código (indentación, espacios, imports desordenados) con un solo comando, evitando discusiones de estilo entre el equipo y ahorrando tiempo de revisión manual en los Pull Requests.
+
+**ESLint (frontend)**
+Se eligió ESLint con la configuración `eslint-config-airbnb` (más reglas de React) porque es el estándar de facto en proyectos React/JavaScript, detecta errores comunes (variables no usadas, hooks mal utilizados, imports rotos) y permite definir reglas de nombramiento (camelCase para variables/funciones, PascalCase para componentes).
+
+**Prettier (frontend)**
+Se usa junto a ESLint porque Prettier se encarga exclusivamente del formateo automático (comillas, punto y coma, longitud de línea), mientras ESLint se enfoca en la calidad y corrección del código — es la combinación recomendada oficialmente por la comunidad de React para evitar que ambas herramientas choquen entre sí.
+
+### Cumplimiento de estándares de nombramiento
+
+Ambas herramientas se configuran para **enforzar** (no solo sugerir) los estándares de nombramiento documentados por el equipo:
+
+- Checkstyle: la regla `google_checks.xml` incluye `MethodName`, `LocalVariableName`, `ConstantName`, `TypeName`, que fallan el build si no se cumplen.
+- ESLint: las reglas `camelcase` y `react/jsx-pascal-case` están activadas en modo `error` (no `warning`), de forma que un nombre incorrecto rompe el análisis y no permite el merge.
+
+### Corrección automática
+
+Ambas herramientas seleccionadas soportan formateo automático:
+
+- Backend: `mvn spotless:apply` reformatea todo el código automáticamente.
+- Frontend: `npm run format` (Prettier) o `npm run lint -- --fix` (ESLint) corrigen automáticamente los errores estéticos detectados.
+
+### Conexión con el pipeline de CI
+
+Los comandos `mvn verify` (que incluye Checkstyle) y `npm run lint` se integran como jobs dentro del pipeline de GitHub Actions (**Backend Static Analysis** y **Frontend Build & Lint**), de forma que ningún Pull Request se fusiona a `main` sin pasar este análisis.
 
 ## Extras
 
