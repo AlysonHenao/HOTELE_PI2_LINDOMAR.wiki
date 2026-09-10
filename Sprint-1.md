@@ -438,6 +438,20 @@ El principal hallazgo corresponde a HU-06, debido a que el detalle de una habita
 
 ## Estándares de nombramiento
 
+El proyecto sigue estándares de nombramiento oficiales y reconocidos por la comunidad, en lugar de definir uno propio, para reducir la curva de aprendizaje del equipo y permitir su *enforcement* automático mediante herramientas de análisis estático.
+
+#### Backend (Java 21 + Spring)
+
+Se sigue la [**Google Java Style Guide**](https://google.github.io/styleguide/javaguide.html), complementada por las [**Code Conventions for the Java Programming Language**](https://www.oracle.com/java/technologies/javase/codeconventions-contents.html) de Oracle.
+
+| Elemento | Convención | Ejemplo |
+|---|---|---|
+| Clases e interfaces | `PascalCase` | `ReservaService`, `HabitacionRepository` |
+| Métodos y variables | `camelCase` | `crearReserva()`, `fechaLlegada` |
+| Constantes | `UPPER_SNAKE_CASE` | `MAX_HUESPEDES_POR_HABITACION` |
+| Paquetes | minúsculas, sin guiones | `com.lindomar.reservas` |
+| Tablas y columnas (BD) | `snake_case` | `tabla_reservas`, `fecha_salida` |
+
 ## Análisis estático de código
 
 ## Extras
