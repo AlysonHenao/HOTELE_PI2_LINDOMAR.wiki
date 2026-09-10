@@ -69,7 +69,7 @@ To define Lindomar's market, two main factors are considered: **hotel size and l
 **By size**, the primary segment consists of hotels with **20 to 40 rooms**, since they have enough activity to require a management tool but generally do not have the budget or need for complex enterprise systems.
 
 | Segment | Rooms | Why does it matter? |
-| --- | --- | --- |
+|---|---|---|
 | Micro-hotels / hostels | 1–20 | They have similar needs, but their budget may limit software adoption. |
 | **Small hotels (target)** | **20–40** | **Lindomar's primary segment and aligned with the sizing defined in Sprint 0.** |
 | Medium-sized hotels | 51–150 | Potential future market, although many already use commercial PMS solutions. |
@@ -105,9 +105,9 @@ With Lindomar, employees can review their assigned tasks, understand what must b
 
 For this reason, Lindomar aims to **connect reservation management with the hotel's daily operations**, reducing manual processes and improving communication among administrators, employees, and guests.
 
-## Section 3. Functional Test Case Design
+# Section 3. Functional Test Case Design
 
-### 3.1. Execution Information
+## 3.1. Execution Information
 
 - **Application evaluated:** Hotel Lindomar
 - **Test environment:** Local (`localhost:3000`)
@@ -116,7 +116,7 @@ For this reason, Lindomar aims to **connect reservation management with the hote
 - **Test type:** Manual functional testing
 - **Evidence:** Screenshots collected during test execution
 
-> **Result convention:** `Passed` indicates that the observed behavior meets the evaluated functional criterion. `Failed` indicates a difference from the acceptance criterion. `Not executed` is used when the available screenshots do not provide sufficient evidence to demonstrate complete execution of the test case.
+> **Result convention:** `Passed` indicates that the observed behavior meets the evaluated functional criterion. `Failed` indicates a difference from the acceptance criterion. `Not executed` is used when the available evidence does not sufficiently demonstrate the complete execution of the test case.
 
 ---
 
@@ -229,7 +229,7 @@ For this reason, Lindomar aims to **connect reservation management with the hote
 | CP-ID | CA | Steps | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
 | CP-11 | CA-01 | Select a room from the search results | Display the information associated with the room and allow the user to continue with the reservation | The modal correctly displayed the room number, type, capacity, services, dates, and price, and allowed the user to continue with the reservation process | **Passed** |
-| CP-12 | CA-01 | Attempt to access a nonexistent/deleted room through a direct URL | Error or “not found” message | There is no evidence available of a test performed using a direct URL for a nonexistent room | **Not executed** |
+| CP-12 | CA-01 | Attempt to access a nonexistent/deleted room through a direct URL | Error or “not found” message | There is no sufficient evidence of this scenario | **Not executed** |
 
 #### HU-06 Evidence
 
@@ -271,12 +271,12 @@ For this reason, Lindomar aims to **connect reservation management with the hote
 ### HU-17: Edit Room Information
 
 **CA-01:** Given that the administrator edits the information of an existing room, when valid changes are saved, then the system updates the information.  
-**CA-02:** Given that the administrator enters invalid information in one of the editable fields, when attempting to save the changes, then the system must correctly validate the information, display the corresponding error, and prevent invalid data from being stored.
+**CA-02:** Given that the administrator enters invalid information in one of the editable fields, when attempting to save the changes, then the system validates the information, displays the corresponding validation message, and prevents invalid data from being stored.
 
 | CP-ID | CA | Steps | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| CP-16 | CA-01 | Edit the price of an existing room and save | Changes are reflected in the room list | The price of room 101 was changed to `$187.981` and the new value was correctly reflected in the list | **Passed** |
-| CP-17 | CA-02 | Enter an invalid value in a room field and attempt to save the changes | The system must validate the information, report the error, and prevent invalid data from being stored | During execution of the test case, it was identified that the validation behavior does not fully comply with CA-02 | **Failed** |
+| CP-16 | CA-01 | Edit the price of an existing room and save | Changes are reflected in the room inventory | The price of room 101 was changed to `$187.981` and the new value was correctly reflected in the room inventory | **Passed** |
+| CP-17 | CA-02 | Enter an invalid value in a required room field and attempt to save | The system validates the value and prevents invalid information from being stored | When the room capacity was set to `0`, the system displayed the validation message indicating that the value must be greater than or equal to 1 and prevented the invalid change from being saved | **Passed** |
 
 #### HU-17 Evidence
 
@@ -284,38 +284,46 @@ For this reason, Lindomar aims to **connect reservation management with the hote
 
 <p align="center"><img src="https://github.com/user-attachments/assets/ddd733f0-26b7-4750-b83d-d5761723066f" alt="CP-16 - Editing the price of room 101" width="900"></p>
 
-**CP-16 – Updated price displayed in the room list**
+**CP-16 – Updated price displayed in the room inventory**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/18e15ddc-35d5-45d7-92e7-b363758c554f" alt="CP-16 - Updated price displayed in the list" width="750"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/18e15ddc-35d5-45d7-92e7-b363758c554f" alt="CP-16 - Updated price displayed in the room inventory" width="750"></p>
 
-**CP-17 – Invalid information validation**
+**CP-17 – Invalid room information validation**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/2b0a6588-5568-4acc-9b6b-5222b79a92b9" alt="CP-17 - Invalid information validation" width="900"></p>
-
-> **Finding [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59):** During the execution of CP-17 associated with HU-17/CA-02, a failure was identified in the validation of invalid information during room editing.
+<p align="center"><img src="https://github.com/user-attachments/assets/2b0a6588-5568-4acc-9b6b-5222b79a92b9" alt="CP-17 - Invalid room information validation" width="900"></p>
 
 ---
 
 ### HU-18: Update Room Status
 
-**CA-01:** Given an existing room, when the administrator changes its status, then the system updates the information and correctly reflects it in the room's availability.
+**CA-01:** Given an existing room, when the administrator changes its status, then the system stores the new status and reflects it correctly in the room inventory and availability.
+
+**CA-02:** Given a room with an active reservation, when the administrator attempts to change the room to a status that makes it unavailable, then the system must prevent an inconsistent state or clearly handle the affected reservation. An active reservation must not remain unchanged and confirmed while the associated room is marked as unavailable.
 
 | CP-ID | CA | Steps | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| CP-18 | CA-01 | Change the status of a room to **Maintenance** | Status is updated and reflected in the system | Room 101 was changed to **Maintenance** and the list correctly reflected the new status | **Passed** |
-| CP-19 | CA-01 | Change the status of a room under a condition that may affect its availability | The system must maintain consistent availability and avoid inconsistencies | The available evidence does not fully demonstrate this scenario | **Not executed** |
+| CP-18 | CA-01 | Change the status of a room to **Maintenance** | The new room status is stored and reflected in the room inventory | Room 101 was changed to **Maintenance** and the inventory correctly displayed the new status | **Passed** |
+| CP-19 | CA-02 | Create or identify an active reservation for a room → log in as administrator → change that room to **Maintenance** or another unavailable status → log in as the guest and review **My Reservations** | The system should prevent the conflicting status change or update/flag the affected reservation so that the reservation and room status remain consistent | The administrator was able to change the status of a room that already had an active reservation, while the guest's reservation remained **Confirmed** and unchanged in **My Reservations**, creating an inconsistency between the room status and the active reservation | **Failed** |
 
 #### HU-18 Evidence
 
-**CP-18 – Change of status to maintenance**
+**CP-18 – Change of room status to Maintenance**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/195220bb-e3b0-42cb-9a15-0a0fe47220f0" alt="CP-18 - Change of status to maintenance" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/195220bb-e3b0-42cb-9a15-0a0fe47220f0" alt="CP-18 - Change of room status to Maintenance" width="900"></p>
 
-**CP-18 – Updated status displayed in the list**
+**CP-18 – Updated status displayed in the room inventory**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/5259d52e-6e33-4fb8-aa53-a36fe344464c" alt="CP-18 - Updated status displayed in the list" width="750"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/5259d52e-6e33-4fb8-aa53-a36fe344464c" alt="CP-18 - Updated status displayed in the room inventory" width="750"></p>
 
 <p align="center"><img src="https://github.com/user-attachments/assets/1264a22c-333d-469e-acdb-c71fa498510d" alt="CP-18 - Maintenance status reflected in the system" width="900"></p>
+
+**CP-19 – Active reservation remains confirmed after the administrator changes the room status**
+
+<p align="center"><img src="https://github.com/user-attachments/assets/195220bb-e3b0-42cb-9a15-0a0fe47220f0" alt="CP-19 - Administrator changes room status" width="900"></p>
+
+<p align="center"><img src="https://github.com/user-attachments/assets/ab77b78d-26ee-4402-97cb-57f30b848b5e" alt="CP-19 - Guest reservation remains confirmed" width="900"></p>
+
+> **Finding [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59):** During the execution of CP-19 associated with HU-18/CA-02, it was identified that an administrator can change the status of a room with an active reservation to an unavailable status, while the guest's reservation remains confirmed and unchanged, creating an inconsistent state between room availability and the reservation.
 
 ---
 
@@ -347,7 +355,7 @@ For this reason, Lindomar aims to **connect reservation management with the hote
 
 | CP-ID | CA | Steps | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| CP-21 | CA-01 | Log in as an administrator and open the reservations module | Display registered reservations together with guest, room, dates, total amount, and status | The administrator can view Mariana Torres' reservation; however, since only one reservation is shown in the evidence, filtering among multiple guests is not fully demonstrated | **Not executed** |
+| CP-21 | CA-01 | Log in as an administrator and open the reservations module | Display registered reservations together with guest, room, dates, total amount, and status | The administrator can view Mariana Torres' reservation; however, since only one reservation is shown in the available evidence, filtering among multiple guests is not fully demonstrated | **Not executed** |
 
 #### HU-20 Evidence
 
@@ -377,9 +385,9 @@ For this reason, Lindomar aims to **connect reservation management with the hote
 | CP-14 | **Passed** | E18 | — |
 | CP-15 | **Passed** | E15 | — |
 | CP-16 | **Passed** | E19, E20 | — |
-| CP-17 | **Failed** | E21 | [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) |
+| CP-17 | **Passed** | E21 | — |
 | CP-18 | **Passed** | E22, E23 | — |
-| CP-19 | **Not executed** | Insufficient evidence | — |
+| CP-19 | **Failed** | E22, E23, E17 | [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) |
 | CP-20 | **Passed** | E17 | — |
 | CP-21 | **Not executed** | E24 (partial evidence) | — |
 | CP-22 | **Passed** | E25 | — |
@@ -389,62 +397,93 @@ For this reason, Lindomar aims to **connect reservation management with the hote
 | Metric | Result |
 |---|---:|
 | Defined test cases | 22 |
-| Test cases executed with sufficient evidence | 19 |
-| Test cases passed | 18 |
+| Test cases executed with sufficient evidence | 20 |
+| Test cases passed | 19 |
 | Test cases failed | 1 |
-| Test cases not executed/fully verified | 3 |
-| Pass rate over executed test cases | **94.74%** |
+| Test cases not executed/fully verified | 2 |
+| Pass rate over executed test cases | **95.00%** |
 
 ---
 
 ## Identified Bug Report
 
-### BUG #59 – HU-17 / CA-02 / CP-17: Failure in Room Information Validation During Editing
+### BUG #59 – HU-18 / CA-02 / CP-19: Active Reservation Remains Unchanged After Room Status Is Changed
 
 **Type:** `bug`  
 **Severity:** Medium  
-**Related to:** HU-17 - Edit Room Information / CA-02 / CP-17
+**Related to:** HU-18 - Update Room Status / CA-02 / CP-19
 
 **Description:**  
-During the execution of test case **CP-17**, corresponding to **HU-17: Edit Room Information** and associated with **CA-02**, the system behavior was evaluated when invalid information was entered while editing a room.
 
-It was identified that the observed validation behavior does not fully comply with the established acceptance criterion. For this reason, the test case was marked as **Failed**, and the defect was reported in GitHub through Issue **#59**.
+During the execution of **CP-19**, corresponding to **HU-18: Update Room Status** and associated with **CA-02**, the behavior of the system was evaluated when an administrator changes the status of a room that already has an active reservation.
+
+It was identified that the administrator can change the room to **Maintenance** or another unavailable status even though the room has an active reservation. After the status change, the guest can still access **My Reservations**, where the reservation remains **Confirmed** and unchanged.
+
+This creates an inconsistent state between the operational status of the room and the reservation shown to the guest.
+
+For this reason, CP-19 was marked as **Failed**, and the defect was reported through GitHub Issue **#59**.
 
 **Steps to Reproduce:**
 
-1. Log in as an administrator.
-2. Access the rooms module.
-3. Select an existing room.
-4. Open the edit option.
-5. Enter an invalid value in one of the room fields.
-6. Attempt to save the changes.
-7. Verify the validation behavior.
+1. Log in as a guest.
+2. Create or verify an active reservation for a room.
+3. Confirm that the reservation appears as **Confirmed** in **My Reservations**.
+4. Log out from the guest account.
+5. Log in as an administrator.
+6. Access the room management module.
+7. Locate the room associated with the active reservation.
+8. Change the room status to **Maintenance** or another unavailable status.
+9. Save the room status change.
+10. Log out from the administrator account.
+11. Log back in as the guest who owns the reservation.
+12. Open **My Reservations**.
+13. Review the status of the reservation.
 
 **Expected Result:**  
-The system must correctly validate the modified information, inform the administrator when the entered data is invalid, and prevent incorrect information from being stored.
+
+If a room has an active reservation, the system should prevent the administrator from changing the room to an incompatible unavailable status or clearly manage the conflict before completing the status change.
+
+If the status change is allowed, the affected reservation must be updated, flagged, or otherwise handled so that the guest is not shown an unchanged **Confirmed** reservation for a room that is no longer operationally available.
 
 **Actual Result:**  
-During the execution of CP-17, it was identified that the validation of the invalid value does not fully comply with the behavior defined in CA-02 of HU-17.
+
+The administrator can change the status of a room with an active reservation to **Maintenance** or another unavailable status.
+
+However, the guest's reservation remains **Confirmed** and unchanged in **My Reservations**, even though the associated room is no longer available. This produces an inconsistency between room status and reservation status.
 
 **Reported Issue:** [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59)
 
 **Evidence:**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/2b0a6588-5568-4acc-9b6b-5222b79a92b9" alt="CP-17 - HU-17 invalid information validation" width="900"></p>
+**Administrator changes the room status:**
 
-> **Finding [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59):** During the execution of CP-17 for HU-17, associated with CA-02, a failure was identified in the validation of invalid information during room editing.
+<p align="center"><img src="https://github.com/user-attachments/assets/195220bb-e3b0-42cb-9a15-0a0fe47220f0" alt="CP-19 - Administrator changes room status" width="900"></p>
+
+<p align="center"><img src="https://github.com/user-attachments/assets/5259d52e-6e33-4fb8-aa53-a36fe344464c" alt="CP-19 - Room status updated in administrator inventory" width="750"></p>
+
+**Guest reservation remains confirmed after the status change:**
+
+<p align="center"><img src="https://github.com/user-attachments/assets/ab77b78d-26ee-4402-97cb-57f30b848b5e" alt="CP-19 - Guest reservation remains confirmed after room status change" width="900"></p>
+
+> **Finding [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59):** During CP-19, an inconsistency was identified between room status and reservation status. An administrator can change a room with an active reservation to an unavailable status, while the affected reservation remains confirmed and unchanged in the guest's account.
 
 ---
 
 ## Execution Conclusion
 
-The functional tests performed successfully validated the main flows related to registration, role-based authentication, room search, room information consultation, reservation creation, room information editing, room status updates, and reservation viewing. Out of the **19 test cases executed with sufficient evidence, 18 met the expected behavior and 1 presented a difference from the acceptance criterion**.
+The functional tests performed successfully validated the main flows related to registration, role-based authentication, room search, room information consultation, reservation creation, room information editing, room status management, and reservation viewing.
 
-The main finding corresponds to **HU-17: Edit Room Information**, specifically **CA-02 evaluated through CP-17**, where a failure was identified in the validation of invalid information during the editing process. This defect was registered as **Bug #59** in GitHub.
+Out of the **20 test cases executed with sufficient evidence, 19 met the expected behavior and 1 presented a difference from the acceptance criterion**, resulting in a **95.00% pass rate**.
 
-**HU-06 / CP-11** was successfully validated because the system displays the main room information and allows the guest to continue with the reservation process.
+The main finding corresponds to **HU-18: Update Room Status**, specifically **CA-02 evaluated through CP-19**. During this test, it was identified that an administrator can change the operational status of a room that already has an active reservation, while the reservation continues to appear as **Confirmed** and unchanged in the guest's **My Reservations** panel.
 
-Test cases **CP-12, CP-19, and CP-21** require additional execution to obtain conclusive evidence before they can be marked as passed or failed.
+This creates an inconsistency between the room's operational availability and the information communicated to the guest. The defect was registered as **Bug #59** in GitHub.
+
+**HU-17 / CP-17** was successfully validated because the system correctly rejected an invalid room capacity and prevented the invalid value from being stored.
+
+**HU-06 / CP-11** was also successfully validated because the system displayed the main room information and allowed the guest to continue with the reservation process.
+
+Test cases **CP-12 and CP-21** require additional execution to obtain conclusive evidence before they can be marked as passed or failed.
 
 ### HU–CP–Error Traceability
 
@@ -455,8 +494,8 @@ Test cases **CP-12, CP-19, and CP-21** require additional execution to obtain co
 | HU-04 Search Available Rooms | CA-01/02 | CP-08, CP-09, CP-10 | — |
 | HU-06 View Room Details | CA-01 | CP-11, CP-12 | — |
 | HU-08 Create Reservation | CA-01/02 | CP-13, CP-14, CP-15 | — |
-| HU-17 Edit Room Information | CA-01/02 | CP-16, CP-17 | [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) |
-| HU-18 Update Room Status | CA-01 | CP-18, CP-19 | — |
+| HU-17 Edit Room Information | CA-01/02 | CP-16, CP-17 | — |
+| HU-18 Update Room Status | CA-01/02 | CP-18, CP-19 | [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) |
 | HU-09 View My Reservations | CA-01/02 | CP-20, CP-22 | — |
 | HU-20 View Guest Reservations | CA-01 | CP-21 | — |
 
@@ -491,17 +530,23 @@ Since the project has two different technology stacks —backend in Java/Spring 
 
 ### Rationale for Tool Selection
 
-**Checkstyle (backend)**  
-Checkstyle was selected because it is one of the most widely used standards in the Java/Spring Boot community, provides a broadly adopted predefined configuration (`google_checks.xml`), and makes it possible to explicitly **enforce naming standards**, including PascalCase for classes, camelCase for methods and variables, and UPPER_SNAKE_CASE for constants. It is configured in **strict mode based on the Google style guide**, since this is a recognized community standard and does not require the team to design rules from scratch.
+**Checkstyle (backend)**
 
-**Spotless (backend)**  
+Checkstyle was selected because it is one of the most widely used standards in the Java/Spring Boot community, provides a broadly adopted predefined configuration (`google_checks.xml`), and makes it possible to explicitly **enforce naming standards**, including PascalCase for classes, camelCase for methods and variables, and UPPER_SNAKE_CASE for constants.
+
+It is configured in **strict mode based on the Google style guide**, since this is a recognized community standard and does not require the team to design rules from scratch.
+
+**Spotless (backend)**
+
 Spotless complements Checkstyle because Checkstyle only reports violations and does not automatically correct them. Spotless uses `google-java-format` to automatically reformat code —including indentation, spacing, and import ordering— through a single command, reducing style discussions within the team and saving manual review time during Pull Requests.
 
-**ESLint (frontend)**  
+**ESLint (frontend)**
+
 ESLint was selected with the `eslint-config-airbnb` configuration and additional React rules because it is considered a de facto standard for React/JavaScript projects. It detects common issues such as unused variables, incorrectly used hooks, and broken imports, and can enforce naming rules such as camelCase for variables/functions and PascalCase for components.
 
-**Prettier (frontend)**  
-Prettier is used together with ESLint because Prettier focuses exclusively on automatic formatting —quotation marks, semicolons, line length, etc.— while ESLint focuses on code quality and correctness. This combination prevents both tools from overlapping or conflicting with each other.
+**Prettier (frontend)**
+
+Prettier is used together with ESLint because Prettier focuses exclusively on automatic formatting —quotation marks, semicolons, line length, etc.— while ESLint focuses on code quality and correctness.
 
 ### Naming Standard Compliance
 
@@ -540,7 +585,7 @@ The PR must satisfy the Definition of Done before it can be merged: acceptance c
 **Rationale:** GitHub Flow was selected because:
 
 * It is simpler than GitFlow because it does not require `develop`, `release`, or `hotfix` branches, reducing management overhead for a small team.
-* Unlike Trunk-Based Development, it allows code review through Pull Requests before integration into `main`, providing a quality-control checkpoint that is useful while the team does not yet have a fully mature CI/CD pipeline.
+* Unlike Trunk-Based Development, it allows code review through Pull Requests before integration into `main`, providing a quality-control checkpoint.
 * It keeps `main` stable and deployable at all times, aligning with the Sprint 1 goal of maintaining a functional MVP.
 
 ### Continuous Integration Pipeline
@@ -570,7 +615,7 @@ Peer-review approval is already configured. After the pipeline PR is merged, the
 
 ### Security and Vulnerability Analysis Tools
 
-Since the current prototype has known and documented security limitations —plain-text passwords, no Spring Security, and no server-side permission validation— the team incorporates two security analysis tools that are natively integrated with GitHub:
+Since the current prototype has known and documented security limitations, the team incorporates two security analysis tools that are natively integrated with GitHub:
 
 | Tool | What it analyzes | Frequency |
 |---|---|---|
