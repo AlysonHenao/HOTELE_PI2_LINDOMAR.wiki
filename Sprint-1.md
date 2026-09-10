@@ -1,586 +1,587 @@
-# Primera versión del Caso de Negocio
+# First Version of the Business Case
 
-## Sección 1. Descripción del Negocio
+## Section 1. Business Description
 
-### Descripción del Negocio
-Hotel Lindomar gestiona sus reservas y operaciones internas de forma manual, lo que genera errores, retrasos y mala comunicación entre el personal. Los huéspedes no tienen una plataforma en línea para buscar y reservar habitaciones, y administradores/empleados carecen de herramientas centralizadas para operar el hotel.
+### Business Description
 
-Para resolverlo se propone el Lindomar Hotel Management System, una aplicación web con control de acceso por roles (RBAC):
+Hotel Lindomar manages its reservations and internal operations manually, which generates errors, delays, and poor communication among staff. Guests do not have an online platform to search for and book rooms, while administrators and employees lack centralized tools to operate the hotel.
 
-* _Huésped:_ busca, filtra y reserva habitaciones; gestiona sus reservas.
-* _Administrador:_ gestiona habitaciones, reservas, ocupación, empleados y tareas de mantenimiento desde un dashboard.
-* _Empleado:_ recibe y actualiza tareas de mantenimiento asignadas.
+To address this problem, the Lindomar Hotel Management System is proposed, a web application with Role-Based Access Control (RBAC):
 
-### Misión y Visión
-* **Misión**: Ofrecer a nuestros huéspedes una experiencia de alojamiento cómoda, cálida y confiable, en la que cada detalle —desde la reserva hasta la salida— refleje atención genuina y calidad de servicio. Buscamos que cada huésped se sienta bien recibido y acompañado durante toda su estadía, respaldados por un equipo comprometido y una operación interna organizada.
+* _Guest:_ searches, filters, and books rooms; manages their reservations.
+* _Administrator:_ manages rooms, reservations, occupancy, employees, and maintenance tasks from a dashboard.
+* _Employee:_ receives and updates assigned maintenance tasks.
 
-* **Visión**: Ser reconocidos como un hotel de referencia en su categoría, destacando por la calidad de su servicio, la satisfacción constante de sus huéspedes y la solidez de su gestión interna. Aspiramos a crecer de manera sostenible, manteniendo siempre la cercanía y la atención personalizada que nos distinguen, incluso a medida que la operación se vuelve más compleja.
+### Mission and Vision
 
-* **Coherencia con la solución propuesta**: Para cumplir esta misión y visión, Hotel Lindomar necesita que su operación interna funcione de forma organizada y sin errores que afecten la experiencia del huésped. El Lindomar Hotel Management System responde a esa necesidad, centralizando la gestión de reservas, disponibilidad de habitaciones y tareas del personal, de modo que el equipo pueda dedicar más tiempo y atención al huésped en lugar de a procesos manuales y desconectados.
+* **Mission:** To provide our guests with a comfortable, warm, and reliable lodging experience, where every detail —from booking to check-out— reflects genuine attention and quality service. We aim for every guest to feel welcomed and supported throughout their stay, backed by a committed team and an organized internal operation.
 
-* **Propuesta de valor**: Para Hotel Lindomar, la propuesta de valor está en contar con una herramienta simple, accesible y adaptada a su tamaño, que le permita sostener la calidad de servicio que persigue su visión, sin asumir la complejidad ni el costo de un software empresarial pensado para cadenas hoteleras más grandes.
+* **Vision:** To be recognized as a leading hotel within our category, standing out for the quality of our service, the consistent satisfaction of our guests, and the strength of our internal management. We aim to grow sustainably while maintaining the closeness and personalized attention that distinguish us, even as the operation becomes more complex.
 
-## Sección 2. Análisis del Mercado
+* **Alignment with the proposed solution:** To fulfill this mission and vision, Hotel Lindomar needs its internal operation to function in an organized way and without errors that negatively affect the guest experience. The Lindomar Hotel Management System addresses this need by centralizing reservation management, room availability, and staff tasks, allowing the team to dedicate more time and attention to guests instead of relying on disconnected and manual processes.
 
-### Investigación de mercado
+* **Value Proposition:** For Hotel Lindomar, the value proposition lies in having a simple, accessible tool adapted to its size, allowing it to maintain the quality of service pursued in its vision without assuming the complexity or cost of enterprise software designed for larger hotel chains.
 
-Detrás de las cifras del sector hotelero colombiano hay una situación que afecta especialmente a los hoteles pequeños. Para un hotel como Lindomar, una menor ocupación significa habitaciones vacías y menos ingresos, mientras los gastos de nómina, servicios y mantenimiento continúan.
+## Section 2. Market Analysis
 
-Colombia ha presentado una disminución en la ocupación hotelera, pasando de **61,4% en 2022 a 47,4% durante el primer semestre de 2026**, según datos del DANE y análisis de Cotelco. Esta situación afecta con mayor fuerza a los establecimientos pequeños, que presentan niveles de ocupación inferiores a los hoteles de mayor tamaño.
+### Market Research
 
-Además, el aumento de los costos laborales y el crecimiento del alojamiento informal han generado mayor presión sobre estos negocios. Por esta razón, mejorar la eficiencia de la operación se vuelve cada vez más importante. Una reserva equivocada, una tarea que se pierde entre mensajes de WhatsApp o una solicitud de un huésped que no se atiende a tiempo pueden representar pérdidas para el hotel.
+Behind the figures of the Colombian hotel industry, there is a situation that particularly affects small hotels. For a hotel such as Lindomar, lower occupancy means empty rooms and reduced revenue, while payroll, utilities, and maintenance expenses continue.
 
-El mercado ya demuestra que existe interés por implementar tecnología. Soluciones como **LobbyPMS** y **MiniHotel PMS** muestran que los hoteles pequeños están dispuestos a utilizar herramientas digitales cuando estas son sencillas y accesibles.
+Colombia has experienced a decline in hotel occupancy, decreasing from **61.4% in 2022 to 47.4% during the first half of 2026**, according to DANE data and Cotelco analyses. This situation has a stronger impact on small establishments, which report lower occupancy levels than larger hotels.
 
-Sin embargo, muchas de estas plataformas se concentran principalmente en reservas, facturación y conexión con plataformas como Booking o Expedia. Lindomar busca complementar este enfoque, poniendo mayor atención en la **operación interna del hotel**, como la coordinación de empleados, las solicitudes de los huéspedes y el seguimiento de tareas de limpieza y mantenimiento.
+In addition, rising labor costs and the growth of informal accommodation have created additional pressure on these businesses. For this reason, improving operational efficiency has become increasingly important. An incorrect reservation, a task lost among WhatsApp messages, or a guest request that is not addressed on time can represent financial losses for the hotel.
 
-#### Referencias
+The market already demonstrates an interest in implementing technology. Solutions such as **LobbyPMS** and **MiniHotel PMS** show that small hotels are willing to use digital tools when they are simple and affordable.
 
-- Asociación Hotelera y Turística de Colombia (Cotelco). (2026). *Informes y análisis del comportamiento del sector de alojamiento turístico en Colombia*. https://cotelco.org/
+However, many of these platforms focus mainly on reservations, billing, and integration with platforms such as Booking or Expedia. Lindomar seeks to complement this approach by placing greater emphasis on the **internal operation of the hotel**, including employee coordination, guest requests, and the monitoring of cleaning and maintenance tasks.
 
-- Departamento Administrativo Nacional de Estadística (DANE). (2026). *Encuesta Mensual de Alojamiento (EMA)*. https://www.dane.gov.co/index.php/estadisticas-por-tema/servicios/encuesta-mensual-de-alojamiento-ema
+#### References
 
-- Forbes Colombia. (2026). *Información y análisis sobre la disminución de la ocupación, los ingresos y el empleo en el sector hotelero colombiano*.
+- Asociación Hotelera y Turística de Colombia (Cotelco). (2026). *Reports and analyses on the behavior of the tourism accommodation sector in Colombia*. https://cotelco.org/
 
-- Hosteltur. (2026). *Análisis sobre tendencias, tecnología y transformación digital en el sector hotelero*.
+- Departamento Administrativo Nacional de Estadística (DANE). (2026). *Monthly Accommodation Survey (EMA)*. https://www.dane.gov.co/index.php/estadisticas-por-tema/servicios/encuesta-mensual-de-alojamiento-ema
 
-- Infobae Colombia. (2026). *Cobertura sobre la caída de la ocupación hotelera, los ingresos y la situación del alojamiento formal en Colombia durante el primer semestre de 2026*.
+- Forbes Colombia. (2026). *Information and analysis regarding the decline in occupancy, revenue, and employment in the Colombian hotel sector*.
 
-- La FM. (2026). *Cobertura sobre la situación del sector hotelero, ocupación, ingresos y empleo durante 2026*.
+- Hosteltur. (2026). *Analysis of trends, technology, and digital transformation in the hotel industry*.
 
-- Loggro. (2026). *Soluciones tecnológicas para la gestión y digitalización empresarial*.
+- Infobae Colombia. (2026). *Coverage of the decline in hotel occupancy, revenue, and the situation of formal accommodation in Colombia during the first half of 2026*.
 
-- LobbyPMS. (2026). *Plataforma de gestión hotelera: reservas, habitaciones, canales de venta, facturación y reportes*. https://lobbypms.com/
+- La FM. (2026). *Coverage of the hotel industry situation, occupancy, revenue, and employment during 2026*.
 
-- Mini Hotel Colombia. (2026). *Solución PMS para la gestión de pequeños hoteles y alojamientos*.
+- Loggro. (2026). *Technology solutions for business management and digitalization*.
 
-- Observatorio de Turismo – Proyecto Armenia. (2026). *Información y análisis sobre el comportamiento y las tendencias del sector turístico y de alojamiento*.
+- LobbyPMS. (2026). *Hotel management platform: reservations, rooms, sales channels, billing, and reports*. https://lobbypms.com/
 
-- Portafolio. (2026). *Análisis sobre el comportamiento económico y turístico del sector hotelero colombiano*.
+- Mini Hotel Colombia. (2026). *PMS solution for the management of small hotels and accommodation businesses*.
 
-- Hosroom. (2026). *Soluciones tecnológicas para la gestión de hoteles y alojamientos*.
+- Observatorio de Turismo – Proyecto Armenia. (2026). *Information and analysis on tourism and accommodation sector behavior and trends*.
 
+- Portafolio. (2026). *Analysis of the economic and tourism performance of the Colombian hotel sector*.
 
-### Segmentación del Mercado
+- Hosroom. (2026). *Technology solutions for hotel and accommodation management*.
 
-Para definir el mercado de Lindomar se tienen en cuenta principalmente el **tamaño del hotel y su nivel de digitalización**.
+### Market Segmentation
 
-**Por tamaño**, el segmento principal son los hoteles de **20 a 40 habitaciones**, ya que tienen suficiente movimiento para necesitar una herramienta de gestión, pero normalmente no cuentan con el presupuesto o la necesidad de utilizar sistemas empresariales complejos.
+To define Lindomar's market, two main factors are considered: **hotel size and level of digitalization**.
 
-| Segmento | Habitaciones | ¿Por qué importa? |
+**By size**, the primary segment consists of hotels with **20 to 40 rooms**, since they have enough activity to require a management tool but generally do not have the budget or need for complex enterprise systems.
+
+| Segment | Rooms | Why does it matter? |
 | --- | --- | --- |
-| Micro-hoteles / hostales | 1–20 | Tienen necesidades similares, pero su presupuesto puede limitar la adopción de software. |
-| **Hoteles pequeños (objetivo)** | **20–40** | **Segmento principal de Lindomar y acorde con el dimensionamiento definido en Sprint 0.** |
-| Hoteles medianos | 51–150 | Posible mercado futuro, aunque muchos ya utilizan PMS comerciales. |
-| Hoteles grandes / cadenas | +150 | Fuera del alcance inicial por utilizar sistemas empresariales más robustos. |
+| Micro-hotels / hostels | 1–20 | They have similar needs, but their budget may limit software adoption. |
+| **Small hotels (target)** | **20–40** | **Lindomar's primary segment and aligned with the sizing defined in Sprint 0.** |
+| Medium-sized hotels | 51–150 | Potential future market, although many already use commercial PMS solutions. |
+| Large hotels / chains | +150 | Outside the initial scope because they generally use more robust enterprise systems. |
 
-Por nivel de digitalización encontramos tres grupos:
+According to the level of digitalization, three groups can be identified:
 
-- **Hoteles que trabajan manualmente:** utilizan Excel, WhatsApp y cuadernos para organizar reservas y tareas.
-- **Hoteles que utilizan OTAs:** tienen presencia en plataformas como Booking o Airbnb, pero mantienen gran parte de su operación interna de forma manual.
-- **Hoteles con PMS:** tienen digitalizadas las reservas y otros procesos, pero pueden seguir teniendo dificultades para coordinar las tareas internas.
+- **Hotels that operate manually:** use Excel, WhatsApp, and notebooks to organize reservations and tasks.
+- **Hotels that use OTAs:** have a presence on platforms such as Booking or Airbnb but still manage much of their internal operation manually.
+- **Hotels with PMS systems:** have digitalized reservations and other processes but may still experience difficulties coordinating internal tasks.
 
-Por esto, Lindomar se enfocará inicialmente en **hoteles independientes de 20 a 40 habitaciones en Colombia**, que necesiten una solución sencilla y económica para organizar su operación.
+For this reason, Lindomar will initially focus on **independent hotels with 20 to 40 rooms in Colombia** that need a simple and affordable solution to organize their operations.
 
+### Target Customers
 
-### Clientes Objetivo
+#### Hotel Administrator — the person who decides whether to purchase the system
 
-#### El administrador del hotel — quien decide si compra o no
+This person is the hotel owner, manager, or administrator. They are responsible for controlling reservations, availability, employees, and daily operational issues. Currently, this information may be distributed across Excel files, WhatsApp conversations, and other tools.
 
-Es el propietario, gerente o administrador del hotel. Es quien debe controlar reservas, disponibilidad, empleados y problemas del día a día. Actualmente puede tener esta información repartida entre Excel, WhatsApp y otros medios.
+Lindomar seeks to simplify their work by providing a clear view of reservations, available rooms, and pending tasks without requiring advanced technical knowledge. The goal is for the administrator to be able to implement and use the system easily.
 
-Lindomar busca facilitar su trabajo ofreciéndole una visión clara de las reservas, habitaciones disponibles y tareas pendientes, sin exigir conocimientos técnicos avanzados. La idea es que pueda implementar y utilizar el sistema fácilmente.
+#### Guest — the person who books directly
 
-#### El huésped — quien reserva directamente
+The guest is the person who uses the platform to search for and make a reservation. They want to quickly find a room according to characteristics such as price, capacity, balcony availability, or whether pets are allowed.
 
-Es la persona que utiliza la plataforma para consultar y realizar una reserva. Busca encontrar rápidamente una habitación según características como precio, capacidad, balcón o posibilidad de llevar mascotas.
+During their stay, the guest can also use Lindomar to submit requests and communicate with the hotel in a more organized way.
 
-Además, durante su estadía puede utilizar Lindomar para realizar solicitudes y comunicarse con el hotel de una manera más organizada.
+#### Employee — the person who uses the system every day
 
-#### El empleado — quien utiliza el sistema todos los días
+This mainly refers to cleaning and maintenance staff. Currently, employees may receive instructions through messages or verbally, which makes it easier for some tasks to be forgotten or not properly tracked.
 
-Principalmente corresponde al personal de limpieza y mantenimiento. Actualmente puede recibir instrucciones mediante mensajes o de manera verbal, lo que facilita que algunas tareas se olviden o no tengan seguimiento.
+With Lindomar, employees can review their assigned tasks, understand what must be completed, and update task status once work is finished, also making it easier for administrators to monitor progress.
 
-Con Lindomar podrá consultar sus tareas, conocer qué debe realizar y actualizar su estado cuando las termine, facilitando también el seguimiento por parte del administrador.
+For this reason, Lindomar aims to **connect reservation management with the hotel's daily operations**, reducing manual processes and improving communication among administrators, employees, and guests.
 
-Por eso, Lindomar busca **conectar la gestión de reservas con la operación diaria del hotel**, reduciendo procesos manuales y mejorando la comunicación entre administradores, empleados y huéspedes.
+## Section 3. Functional Test Case Design
 
+### 3.1. Execution Information
 
-## Sección 3. Diseño de Casos de Pruebas Funcionales
+- **Application evaluated:** Hotel Lindomar
+- **Test environment:** Local (`localhost:3000`)
+- **Browser:** Google Chrome
+- **Execution date:** 09/09/2026
+- **Test type:** Manual functional testing
+- **Evidence:** Screenshots collected during test execution
 
-### 3.1. Información de la ejecución
-
-- **Aplicación evaluada:** Hotel Lindomar
-- **Ambiente de prueba:** Local (`localhost:3000`)
-- **Navegador:** Google Chrome
-- **Fecha de ejecución:** 09/09/2026
-- **Tipo de prueba:** Funcional manual
-- **Evidencia:** Capturas de pantalla obtenidas durante la ejecución
-
-> **Convención de resultados:** `Pasó` indica que el comportamiento observado cumple el criterio funcional evaluado. `Falló` indica una diferencia frente al criterio de aceptación. `No ejecutado` se utiliza cuando las capturas disponibles no permiten demostrar de forma suficiente la ejecución completa del caso.
+> **Result convention:** `Passed` indicates that the observed behavior meets the evaluated functional criterion. `Failed` indicates a difference from the acceptance criterion. `Not executed` is used when the available screenshots do not provide sufficient evidence to demonstrate complete execution of the test case.
 
 ---
 
-## Casos de Prueba (CP)
+## Test Cases (CP)
 
-### HU-01: Registro de huésped
+### HU-01: Guest Registration
 
-**CA-01:** Dado que el usuario no tiene cuenta, cuando completa el formulario de registro con datos válidos, entonces el sistema crea la cuenta y permite iniciar sesión.  
-**CA-02:** Dado que el correo ya está registrado, cuando el usuario intenta registrarse con ese correo, entonces el sistema muestra un error y no crea la cuenta duplicada.
+**CA-01:** Given that the user does not have an account, when they complete the registration form with valid information, then the system creates the account and allows the user to log in.  
+**CA-02:** Given that the email is already registered, when the user attempts to register using that email, then the system displays an error and does not create a duplicate account.
 
-| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+| CP-ID | CA | Steps | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| CP-01 | CA-01 | Ir a **Registrarse** → llenar nombre, correo, teléfono y contraseña válidos → enviar | Cuenta creada y acceso al sistema | Se diligenció correctamente el formulario y el sistema creó la cuenta, mostrando posteriormente el panel del huésped | **Pasó** |
-| CP-02 | CA-02 | Registrarse con un correo ya existente, por ejemplo `huesped@lindomar.co` | Mensaje de error y no creación de duplicado | El sistema mostró el mensaje **“Ya existe una cuenta registrada con ese correo”** | **Pasó** |
-| CP-03 | CA-01 | Enviar formulario con campos obligatorios vacíos o contraseña muy corta | Mensaje de validación y no creación de cuenta | El sistema mostró validación de campo obligatorio y el mensaje **“La contraseña debe tener entre 6 y 72 caracteres”** | **Pasó** |
+| CP-01 | CA-01 | Go to **Register** → enter valid name, email, phone number, and password → submit | Account is created and access to the system is granted | The form was completed correctly and the system created the account, subsequently displaying the guest dashboard | **Passed** |
+| CP-02 | CA-02 | Register using an existing email, for example `huesped@lindomar.co` | Error message and duplicate account is not created | The system displayed the message **“An account is already registered with that email”** | **Passed** |
+| CP-03 | CA-01 | Submit the form with required fields empty or with a password that is too short | Validation message and account is not created | The system displayed required-field validation and the message **“The password must be between 6 and 72 characters”** | **Passed** |
 
-#### Evidencias HU-01
+#### HU-01 Evidence
 
-**CP-01 – Registro con datos válidos**
+**CP-01 – Registration with valid data**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/4c99b210-b329-4916-9909-1de8f2b7f347" alt="CP-01 - Registro con datos válidos" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/4c99b210-b329-4916-9909-1de8f2b7f347" alt="CP-01 - Registration with valid data" width="900"></p>
 
-**CP-01 – Cuenta creada y acceso al panel de huésped**
+**CP-01 – Account created and access to the guest dashboard**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/ce3dd6fd-c842-44ec-9e4e-81064991f7bb" alt="CP-01 - Cuenta creada y acceso al panel" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/ce3dd6fd-c842-44ec-9e4e-81064991f7bb" alt="CP-01 - Account created and dashboard access" width="900"></p>
 
-**CP-02 – Intento de registro con correo duplicado**
+**CP-02 – Registration attempt with a duplicate email**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/02abdcc0-fa8e-4765-9e96-4517fd2df0f4" alt="CP-02 - Correo duplicado" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/02abdcc0-fa8e-4765-9e96-4517fd2df0f4" alt="CP-02 - Duplicate email" width="900"></p>
 
-**CP-03 – Contraseña demasiado corta**
+**CP-03 – Password too short**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/db41eee1-84ed-4fe3-a192-469a11a516f8" alt="CP-03 - Contraseña demasiado corta" width="500"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/db41eee1-84ed-4fe3-a192-469a11a516f8" alt="CP-03 - Password too short" width="500"></p>
 
-**CP-03 – Campo obligatorio vacío**
+**CP-03 – Required field left empty**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/afdb02d9-5268-4a35-8f07-1ffdec088056" alt="CP-03 - Campo obligatorio vacío" width="500"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/afdb02d9-5268-4a35-8f07-1ffdec088056" alt="CP-03 - Required field left empty" width="500"></p>
 
 ---
 
 ### HU-02: Login
 
-**CA-01:** Dado un usuario registrado, cuando ingresa credenciales correctas, entonces accede a su panel según su rol (huésped/empleado/administrador).  
-**CA-02:** Dado credenciales incorrectas, cuando intenta iniciar sesión, entonces el sistema muestra un error y no otorga acceso.
+**CA-01:** Given a registered user, when they enter valid credentials, then they access the dashboard corresponding to their role (guest/employee/administrator).  
+**CA-02:** Given invalid credentials, when the user attempts to log in, then the system displays an error and denies access.
 
-| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+| CP-ID | CA | Steps | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| CP-04 | CA-01 | Login con `huesped@lindomar.co` / `demo123` | Accede al panel de huésped | El sistema autenticó al huésped y mostró el dashboard correspondiente al rol | **Pasó** |
-| CP-05 | CA-01 | Login con `empleado@lindomar.co` / `demo123` | Accede al panel de empleado | El sistema autenticó al empleado y mostró el módulo **Mis tareas** | **Pasó** |
-| CP-06 | CA-01 | Login con `admin@lindomar.co` / `demo123` | Accede al panel de administrador | El sistema autenticó al administrador y mostró el **Resumen operativo** | **Pasó** |
-| CP-07 | CA-02 | Login con contraseña incorrecta | Mensaje de error y acceso denegado | El sistema mostró el mensaje **“Correo o contraseña incorrectos”** y no inició sesión | **Pasó** |
+| CP-04 | CA-01 | Log in with `huesped@lindomar.co` / `demo123` | Access the guest dashboard | The system authenticated the guest and displayed the dashboard corresponding to the guest role | **Passed** |
+| CP-05 | CA-01 | Log in with `empleado@lindomar.co` / `demo123` | Access the employee dashboard | The system authenticated the employee and displayed the **My Tasks** module | **Passed** |
+| CP-06 | CA-01 | Log in with `admin@lindomar.co` / `demo123` | Access the administrator dashboard | The system authenticated the administrator and displayed the **Operational Overview** | **Passed** |
+| CP-07 | CA-02 | Log in using an incorrect password | Error message and access denied | The system displayed **“Incorrect email or password”** and did not start a session | **Passed** |
 
-#### Evidencias HU-02
+#### HU-02 Evidence
 
-**CP-04 – Inicio de sesión como huésped**
+**CP-04 – Login as guest**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/7e5ca4f4-e689-4d77-bca8-55921665d09e" alt="CP-04 - Login huésped" width="500"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/7e5ca4f4-e689-4d77-bca8-55921665d09e" alt="CP-04 - Guest login" width="500"></p>
 
-<p align="center"><img src="https://github.com/user-attachments/assets/5532376e-8f37-4378-ad05-9960def7b10f" alt="CP-04 - Dashboard huésped" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/5532376e-8f37-4378-ad05-9960def7b10f" alt="CP-04 - Guest dashboard" width="900"></p>
 
-**CP-05 – Inicio de sesión como empleado**
+**CP-05 – Login as employee**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/efd49489-4079-4fa1-aa5e-5a21f6f9b60f" alt="CP-05 - Login empleado" width="500"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/efd49489-4079-4fa1-aa5e-5a21f6f9b60f" alt="CP-05 - Employee login" width="500"></p>
 
-<p align="center"><img src="https://github.com/user-attachments/assets/5fffe514-c9fc-429a-bb51-793548a2423d" alt="CP-05 - Dashboard empleado" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/5fffe514-c9fc-429a-bb51-793548a2423d" alt="CP-05 - Employee dashboard" width="900"></p>
 
-**CP-06 – Inicio de sesión como administrador**
+**CP-06 – Login as administrator**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/b7467cf0-5159-4778-a95f-d50801faed52" alt="CP-06 - Login administrador" width="500"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/b7467cf0-5159-4778-a95f-d50801faed52" alt="CP-06 - Administrator login" width="500"></p>
 
-<p align="center"><img src="https://github.com/user-attachments/assets/38e64d32-5c4e-49cb-abbe-bb22b9abd241" alt="CP-06 - Dashboard administrador" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/38e64d32-5c4e-49cb-abbe-bb22b9abd241" alt="CP-06 - Administrator dashboard" width="900"></p>
 
-**CP-07 – Credenciales incorrectas**
+**CP-07 – Incorrect credentials**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/4460459a-21cb-4ab8-abc8-53b54b3188c1" alt="CP-07 - Credenciales incorrectas" width="500"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/4460459a-21cb-4ab8-abc8-53b54b3188c1" alt="CP-07 - Incorrect credentials" width="500"></p>
 
 ---
 
-### HU-04: Buscar habitaciones disponibles
+### HU-04: Search Available Rooms
 
-**CA-01:** Dado un rango de fechas y filtros, cuando el huésped busca, entonces el sistema muestra solo las habitaciones disponibles que cumplen los criterios seleccionados.  
-**CA-02:** Dado que no hay habitaciones que cumplan los criterios, cuando realiza la búsqueda, entonces el sistema muestra un mensaje de “sin resultados”.
+**CA-01:** Given a date range and filters, when the guest performs a search, then the system displays only the available rooms that meet the selected criteria.  
+**CA-02:** Given that there are no rooms matching the selected criteria, when the guest performs a search, then the system displays a “no results” message.
 
-| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+| CP-ID | CA | Steps | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| CP-08 | CA-01 | Buscar con fechas válidas y criterios de capacidad/tipo | Lista de habitaciones disponibles que cumplen los criterios | El sistema mostró las habitaciones 101 y 102 disponibles para los criterios seleccionados | **Pasó** |
-| CP-09 | CA-02 | Buscar con criterios que ninguna habitación cumple | Mensaje de “sin resultados”, sin errores | El sistema mostró **“No encontramos habitaciones”** sin presentar errores | **Pasó** |
-| CP-10 | CA-01 | Intentar seleccionar una fecha de salida anterior a la fecha de llegada | El sistema debe impedir una combinación inválida | El selector de fecha de salida restringe las fechas anteriores a la llegada, evitando ejecutar una búsqueda inválida | **Pasó** |
+| CP-08 | CA-01 | Search using valid dates and capacity/type criteria | List of available rooms that meet the criteria | The system displayed rooms 101 and 102 as available according to the selected criteria | **Passed** |
+| CP-09 | CA-02 | Search using criteria that no room meets | “No results” message without errors | The system displayed **“No rooms found”** without presenting errors | **Passed** |
+| CP-10 | CA-01 | Attempt to select a check-out date earlier than the check-in date | The system must prevent an invalid date combination | The check-out date selector restricts dates earlier than the check-in date, preventing an invalid search | **Passed** |
 
-#### Evidencias HU-04
+#### HU-04 Evidence
 
-**CP-08 – Búsqueda con resultados disponibles**
+**CP-08 – Search with available results**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/69285614-dd97-4117-88df-57e6a00ecae2" alt="CP-08 - Búsqueda con resultados disponibles" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/69285614-dd97-4117-88df-57e6a00ecae2" alt="CP-08 - Search with available results" width="900"></p>
 
-**CP-09 – Búsqueda sin resultados**
+**CP-09 – Search without results**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/acf2441d-6c54-47d3-8a67-d6e9b9ae8955" alt="CP-09 - Búsqueda sin resultados" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/acf2441d-6c54-47d3-8a67-d6e9b9ae8955" alt="CP-09 - Search without results" width="900"></p>
 
-**CP-10 – Control de fechas**
+**CP-10 – Date validation**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/d724fa47-2a0b-4179-9ee8-4acc4cc1820e" alt="CP-10 - Control de fechas" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/d724fa47-2a0b-4179-9ee8-4acc4cc1820e" alt="CP-10 - Date validation" width="900"></p>
 
 ---
 
-### HU-06: Ver detalle de habitación
+### HU-06: View Room Details
 
-**CA-01:** Dado que una habitación existe, cuando el huésped selecciona verla, entonces el sistema muestra la información asociada a la habitación, incluyendo sus características principales, precio, capacidad y servicios, y permite continuar al proceso de reserva.
+**CA-01:** Given that a room exists, when the guest selects it, then the system displays the information associated with the room, including its main characteristics, price, capacity, and services, and allows the guest to continue to the reservation process.
 
-| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+| CP-ID | CA | Steps | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| CP-11 | CA-01 | Seleccionar una habitación desde el listado de búsqueda | Mostrar la información asociada a la habitación y permitir continuar con la reserva | El modal mostró correctamente número, tipo, capacidad, servicios, fechas y precio, y permitió continuar con el proceso de reserva | **Pasó** |
-| CP-12 | CA-01 | Acceder a una habitación inexistente/eliminada mediante URL directa | Mensaje de error o “no encontrado” | No se cuenta con evidencia de una prueba mediante URL directa a una habitación inexistente | **No ejecutado** |
+| CP-11 | CA-01 | Select a room from the search results | Display the information associated with the room and allow the user to continue with the reservation | The modal correctly displayed the room number, type, capacity, services, dates, and price, and allowed the user to continue with the reservation process | **Passed** |
+| CP-12 | CA-01 | Attempt to access a nonexistent/deleted room through a direct URL | Error or “not found” message | There is no evidence available of a test performed using a direct URL for a nonexistent room | **Not executed** |
 
-#### Evidencias HU-06
+#### HU-06 Evidence
 
-**CP-11 – Modal de información de la habitación**
+**CP-11 – Room information modal**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/50c76f38-fe7d-4d68-86bf-0734168d9a40" alt="CP-11 - Modal de información de la habitación" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/50c76f38-fe7d-4d68-86bf-0734168d9a40" alt="CP-11 - Room information modal" width="900"></p>
 
-<p align="center"><img src="https://github.com/user-attachments/assets/131c1f36-a691-400e-934e-d7be8d55f504" alt="CP-11 - Detalle y proceso de reserva de la habitación" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/131c1f36-a691-400e-934e-d7be8d55f504" alt="CP-11 - Room details and reservation process" width="900"></p>
 
 ---
 
-### HU-08: Hacer reserva
+### HU-08: Create Reservation
 
-**CA-01:** Dada una habitación disponible en las fechas seleccionadas, cuando el huésped confirma la reserva, entonces el sistema la crea y descuenta la disponibilidad.  
-**CA-02:** Dado que las fechas seleccionadas ya están reservadas, cuando el huésped intenta reservar, entonces el sistema no debe permitir una reserva duplicada.
+**CA-01:** Given an available room for the selected dates, when the guest confirms the reservation, then the system creates it and updates availability.  
+**CA-02:** Given that the selected dates are already reserved, when the guest attempts to make another reservation, then the system must prevent a duplicate booking.
 
-| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+| CP-ID | CA | Steps | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| CP-13 | CA-01 | Seleccionar habitación disponible, elegir fechas válidas y confirmar | Reserva creada y visible en **Mis reservas** | La reserva de la habitación 102 fue creada para el 17/09/2026 al 30/09/2026 y aparece como **Confirmada** | **Pasó** |
-| CP-14 | CA-02 | Buscar nuevamente la habitación en un rango que se superpone con la reserva activa | La habitación ocupada no debe poder reservarse nuevamente | Al buscar un rango que se superpone con la reserva activa, el sistema no ofrece la habitación como disponible, evitando la doble reserva | **Pasó** |
-| CP-15 | CA-01 | Intentar usar una fecha de salida anterior a la fecha de entrada durante el flujo de reserva | El sistema impide crear la reserva con fechas inválidas | El control de fechas evita seleccionar una salida anterior a la llegada | **Pasó** |
+| CP-13 | CA-01 | Select an available room, choose valid dates, and confirm | Reservation is created and visible in **My Reservations** | The reservation for room 102 was created for 17/09/2026 to 30/09/2026 and appears as **Confirmed** | **Passed** |
+| CP-14 | CA-02 | Search again for the room using a date range that overlaps the active reservation | The reserved room must not be available for another booking | When searching using a date range overlapping the active reservation, the system did not offer the room as available, preventing double booking | **Passed** |
+| CP-15 | CA-01 | Attempt to use a check-out date earlier than the check-in date during the reservation process | The system prevents creation of a reservation with invalid dates | The date control prevents selecting a check-out date earlier than the check-in date | **Passed** |
 
-#### Evidencias HU-08
+#### HU-08 Evidence
 
-**CP-13 – Reserva confirmada en “Mis reservas”**
+**CP-13 – Reservation confirmed in “My Reservations”**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/ab77b78d-26ee-4402-97cb-57f30b848b5e" alt="CP-13 - Reserva confirmada en Mis reservas" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/ab77b78d-26ee-4402-97cb-57f30b848b5e" alt="CP-13 - Reservation confirmed in My Reservations" width="900"></p>
 
-**CP-14 – Búsqueda posterior con fechas superpuestas**
+**CP-14 – Search with overlapping dates**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/6fa760f5-2489-4cb7-8610-3b3eeb31163d" alt="CP-14 - Búsqueda con fechas superpuestas" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/6fa760f5-2489-4cb7-8610-3b3eeb31163d" alt="CP-14 - Search with overlapping dates" width="900"></p>
 
-**CP-15 – Validación preventiva de fechas**
+**CP-15 – Preventive date validation**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/d2eee9ae-b066-4fe6-a692-ab2aff24dfaf" alt="CP-15 - Validación preventiva de fechas" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/d2eee9ae-b066-4fe6-a692-ab2aff24dfaf" alt="CP-15 - Preventive date validation" width="900"></p>
 
 ---
 
-### HU-17: Editar información de habitación
+### HU-17: Edit Room Information
 
-**CA-01:** Dado que el administrador edita datos de una habitación existente, cuando guarda cambios válidos, entonces el sistema actualiza la información.  
-**CA-02:** Dado que el administrador ingresa información inválida en uno de los campos de edición, cuando intenta guardar los cambios, entonces el sistema debe validar correctamente la información, mostrar el error correspondiente y evitar almacenar datos inválidos.
+**CA-01:** Given that the administrator edits the information of an existing room, when valid changes are saved, then the system updates the information.  
+**CA-02:** Given that the administrator enters invalid information in one of the editable fields, when attempting to save the changes, then the system must correctly validate the information, display the corresponding error, and prevent invalid data from being stored.
 
-| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+| CP-ID | CA | Steps | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| CP-16 | CA-01 | Editar el precio de una habitación existente y guardar | Cambios reflejados en el listado | Se modificó el precio de la habitación 101 a `$187.981` y el nuevo valor quedó reflejado correctamente en el listado | **Pasó** |
-| CP-17 | CA-02 | Ingresar un valor inválido en un campo de la habitación e intentar guardar los cambios | El sistema debe validar la información, informar el error y evitar almacenar datos inválidos | Durante la ejecución del caso se identificó que el comportamiento de validación no cumple completamente con lo establecido en el CA-02 | **Falló** |
+| CP-16 | CA-01 | Edit the price of an existing room and save | Changes are reflected in the room list | The price of room 101 was changed to `$187.981` and the new value was correctly reflected in the list | **Passed** |
+| CP-17 | CA-02 | Enter an invalid value in a room field and attempt to save the changes | The system must validate the information, report the error, and prevent invalid data from being stored | During execution of the test case, it was identified that the validation behavior does not fully comply with CA-02 | **Failed** |
 
-#### Evidencias HU-17
+#### HU-17 Evidence
 
-**CP-16 – Edición del precio de la habitación 101**
+**CP-16 – Editing the price of room 101**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/ddd733f0-26b7-4750-b83d-d5761723066f" alt="CP-16 - Edición del precio de la habitación 101" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/ddd733f0-26b7-4750-b83d-d5761723066f" alt="CP-16 - Editing the price of room 101" width="900"></p>
 
-**CP-16 – Precio actualizado en el listado**
+**CP-16 – Updated price displayed in the room list**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/18e15ddc-35d5-45d7-92e7-b363758c554f" alt="CP-16 - Precio actualizado en el listado" width="750"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/18e15ddc-35d5-45d7-92e7-b363758c554f" alt="CP-16 - Updated price displayed in the list" width="750"></p>
 
-**CP-17 – Validación de información inválida**
+**CP-17 – Invalid information validation**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/2b0a6588-5568-4acc-9b6b-5222b79a92b9" alt="CP-17 - Validación de información inválida" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/2b0a6588-5568-4acc-9b6b-5222b79a92b9" alt="CP-17 - Invalid information validation" width="900"></p>
 
-> **Hallazgo [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59):** Durante la ejecución del CP-17 asociado a la HU-17/CA-02 se identificó un incumplimiento en la validación de información inválida durante la edición de una habitación.
+> **Finding [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59):** During the execution of CP-17 associated with HU-17/CA-02, a failure was identified in the validation of invalid information during room editing.
 
 ---
 
-### HU-18: Editar el estado de la habitación
+### HU-18: Update Room Status
 
-**CA-01:** Dada una habitación existente, cuando el administrador cambia su estado, entonces el sistema actualiza la información y la refleja correctamente en la disponibilidad de la habitación.
+**CA-01:** Given an existing room, when the administrator changes its status, then the system updates the information and correctly reflects it in the room's availability.
 
-| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+| CP-ID | CA | Steps | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| CP-18 | CA-01 | Cambiar el estado de una habitación a **Mantenimiento** | Estado actualizado y reflejado en el sistema | La habitación 101 se cambió a **Mantenimiento** y el listado reflejó correctamente el nuevo estado | **Pasó** |
-| CP-19 | CA-01 | Cambiar el estado de una habitación con una condición que pueda afectar su disponibilidad | El sistema debe mantener una disponibilidad coherente y evitar inconsistencias | La evidencia disponible no permite demostrar completamente este escenario | **No ejecutado** |
+| CP-18 | CA-01 | Change the status of a room to **Maintenance** | Status is updated and reflected in the system | Room 101 was changed to **Maintenance** and the list correctly reflected the new status | **Passed** |
+| CP-19 | CA-01 | Change the status of a room under a condition that may affect its availability | The system must maintain consistent availability and avoid inconsistencies | The available evidence does not fully demonstrate this scenario | **Not executed** |
 
-#### Evidencias HU-18
+#### HU-18 Evidence
 
-**CP-18 – Cambio de estado a mantenimiento**
+**CP-18 – Change of status to maintenance**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/195220bb-e3b0-42cb-9a15-0a0fe47220f0" alt="CP-18 - Cambio de estado a mantenimiento" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/195220bb-e3b0-42cb-9a15-0a0fe47220f0" alt="CP-18 - Change of status to maintenance" width="900"></p>
 
-**CP-18 – Estado actualizado en el listado**
+**CP-18 – Updated status displayed in the list**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/5259d52e-6e33-4fb8-aa53-a36fe344464c" alt="CP-18 - Estado actualizado en el listado" width="750"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/5259d52e-6e33-4fb8-aa53-a36fe344464c" alt="CP-18 - Updated status displayed in the list" width="750"></p>
 
-<p align="center"><img src="https://github.com/user-attachments/assets/1264a22c-333d-469e-acdb-c71fa498510d" alt="CP-18 - Estado de mantenimiento reflejado en el sistema" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/1264a22c-333d-469e-acdb-c71fa498510d" alt="CP-18 - Maintenance status reflected in the system" width="900"></p>
 
 ---
 
-### HU-09: Ver mis reservas — Prueba funcional adicional
+### HU-09: View My Reservations — Additional Functional Test
 
-**CA-01:** Dado un huésped autenticado con reservas registradas, cuando accede a **Mis reservas**, entonces el sistema muestra sus reservas.  
-**CA-02:** Dado un huésped autenticado sin reservas, cuando accede a **Mis reservas**, entonces el sistema muestra un estado vacío informativo sin generar errores.
+**CA-01:** Given an authenticated guest with registered reservations, when the guest accesses **My Reservations**, then the system displays their reservations.  
+**CA-02:** Given an authenticated guest without reservations, when the guest accesses **My Reservations**, then the system displays an informative empty state without generating errors.
 
-| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+| CP-ID | CA | Steps | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| CP-20 | CA-01 | Ingresar como huésped con una reserva y abrir **Mis reservas** | Lista de reservas correspondiente al huésped | Mariana Torres visualiza su reserva confirmada de la habitación 102 con fechas y total | **Pasó** |
-| CP-22 | CA-02 | Ingresar como huésped sin reservas y abrir **Mis reservas** | Lista vacía o mensaje informativo, sin error | El sistema mostró **“No tienes reservas todavía”** correctamente | **Pasó** |
+| CP-20 | CA-01 | Log in as a guest with an existing reservation and open **My Reservations** | List of reservations corresponding to the guest | Mariana Torres can view her confirmed reservation for room 102, including dates and total amount | **Passed** |
+| CP-22 | CA-02 | Log in as a guest without reservations and open **My Reservations** | Empty list or informative message without errors | The system correctly displayed **“You do not have any reservations yet”** | **Passed** |
 
-#### Evidencias HU-09
+#### HU-09 Evidence
 
-**CP-20 – Reserva visible para el huésped**
+**CP-20 – Reservation visible to the guest**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/ab77b78d-26ee-4402-97cb-57f30b848b5e" alt="CP-20 - Reserva visible para el huésped" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/ab77b78d-26ee-4402-97cb-57f30b848b5e" alt="CP-20 - Reservation visible to the guest" width="900"></p>
 
-**CP-22 – Huésped sin reservas**
+**CP-22 – Guest without reservations**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/5d66aeb0-252c-4e96-919a-c57c2ebbc5f1" alt="CP-22 - Huésped sin reservas" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/5d66aeb0-252c-4e96-919a-c57c2ebbc5f1" alt="CP-22 - Guest without reservations" width="900"></p>
 
 ---
 
-### HU-20: Ver las reservaciones de un cliente
+### HU-20: View Guest Reservations
 
-**CA-01:** Dado un administrador autenticado, cuando consulta las reservas de los huéspedes, entonces el sistema muestra la información de las reservas registradas y permite identificar al huésped asociado.
+**CA-01:** Given an authenticated administrator, when the administrator views guest reservations, then the system displays the information of the registered reservations and allows the associated guest to be identified.
 
-| CP-ID | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+| CP-ID | CA | Steps | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| CP-21 | CA-01 | Ingresar como administrador y consultar el módulo de reservas | Mostrar las reservas registradas junto con el huésped, habitación, fechas, total y estado | El administrador visualiza la reserva de Mariana Torres; sin embargo, al existir una sola reserva en la evidencia no se demuestra completamente el filtrado entre varios clientes | **No ejecutado** |
+| CP-21 | CA-01 | Log in as an administrator and open the reservations module | Display registered reservations together with guest, room, dates, total amount, and status | The administrator can view Mariana Torres' reservation; however, since only one reservation is shown in the evidence, filtering among multiple guests is not fully demonstrated | **Not executed** |
 
-#### Evidencias HU-20
+#### HU-20 Evidence
 
-**CP-21 – Vista de reservas desde administrador**
+**CP-21 – Reservation view from the administrator interface**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/53f783dd-2115-484e-92c0-7c96be423187" alt="CP-21 - Vista de reservas desde administrador" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/53f783dd-2115-484e-92c0-7c96be423187" alt="CP-21 - Reservation view from administrator" width="900"></p>
 
 ---
 
-## Ejecución de Pruebas y Reporte de Errores
+## Test Execution and Error Reporting
 
-| CP-ID | Resultado | Evidencia | Bug reportado |
+| CP-ID | Result | Evidence | Reported Bug |
 |---|---|---|---|
-| CP-01 | **Pasó** | E01, E02 | — |
-| CP-02 | **Pasó** | E03 | — |
-| CP-03 | **Pasó** | E04, E05 | — |
-| CP-04 | **Pasó** | E06, E07 | — |
-| CP-05 | **Pasó** | E08, E09 | — |
-| CP-06 | **Pasó** | E10, E11 | — |
-| CP-07 | **Pasó** | E12 | — |
-| CP-08 | **Pasó** | E13 | — |
-| CP-09 | **Pasó** | E14 | — |
-| CP-10 | **Pasó** | E15 | — |
-| CP-11 | **Pasó** | E16 | — |
-| CP-12 | **No ejecutado** | Sin evidencia | — |
-| CP-13 | **Pasó** | E17 | — |
-| CP-14 | **Pasó** | E18 | — |
-| CP-15 | **Pasó** | E15 | — |
-| CP-16 | **Pasó** | E19, E20 | — |
-| CP-17 | **Falló** | E21 | [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) |
-| CP-18 | **Pasó** | E22, E23 | — |
-| CP-19 | **No ejecutado** | Sin evidencia suficiente | — |
-| CP-20 | **Pasó** | E17 | — |
-| CP-21 | **No ejecutado** | E24 (evidencia parcial) | — |
-| CP-22 | **Pasó** | E25 | — |
+| CP-01 | **Passed** | E01, E02 | — |
+| CP-02 | **Passed** | E03 | — |
+| CP-03 | **Passed** | E04, E05 | — |
+| CP-04 | **Passed** | E06, E07 | — |
+| CP-05 | **Passed** | E08, E09 | — |
+| CP-06 | **Passed** | E10, E11 | — |
+| CP-07 | **Passed** | E12 | — |
+| CP-08 | **Passed** | E13 | — |
+| CP-09 | **Passed** | E14 | — |
+| CP-10 | **Passed** | E15 | — |
+| CP-11 | **Passed** | E16 | — |
+| CP-12 | **Not executed** | No evidence | — |
+| CP-13 | **Passed** | E17 | — |
+| CP-14 | **Passed** | E18 | — |
+| CP-15 | **Passed** | E15 | — |
+| CP-16 | **Passed** | E19, E20 | — |
+| CP-17 | **Failed** | E21 | [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) |
+| CP-18 | **Passed** | E22, E23 | — |
+| CP-19 | **Not executed** | Insufficient evidence | — |
+| CP-20 | **Passed** | E17 | — |
+| CP-21 | **Not executed** | E24 (partial evidence) | — |
+| CP-22 | **Passed** | E25 | — |
 
-### Resumen de resultados
+### Results Summary
 
-| Métrica | Resultado |
+| Metric | Result |
 |---|---:|
-| Casos de prueba definidos | 22 |
-| Casos ejecutados con evidencia suficiente | 19 |
-| Casos que pasaron | 18 |
-| Casos que fallaron | 1 |
-| Casos no ejecutados/comprobados completamente | 3 |
-| Porcentaje de aprobación sobre casos ejecutados | **94,74 %** |
+| Defined test cases | 22 |
+| Test cases executed with sufficient evidence | 19 |
+| Test cases passed | 18 |
+| Test cases failed | 1 |
+| Test cases not executed/fully verified | 3 |
+| Pass rate over executed test cases | **94.74%** |
 
 ---
 
-## Reporte de Bug identificado
+## Identified Bug Report
 
-### BUG #59 – HU-17 / CA-02 / CP-17: Fallo en la validación de información al editar una habitación
+### BUG #59 – HU-17 / CA-02 / CP-17: Failure in Room Information Validation During Editing
 
-**Tipo:** `bug`  
-**Severidad:** Media  
-**Relacionado con:** HU-17 - Editar información de habitación / CA-02 / CP-17
+**Type:** `bug`  
+**Severity:** Medium  
+**Related to:** HU-17 - Edit Room Information / CA-02 / CP-17
 
-**Descripción:**  
-Durante la ejecución del caso de prueba **CP-17**, correspondiente a la **HU-17: Editar información de habitación** y asociado al **CA-02**, se evaluó el comportamiento del sistema al ingresar información inválida durante la edición de una habitación.
+**Description:**  
+During the execution of test case **CP-17**, corresponding to **HU-17: Edit Room Information** and associated with **CA-02**, the system behavior was evaluated when invalid information was entered while editing a room.
 
-Se identificó que el comportamiento de validación observado no cumple completamente con el criterio de aceptación establecido. Por esta razón, el caso de prueba fue marcado como **Falló** y el defecto fue registrado en GitHub mediante el Issue **#59**.
+It was identified that the observed validation behavior does not fully comply with the established acceptance criterion. For this reason, the test case was marked as **Failed**, and the defect was reported in GitHub through Issue **#59**.
 
-**Pasos para reproducir:**
+**Steps to Reproduce:**
 
-1. Iniciar sesión como administrador.
-2. Acceder al módulo de habitaciones.
-3. Seleccionar una habitación existente.
-4. Abrir la opción de edición.
-5. Ingresar un valor inválido en uno de los campos de la habitación.
-6. Intentar guardar los cambios.
-7. Verificar el comportamiento de la validación.
+1. Log in as an administrator.
+2. Access the rooms module.
+3. Select an existing room.
+4. Open the edit option.
+5. Enter an invalid value in one of the room fields.
+6. Attempt to save the changes.
+7. Verify the validation behavior.
 
-**Resultado esperado:**  
-El sistema debe validar correctamente la información modificada, informar al administrador cuando los datos ingresados no son válidos y evitar que información incorrecta sea almacenada.
+**Expected Result:**  
+The system must correctly validate the modified information, inform the administrator when the entered data is invalid, and prevent incorrect information from being stored.
 
-**Resultado obtenido:**  
-Durante la ejecución del CP-17 se identificó que la validación del dato inválido no cumple completamente con el comportamiento definido en el CA-02 de la HU-17.
+**Actual Result:**  
+During the execution of CP-17, it was identified that the validation of the invalid value does not fully comply with the behavior defined in CA-02 of HU-17.
 
-**Issue reportado:** [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59)
+**Reported Issue:** [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59)
 
-**Evidencia:**
+**Evidence:**
 
-<p align="center"><img src="https://github.com/user-attachments/assets/2b0a6588-5568-4acc-9b6b-5222b79a92b9" alt="CP-17 - HU-17 validación de información inválida" width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/2b0a6588-5568-4acc-9b6b-5222b79a92b9" alt="CP-17 - HU-17 invalid information validation" width="900"></p>
 
-> **Hallazgo [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59):** Durante la ejecución del CP-17 de la HU-17, asociado al CA-02, se identificó un incumplimiento en la validación de información inválida durante la edición de una habitación.
+> **Finding [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59):** During the execution of CP-17 for HU-17, associated with CA-02, a failure was identified in the validation of invalid information during room editing.
 
 ---
 
-## Conclusión de la ejecución
+## Execution Conclusion
 
-Las pruebas funcionales realizadas permitieron validar los principales flujos de registro, autenticación por roles, búsqueda de habitaciones, consulta de información de habitaciones, creación de reservas, edición de información de habitaciones, actualización de estado y consulta de reservas. De los **19 casos ejecutados con evidencia suficiente, 18 cumplieron el comportamiento esperado y 1 presentó una diferencia frente al criterio de aceptación**.
+The functional tests performed successfully validated the main flows related to registration, role-based authentication, room search, room information consultation, reservation creation, room information editing, room status updates, and reservation viewing. Out of the **19 test cases executed with sufficient evidence, 18 met the expected behavior and 1 presented a difference from the acceptance criterion**.
 
-El principal hallazgo corresponde a la **HU-17: Editar información de habitación**, específicamente al **CA-02 evaluado mediante el CP-17**, donde se identificó un incumplimiento en la validación de información inválida durante el proceso de edición. Este defecto fue registrado como **Bug #59** en GitHub.
+The main finding corresponds to **HU-17: Edit Room Information**, specifically **CA-02 evaluated through CP-17**, where a failure was identified in the validation of invalid information during the editing process. This defect was registered as **Bug #59** in GitHub.
 
-La **HU-06 / CP-11** fue validada satisfactoriamente, debido a que el sistema presenta la información principal de la habitación y permite continuar con el proceso de reserva.
+**HU-06 / CP-11** was successfully validated because the system displays the main room information and allows the guest to continue with the reservation process.
 
-Los casos **CP-12, CP-19 y CP-21** requieren una ejecución adicional para obtener evidencia concluyente antes de ser marcados como aprobados o fallidos.
+Test cases **CP-12, CP-19, and CP-21** require additional execution to obtain conclusive evidence before they can be marked as passed or failed.
 
-### Conexión HU–CP–Errores
+### HU–CP–Error Traceability
 
-| HU | CA | CP | Bug (si aplica) |
+| HU | CA | CP | Bug (if applicable) |
 |---|---|---|---|
-| HU-01 Registro | CA-01/02 | CP-01, CP-02, CP-03 | — |
-| HU-02 Login | CA-01/02 | CP-04 a CP-07 | — |
-| HU-04 Buscar habitaciones | CA-01/02 | CP-08, CP-09, CP-10 | — |
-| HU-06 Ver detalle de habitación | CA-01 | CP-11, CP-12 | — |
-| HU-08 Hacer reserva | CA-01/02 | CP-13, CP-14, CP-15 | — |
-| HU-17 Editar información de habitación | CA-01/02 | CP-16, CP-17 | [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) |
-| HU-18 Editar estado de habitación | CA-01 | CP-18, CP-19 | — |
-| HU-09 Ver mis reservas | CA-01/02 | CP-20, CP-22 | — |
-| HU-20 Ver reservas de huéspedes | CA-01 | CP-21 | — |
+| HU-01 Guest Registration | CA-01/02 | CP-01, CP-02, CP-03 | — |
+| HU-02 Login | CA-01/02 | CP-04 to CP-07 | — |
+| HU-04 Search Available Rooms | CA-01/02 | CP-08, CP-09, CP-10 | — |
+| HU-06 View Room Details | CA-01 | CP-11, CP-12 | — |
+| HU-08 Create Reservation | CA-01/02 | CP-13, CP-14, CP-15 | — |
+| HU-17 Edit Room Information | CA-01/02 | CP-16, CP-17 | [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) |
+| HU-18 Update Room Status | CA-01 | CP-18, CP-19 | — |
+| HU-09 View My Reservations | CA-01/02 | CP-20, CP-22 | — |
+| HU-20 View Guest Reservations | CA-01 | CP-21 | — |
 
-# Calidad del Software
+# Software Quality
 
-## Estándares de nombramiento
+## Naming Standards
 
-El proyecto sigue estándares de nombramiento oficiales y reconocidos por la comunidad, en lugar de definir uno propio, para reducir la curva de aprendizaje del equipo y permitir su *enforcement* automático mediante herramientas de análisis estático.
+The project follows official naming standards recognized by the development community instead of defining a custom convention. This reduces the team's learning curve and enables automatic **enforcement** through static analysis tools.
 
 #### Backend (Java 21 + Spring)
 
-Se sigue la Google Java Style Guide, complementada por las Code Conventions for the Java Programming Language de Oracle.
+The project follows the Google Java Style Guide, complemented by Oracle's Code Conventions for the Java Programming Language.
 
-| Elemento | Convención | Ejemplo |
+| Element | Convention | Example |
 |---|---|---|
-| Clases e interfaces | `PascalCase` | `ReservaService`, `HabitacionRepository` |
-| Métodos y variables | `camelCase` | `crearReserva()`, `fechaLlegada` |
-| Constantes | `UPPER_SNAKE_CASE` | `MAX_HUESPEDES_POR_HABITACION` |
-| Paquetes | minúsculas, sin guiones | `com.lindomar.reservas` |
-| Tablas y columnas (BD) | `snake_case` | `tabla_reservas`, `fecha_salida` |
+| Classes and interfaces | `PascalCase` | `ReservationService`, `RoomRepository` |
+| Methods and variables | `camelCase` | `createReservation()`, `checkInDate` |
+| Constants | `UPPER_SNAKE_CASE` | `MAX_GUESTS_PER_ROOM` |
+| Packages | lowercase, no hyphens | `com.lindomar.reservations` |
+| Database tables and columns | `snake_case` | `reservation_table`, `check_out_date` |
 
-## Análisis Estático de Código
+## Static Code Analysis
 
-### Herramientas seleccionadas
+### Selected Tools
 
-Dado que el proyecto tiene dos stacks distintos (backend en Java/Spring Boot y frontend en React), se selecciona una herramienta de análisis estático por cada uno, más un formateador automático para cada stack:
+Since the project has two different technology stacks —backend in Java/Spring Boot and frontend in React— one static analysis tool was selected for each stack, together with an automatic formatter:
 
-| Stack | Análisis estático | Formateador automático |
+| Stack | Static Analysis | Automatic Formatter |
 |---|---|---|
-| Backend (Java) | **Checkstyle** | **Spotless** (con `google-java-format`) |
+| Backend (Java) | **Checkstyle** | **Spotless** (with `google-java-format`) |
 | Frontend (React/JS) | **ESLint** | **Prettier** |
 
-### Justificación de la elección
+### Rationale for Tool Selection
 
-**Checkstyle (backend)**
-Se eligió Checkstyle porque es el estándar más usado en la comunidad Java/Spring Boot, tiene una configuración predefinida ampliamente adoptada (`google_checks.xml`), y permite **forzar estándares de nombramiento** de forma explícita: nombres de clases en PascalCase, métodos y variables en camelCase, constantes en UPPER_SNAKE_CASE, etc. Se configura en **modo estricto basado en la guía de estilo de Google**, ya que es un estándar reconocido por la comunidad y no requiere que el equipo diseñe reglas desde cero.
+**Checkstyle (backend)**  
+Checkstyle was selected because it is one of the most widely used standards in the Java/Spring Boot community, provides a broadly adopted predefined configuration (`google_checks.xml`), and makes it possible to explicitly **enforce naming standards**, including PascalCase for classes, camelCase for methods and variables, and UPPER_SNAKE_CASE for constants. It is configured in **strict mode based on the Google style guide**, since this is a recognized community standard and does not require the team to design rules from scratch.
 
-**Spotless (backend)**
-Se complementa Checkstyle con Spotless porque Checkstyle por sí solo solo reporta errores, no los corrige. Spotless usa `google-java-format` para reformatear automáticamente el código (indentación, espacios, imports desordenados) con un solo comando, evitando discusiones de estilo entre el equipo y ahorrando tiempo de revisión manual en los Pull Requests.
+**Spotless (backend)**  
+Spotless complements Checkstyle because Checkstyle only reports violations and does not automatically correct them. Spotless uses `google-java-format` to automatically reformat code —including indentation, spacing, and import ordering— through a single command, reducing style discussions within the team and saving manual review time during Pull Requests.
 
-**ESLint (frontend)**
-Se eligió ESLint con la configuración `eslint-config-airbnb` (más reglas de React) porque es el estándar de facto en proyectos React/JavaScript, detecta errores comunes (variables no usadas, hooks mal utilizados, imports rotos) y permite definir reglas de nombramiento (camelCase para variables/funciones, PascalCase para componentes).
+**ESLint (frontend)**  
+ESLint was selected with the `eslint-config-airbnb` configuration and additional React rules because it is considered a de facto standard for React/JavaScript projects. It detects common issues such as unused variables, incorrectly used hooks, and broken imports, and can enforce naming rules such as camelCase for variables/functions and PascalCase for components.
 
-**Prettier (frontend)**
-Se usa junto a ESLint porque Prettier se encarga exclusivamente del formateo automático (comillas, punto y coma, longitud de línea), mientras ESLint se enfoca en la calidad y corrección del código — es la combinación recomendada oficialmente por la comunidad de React para evitar que ambas herramientas choquen entre sí.
+**Prettier (frontend)**  
+Prettier is used together with ESLint because Prettier focuses exclusively on automatic formatting —quotation marks, semicolons, line length, etc.— while ESLint focuses on code quality and correctness. This combination prevents both tools from overlapping or conflicting with each other.
 
-### Cumplimiento de estándares de nombramiento
+### Naming Standard Compliance
 
-Ambas herramientas se configuran para **enforzar** (no solo sugerir) los estándares de nombramiento documentados por el equipo:
+Both tools are configured to **enforce**, rather than merely suggest, the naming standards documented by the team:
 
-- Checkstyle: la regla `google_checks.xml` incluye `MethodName`, `LocalVariableName`, `ConstantName`, `TypeName`, que fallan el build si no se cumplen.
-- ESLint: las reglas `camelcase` y `react/jsx-pascal-case` están activadas en modo `error` (no `warning`), de forma que un nombre incorrecto rompe el análisis y no permite el merge.
+- Checkstyle: the `google_checks.xml` rule set includes `MethodName`, `LocalVariableName`, `ConstantName`, and `TypeName`, which cause the build to fail when the naming rules are violated.
+- ESLint: the `camelcase` and `react/jsx-pascal-case` rules are enabled in `error` mode rather than `warning`, meaning that an incorrect name causes the analysis to fail and prevents merging.
 
-### Corrección automática
+### Automatic Formatting
 
-Ambas herramientas seleccionadas soportan formateo automático:
+Both selected tools support automatic formatting:
 
-- Backend: `mvn spotless:apply` reformatea todo el código automáticamente.
-- Frontend: `npm run format` (Prettier) o `npm run lint -- --fix` (ESLint) corrigen automáticamente los errores estéticos detectados.
+- Backend: `mvn spotless:apply` automatically reformats the entire codebase.
+- Frontend: `npm run format` (Prettier) or `npm run lint -- --fix` (ESLint) automatically correct stylistic issues that can be fixed.
 
-### Conexión con el pipeline de CI
+### Connection to the CI Pipeline
 
-Los comandos `mvn verify` (que incluye Checkstyle) y `npm run lint` se integran como jobs dentro del pipeline de GitHub Actions (**Backend Static Analysis** y **Frontend Build & Lint**), de forma que ningún Pull Request se fusiona a `main` sin pasar este análisis.
+The commands `mvn verify` —which includes Checkstyle— and `npm run lint` are integrated as jobs within the GitHub Actions pipeline (**Backend Static Analysis** and **Frontend Build & Lint**), so no Pull Request can be merged into `main` without successfully passing this analysis.
 
 ## Extras
 
 ### Branching Strategy
 
-**Estrategia usada:** GitHub Flow
+**Strategy used:** GitHub Flow
 
-Hotel Lindomar Management System sigue GitHub Flow como estrategia de ramificación, dado que el equipo es pequeño (5 personas) y el proyecto no requiere múltiples versiones en producción simultáneamente.
+The Hotel Lindomar Management System follows GitHub Flow as its branching strategy because the team is small —5 members— and the project does not require multiple production versions to be maintained simultaneously.
 
-**Reglas del flujo:** main es la única rama de larga duración y siempre debe estar en estado desplegable (docker compose up --build funcional).
-Cada historia de usuario o tarea técnica se desarrolla en una rama corta con un nombre descriptivo (por ejemplo: `feature/HU-01`, `feature/TT-02` o `feature/EXTRA-02-ci`).
-Al terminar el desarrollo, se abre un Pull Request (PR) hacia main.
-El PR debe cumplir la Definition of Done antes de poder fusionarse (criterios de aceptación cumplidos, validación en servidor, pruebas si aplica, sin errores en consola). Una vez aprobado y fusionado, la rama feature/HU-XX se elimina.
+**Workflow rules:** `main` is the only long-lived branch and must always remain in a deployable state (`docker compose up --build` must work).
 
-**Justificación:** GitHub Flow se eligió porque:
+Each user story or technical task is developed in a short-lived branch with a descriptive name, for example: `feature/HU-01`, `feature/TT-02`, or `feature/EXTRA-02-ci`.
 
-* Es más simple que GitFlow (no requiere ramas develop, release o hotfix), lo cual reduce la sobrecarga de gestión para un equipo pequeño.
-* A diferencia de Trunk Based Development, permite revisión de código vía PR antes de integrar a main, dando un espacio de control de calidad que el equipo necesita al no tener aún un pipeline de CI/CD maduro.
-* Mantiene main siempre estable y desplegable, alineado con el objetivo del Sprint 1 de tener un MVP funcional en todo momento.
+Once development is complete, a Pull Request (PR) is opened toward `main`.
 
-### Pipeline de Integración
+The PR must satisfy the Definition of Done before it can be merged: acceptance criteria completed, server-side validation implemented, tests included when applicable, and no console errors. Once the PR is approved and merged, the `feature/HU-XX` branch is deleted.
 
-**Herramienta:** GitHub Actions
+**Rationale:** GitHub Flow was selected because:
 
-El equipo implementa un pipeline de integración continua usando GitHub Actions, integrado directamente en el repositorio del proyecto. El pipeline se ejecuta automáticamente en cada Pull Request hacia main y verifica que el código cumpla los estándares de calidad antes de permitir la fusión.
+* It is simpler than GitFlow because it does not require `develop`, `release`, or `hotfix` branches, reducing management overhead for a small team.
+* Unlike Trunk-Based Development, it allows code review through Pull Requests before integration into `main`, providing a quality-control checkpoint that is useful while the team does not yet have a fully mature CI/CD pipeline.
+* It keeps `main` stable and deployable at all times, aligning with the Sprint 1 goal of maintaining a functional MVP.
 
-**Etapas del pipeline (jobs)**
+### Continuous Integration Pipeline
 
-| Job | Qué valida | Herramienta |
+**Tool:** GitHub Actions
+
+The team implements a Continuous Integration pipeline using GitHub Actions, directly integrated into the project repository. The pipeline runs automatically for every Pull Request targeting `main` and verifies that the code complies with the established quality standards before merging.
+
+**Pipeline stages (jobs)**
+
+| Job | What it validates | Tool |
 |---|---|---|
-| Backend Build & Test | Compila el backend con Java 21 y ejecuta las pruebas automatizadas (JUnit) mediante `mvn verify` | Maven |
-| Frontend Build | Instala las dependencias con `npm ci` y compila el frontend (React + Vite) | npm/Vite |
-| Docker Build Check | Verifica que la imagen se construya correctamente (`docker compose build`) | Docker |
+| Backend Build & Test | Compiles the backend using Java 21 and runs automated tests (JUnit) through `mvn verify` | Maven |
+| Frontend Build | Installs dependencies using `npm ci` and builds the frontend (React + Vite) | npm/Vite |
+| Docker Build Check | Verifies that the application images build correctly using `docker compose build` | Docker |
 
-**Regla de bloqueo**
+**Blocking Rule**
 
-Mediante Branch Protection Rules en GitHub, `main` debe configurarse para que un Pull Request no pueda fusionarse hasta que:
+Through GitHub Branch Protection Rules, `main` must be configured so that a Pull Request cannot be merged until:
 
-1. Todos los checks del pipeline estén en estado ✅ (green).
-2. Exista al menos 1 aprobación de revisión de pares (approval).
+1. All pipeline checks are ✅ green.
+2. At least 1 peer-review approval exists.
 
-La aprobación de pares ya está configurada. Después de fusionar el PR del pipeline, la persona propietaria del repositorio debe agregar como verificaciones obligatorias `Backend - Build and test`, `Frontend - Build` y `Docker - Build images`, ya que este cambio requiere permisos administrativos.
+Peer-review approval is already configured. After the pipeline PR is merged, the repository owner must add `Backend - Build and test`, `Frontend - Build`, and `Docker - Build images` as required checks, since this change requires administrative permissions.
 
-**Justificación:** Se eligió GitHub Actions porque está nativamente integrado con el repositorio (sin necesidad de configurar un servicio externo como Jenkins o CircleCI), es gratuito para repositorios de este tamaño, y permite definir fácilmente los checks obligatorios que se conectan directamente con las branch protection rules ya configuradas para GitHub Flow.
+**Rationale:** GitHub Actions was selected because it is natively integrated with the repository —without requiring an external service such as Jenkins or CircleCI—, it is free for repositories of this size, and it makes it easy to define required checks that directly integrate with the Branch Protection Rules configured for GitHub Flow.
 
-### Herramientas de análisis de seguridad y vulnerabilidades
+### Security and Vulnerability Analysis Tools
 
-Dado que el prototipo actual tiene limitaciones de seguridad conocidas y documentadas (contraseñas en texto plano, sin Spring Security, sin validación de permisos en el servidor), el equipo incorpora dos herramientas de análisis de seguridad integradas nativamente en GitHub:
+Since the current prototype has known and documented security limitations —plain-text passwords, no Spring Security, and no server-side permission validation— the team incorporates two security analysis tools that are natively integrated with GitHub:
 
-| Herramienta | Qué analiza | Frecuencia |
+| Tool | What it analyzes | Frequency |
 |---|---|---|
-| **Dependabot** | Versiones y vulnerabilidades conocidas (CVEs) en dependencias Maven/npm | Revisión semanal de versiones; alertas de seguridad cuando GitHub detecta una dependencia vulnerable |
-| **CodeQL** | Análisis estático de seguridad del código fuente (SQL injection, XSS, manejo inseguro de credenciales, etc.) | En cada Pull Request hacia `main` |
+| **Dependabot** | Versions and known vulnerabilities (CVEs) in Maven/npm dependencies | Weekly version review; security alerts when GitHub detects a vulnerable dependency |
+| **CodeQL** | Static security analysis of source code, including SQL injection, XSS, insecure credential handling, etc. | On every Pull Request targeting `main` |
 
-### Justificación
+### Rationale
 
-Se eligieron estas herramientas porque:
+These tools were selected because:
 
-- Están integradas de forma nativa en GitHub, sin costo adicional y sin necesidad de configurar un servicio externo como SonarQube o Snyk.
-- Dependabot realiza actualizaciones semanales mediante `.github/dependabot.yml`. Las actualizaciones de seguridad dependen además de que Dependabot Alerts y Dependabot Security Updates estén habilitados en la configuración del repositorio.
-- CodeQL detecta patrones de código inseguro directamente en el PR, complementando (sin reemplazar) las tareas técnicas ya planeadas.
-- No introduce fricción operativa: los resultados aparecen como alertas o checks directamente en GitHub, igual que el pipeline de CI ya configurado.
-
+- They are natively integrated with GitHub, require no additional cost, and do not require configuring an external service such as SonarQube or Snyk.
+- Dependabot performs weekly updates through `.github/dependabot.yml`. Security updates also depend on Dependabot Alerts and Dependabot Security Updates being enabled in the repository settings.
+- CodeQL detects insecure code patterns directly in Pull Requests, complementing —but not replacing— the technical tasks already planned by the team.
+- They introduce minimal operational friction because the results appear directly in GitHub as alerts or checks, similar to the CI pipeline already configured.
