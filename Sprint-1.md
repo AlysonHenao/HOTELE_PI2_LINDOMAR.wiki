@@ -632,4 +632,4 @@ These tools were selected because:
 - They introduce minimal operational friction because the results appear directly in GitHub as alerts or checks, similar to the CI pipeline already configured.
 
 ### Evidence
-<img width="348" height="664" alt="image" src="https://github.com/user-attachments/assets/5b1324ca-7d66-4e4f-9d51-ac34197b5084" />
+<p align="center"><img width="348" height="664" alt="image" src="https://github.com/user-attachments/assets/5b1324ca-7d66-4e4f-9d51-ac34197b5084" />
