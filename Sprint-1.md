@@ -630,3 +630,6 @@ These tools were selected because:
 - Dependabot performs weekly updates through `.github/dependabot.yml`. Security updates also depend on Dependabot Alerts and Dependabot Security Updates being enabled in the repository settings.
 - CodeQL detects insecure code patterns directly in Pull Requests, complementing —but not replacing— the technical tasks already planned by the team.
 - They introduce minimal operational friction because the results appear directly in GitHub as alerts or checks, similar to the CI pipeline already configured.
+
+### Evidence
+<img width="348" height="664" alt="image" src="https://github.com/user-attachments/assets/5b1324ca-7d66-4e4f-9d51-ac34197b5084" />
