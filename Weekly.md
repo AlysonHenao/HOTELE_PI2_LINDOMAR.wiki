@@ -67,60 +67,51 @@
 # Weekly 7 (15-09-2026)
 | **Member** | **1. Work completed last week** | **2. Issues/blockers?** | **3. Plan for this week** |
 |------------|---------------------------------|-------------------------|---------------------------|
-| Alyson Henao | 
-| Emily Cardona | 
-| Fabiola Valencia |
-| Jose Luis Restrepo |
-| Julián Jimenez | 
-
+| Alyson Henao | Coordinated the Sprint 1 retrospective wrap-up and guided the team into the Sprint 2 planning phase. | No critical blockers reported. | Monitor initial Sprint 2 backlog refinement and coordinate the integration of technical debt tasks. |
+| Emily Cardona | Participated in the Sprint 1 review and reviewed the upcoming usability testing protocol requirements for the next phase. | No critical blockers reported. | Begin drafting the usability testing protocol and coordinate frontend UI/UX enhancements. |
+| Fabiola Valencia | Evaluated Sprint 1 testing outcomes and reviewed bug reports like issue #59 for future correction. | No critical blockers reported. | Support testing design and begin planning usability evaluation scenarios. |
+| Jose Luis Restrepo | Analyzed Sprint 1 technical feedback and reviewed the requirements for upcoming development tasks in Sprint 2. | No critical blockers reported. | Start developing assigned user stories for Sprint 2 and plan static analysis fixes. |
+| Julián Jimenez | Finalized Sprint 1 remaining fixes and prepared the repository for the transition to Sprint 2 development. | No critical blockers reported. | Begin implementing new user stories assigned for Sprint 2, focusing on reservation and role management. | 
 
 
 # Weekly 8 (22-09-2026)
 | **Member** | **1. Work completed last week** | **2. Issues/blockers?** | **3. Plan for this week** |
 |------------|---------------------------------|-------------------------|---------------------------|
-| Alyson Henao | 
-| Emily Cardona | 
-| Fabiola Valencia |
-| Jose Luis Restrepo |
-| Julián Jimenez | 
-
-**Evidence:**
+| Alyson Henao | Set up and refined CI pipeline requirements, focusing on mandatory PR checks and JaCoCo coverage integration. | Minor configuration tuning needed for code coverage reports. | Finalize CI pipeline setup and coordinate task progress across the team. |
+| Emily Cardona | Advanced the usability testing protocol structure and coordinated UI/UX redesign objectives. | No critical blockers reported. | Complete the draft of the usability testing protocol and support frontend updates. |
+| Fabiola Valencia | Investigated bug #59 regarding active reservation states and room maintenance status consistency. | Reproduction steps required careful verification across user roles. | Implement and test the fix for bug #59 and support QA documentation. |
+| Jose Luis Restrepo | Started implementation of administrative and employee operational task management stories. | No critical blockers reported. | Continue backend and frontend development for task management and occupancy modules. |
+| Julián Jimenez | Worked on room details enhancement and initial logic for reservation cancellation flows. | No critical blockers reported. | Continue implementing reservation cancellation and role-based permissions. | 
 
 
 # Weekly 9 (29-09-2026)
 | **Member** | **1. Work completed last week** | **2. Issues/blockers?** | **3. Plan for this week** |
 |------------|---------------------------------|-------------------------|---------------------------|
-| Alyson Henao | 
-| Emily Cardona | 
-| Fabiola Valencia |
-| Jose Luis Restrepo |
-| Julián Jimenez | 
-
-**Evidence:**
+| Alyson Henao | Reviewed pull requests, monitored CI checks, and ensured branch protection rules were correctly structured. | Ensuring all required checks pass consistently on team PRs. | Continue overseeing code reviews and track sprint velocity. |
+| Emily Cardona | Refined usability testing tasks, participant criteria, and evaluation metrics for the upcoming protocol. | No critical blockers reported. | Finalize the usability testing protocol document for the Wiki. |
+| Fabiola Valencia | Resolved bug #59 and documented the test verification steps to ensure room status consistency. | No critical blockers reported. | Review testing documentation and support functional validations. |
+| Jose Luis Restrepo | Advanced task management features and integrated hotel occupancy calculation views in the admin dashboard. | No critical blockers reported. | Begin addressing Checkstyle and ESLint static analysis findings. |
+| Julián Jimenez | Progressed on role management restrictions and tested room cancellation workflows. | Minor permission validation adjustments needed between roles. | Complete role-based access control stories and stabilize integration. | 
 
 
 # Weekly 10 (06-10-2026)
 | **Member** | **1. Work completed last week** | **2. Issues/blockers?** | **3. Plan for this week** |
 |------------|---------------------------------|-------------------------|---------------------------|
-| Alyson Henao | 
-| Emily Cardona | 
-| Fabiola Valencia |
-| Jose Luis Restrepo |
-| Julián Jimenez | 
-
-**Evidence:**
+| Alyson Henao | Coordinated team alignment, checked dependency status, and managed Dependabot alerts. | Dependabot open PR limit reached; old automated PRs required cleanup. | Clean up outdated Dependabot PRs and prepare sprint review materials. |
+| Emily Cardona | Completed the usability testing protocol plan and supported frontend styling improvements. | No critical blockers reported. | Prepare usability protocol for Wiki publication and review test coverage. |
+| Fabiola Valencia | Organized test cases and execution evidence corresponding to Sprint 2 functionalities. | No critical blockers reported. | Finalize test execution reports and trace requirements. |
+| Jose Luis Restrepo | Fixed static analysis warnings using Checkstyle and ESLint, ensuring code compliance. | Resolving minor style formatting rules in existing components. | Finalize static code quality checks and support integration testing. |
+| Julián Jimenez | Concluded feature development for assigned user stories and verified end-to-end flows. | No critical blockers reported. | Run final local tests and prepare demonstration scenarios. | 
 
 
 # Weekly 11 (13-10-2026)
 | **Member** | **1. Work completed last week** | **2. Issues/blockers?** | **3. Plan for this week** |
 |------------|---------------------------------|-------------------------|---------------------------|
-| Alyson Henao | 
-| Emily Cardona | 
-| Fabiola Valencia |
-| Jose Luis Restrepo |
-| Julián Jimenez | 
-
-**Evidence:**
+| Alyson Henao | Verified final CI pipeline stability, JaCoCo reporting, and required branch protection checks. | None. | Finalize Wiki documentation, close Sprint 2 backlog, and prepare presentation. |
+| Emily Cardona | Completed the usability protocol documentation and reviewed interface consistency. | None. | Participate in Sprint 2 review, client presentation, and team retrospective. |
+| Fabiola Valencia | Finalized QA verification reports and structured test case evidence for the Wiki. | None. | Attend Sprint 2 review and contribute to retrospective discussions. |
+| Jose Luis Restrepo | Ensured backend and frontend code passed all quality gates and static analysis tools. | None. | Support technical demo preparation and final code merging. |
+| Julián Jimenez | Stabilized all implemented user stories and verified correct server-side validations. | None. | Prepare for sprint presentation and demonstrate completed features. | 
 
 
 # Weekly 12 (20-10-2026)
