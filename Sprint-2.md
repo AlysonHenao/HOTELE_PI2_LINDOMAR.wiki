@@ -1,5 +1,3 @@
-# Sprint 2
-
 ## 1. Sprint 2 Development
 
 ### 1.1. Sprint Functionality
