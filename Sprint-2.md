@@ -1,469 +1,381 @@
-# Sprint 2 - MVP 
+# Sprint 2 – MVP V2
 
-## 1. Goal and Deliverables
+**Proyecto:** Hotel Lindomar – sistema de gestión de reservas y operación hotelera
+**Repositorio:** [AlysonHenao/HOTELE_PI2_LINDOMAR](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR)
+**Versión evaluada:** [`main` – commit f88be96](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/tree/f88be968e19c117b477337edee507d394b94fc8f)
 
-**Proposed goal for team consolidation:** improve Hotel Lindomar's reservation management, permissions, and staff operations, with rules verified through automated tests and a usability protocol prepared for Sprint 3.
+## Contenido
 
-Approval of the goal and official Sprint dates must be supported by Sprint Planning evidence.
-
-The master document requires deliverables to be recorded in the Wiki or project management tool. A downloadable file does not replace publication there.
-
-| Master Document Deliverable | Location on This Page | Evidence Status |
-|---|---|---|
-| Software product committed for Sprint 2 | Section 2 | Integrated code; evidence of client acceptance pending |
-| Updates to previous documents, when necessary | Section 3 | Changes identified; editorial review pending |
-| Updated backlog and Sprint closure | Section 4 | Issue status reviewed; two tasks remain open |
-| Ceremony evidence | Section 5 | Weekly page available; specific minutes or recording references missing |
-| Second version of the business case | Section 6 | Qualitative draft for team and client validation |
-| Test cases designed and executed | Section 7 | Execution results available; functional traceability organized |
-| Automated software tests | Section 8 | Suites executed; coverage and separation of some scenarios pending |
-| Usability protocol | Section 9 | Planning proposal; execution planned for Sprint 3 |
-| Client and instructor presentation | Section 10 | Proposed script; dates, attendance, and recordings pending |
-
-**Master document weights:**
-
-| Deliverable | Weight |
-|---|---:|
-| Automated software testing | 30% |
-| Usability testing protocol | 20% |
-| MVP V2 development | 30% |
-| Presentation | 20% |
-
-The master document is used as the reference. The Week 11 slides show a different distribution that should be clarified with the instructor before calculating grades.
+1. [Objetivo del Sprint](#1-objetivo-del-sprint)
+2. [Desarrollo del MVP V2](#2-desarrollo-del-mvp-v2)
+3. [Actualización de documentos anteriores](#3-actualización-de-documentos-anteriores)
+4. [Backlog y cierre del Sprint](#4-backlog-y-cierre-del-sprint)
+5. [Ceremonias y evidencias](#5-ceremonias-y-evidencias)
+6. [Caso de negocio – Versión 2](#6-caso-de-negocio--versión-2)
+7. [Casos de prueba diseñados y ejecutados](#7-casos-de-prueba-diseñados-y-ejecutados)
+8. [Pruebas automáticas de software](#8-pruebas-automáticas-de-software)
+9. [Protocolo de pruebas de usabilidad](#9-protocolo-de-pruebas-de-usabilidad)
+10. [Sustentación](#10-sustentación)
+11. [Deuda y pendientes del Sprint](#11-deuda-y-pendientes-del-sprint)
+12. [Anexo: escenarios de regresión del Bug #59](#12-anexo-escenarios-de-regresión-del-bug-59)
 
 ---
 
-## 2. MVP V2 Development
+## 1. Objetivo del Sprint
 
-### 2.1. Sprint Functionality
+> **Sprint Goal:** mejorar la gestión de reservas, los permisos y la operación del personal del Hotel Lindomar, con reglas de negocio verificadas mediante pruebas automáticas y un protocolo de usabilidad listo para ejecutarse en el Sprint 3.
 
-| Story | Functionality Observed in Code | Issue Status at Review | Evidence |
+| Entregable | Dónde está |
+|---|---|
+| Producto de software con la funcionalidad del Sprint | [Sección 2](#2-desarrollo-del-mvp-v2) |
+| Actualización de documentos anteriores | [Sección 3](#3-actualización-de-documentos-anteriores) |
+| Backlog actualizado y cierre del Sprint | [Sección 4](#4-backlog-y-cierre-del-sprint) |
+| Evidencias de ceremonias | [Sección 5](#5-ceremonias-y-evidencias) |
+| Caso de negocio V2 | [Sección 6](#6-caso-de-negocio--versión-2) |
+| Casos de prueba | [Sección 7](#7-casos-de-prueba-diseñados-y-ejecutados) |
+| Pruebas automáticas | [Sección 8](#8-pruebas-automáticas-de-software) |
+| Protocolo de usabilidad | [Sección 9](#9-protocolo-de-pruebas-de-usabilidad) |
+| Sustentación | [Sección 10](#10-sustentación) |
+
+---
+
+## 2. Desarrollo del MVP V2
+
+### 2.1. Funcionalidad del Sprint
+
+| Historia | Funcionalidad implementada | Issue | Estado |
 |---|---|---|---|
-| HU-06 | Room details before booking: features, amenities, configurable photo, availability, and date-based total | Closed | [#6](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/6) |
-| HU-11 | Policy-based cancellation, history, date release, and refund entry | Closed | [#11](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/11) |
-| HU-24 | Role assignment, permission checks, and session revocation after an actual role change | Closed | [#24](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/24) |
-| HU-25 | Task assignment to employees with input validation | Closed | [#25](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/25) |
-| HU-26 | Employee access to their own assigned tasks | Closed | [#26](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/26) |
-| HU-27 | Starting pending tasks and protecting status transitions | Closed | [#27](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/27) |
-| HU-28 | Completing own in-progress tasks, completion timestamp, and optional photo | Closed | [#28](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/28) |
-| HU-34 | Room-status indicators and occupancy percentage, including empty inventory | Closed | [#34](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/34) |
-| Bug #59 | Rejecting removal from service when a room has active reservations | Closed | [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) |
+| HU-06 | Detalle de habitación antes de reservar: características, comodidades, foto configurable, disponibilidad y total según fechas | [#6](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/6) | Cerrado |
+| HU-11 | Cancelación según política, historial, liberación de fechas y registro de reembolso | [#11](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/11) | Cerrado |
+| HU-24 | Asignación de roles, verificación de permisos y revocación de sesiones tras un cambio real de rol | [#24](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/24) | Cerrado |
+| HU-25 | Asignación de tareas a empleados con validación de datos | [#25](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/25) | Cerrado |
+| HU-26 | Consulta por el empleado de sus propias tareas asignadas | [#26](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/26) | Cerrado |
+| HU-27 | Inicio de tareas pendientes y protección de las transiciones de estado | [#27](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/27) | Cerrado |
+| HU-28 | Finalización de tareas propias en progreso, con fecha de cierre y foto opcional | [#28](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/28) | Cerrado |
+| HU-34 | Indicadores de estado de habitaciones y porcentaje de ocupación (incluye inventario vacío) | [#34](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/34) | Cerrado |
+| Bug #59 | Rechazo del retiro de servicio de una habitación con reservas activas | [#59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) | Cerrado |
 
-The implementation also retains automatic room preparation tasks on booking and housekeeping tasks when a room becomes vacant.
+Además, el sistema conserva la creación automática de tareas de preparación de habitación al reservar y de tareas de limpieza cuando una habitación queda vacía. Este comportamiento no hace parte de las historias comprometidas en este Sprint.
 
-These are documented code behaviors; they are not added as newly committed stories without backlog validation.
+### 2.2. Reglas de negocio implementadas
 
-### 2.2. Relevant Business Rules
+- **Cancelación:** se permite hasta las 13:00 del día de llegada (dos horas antes del check-in de las 15:00), zona horaria `America/Bogota`. Es una regla de prototipo pendiente de aprobación del cliente.
+- **Reembolso:** es un registro financiero interno por el valor original de la reserva. No hay integración con pasarela de pagos.
+- **Roles:** un cambio real de rol revoca las sesiones anteriores del usuario. Un administrador no puede cambiar su propio rol.
+- **Habitaciones (Bug #59):** si una reserva `CONFIRMED` o `CHECKED_IN` tiene check-out posterior a hoy, la habitación no puede pasar a `MAINTENANCE` ni `OUT_OF_SERVICE`, ni por PATCH ni por PUT (HTTP 409).
+- **Tareas:** el flujo es `PENDING → IN_PROGRESS → DONE`. El rol y la propiedad de la tarea se validan en el servidor.
 
-- The current policy allows cancellation before 13:00 on the arrival date: two hours before the 15:00 check-in, in `America/Bogota`. This is a prototype rule; client approval must be documented.
-- A refund is an internal financial entry for the reservation's original amount. No payment gateway transaction is evidenced.
-- An actual role change revokes previous sessions. Administrators cannot change their own role.
-- A `CONFIRMED` or `CHECKED_IN` reservation with check-out later than today prevents a change to `MAINTENANCE` or `OUT_OF_SERVICE`, through PATCH and PUT, returning HTTP 409.
-- A task follows `PENDING → IN_PROGRESS → DONE`. Ownership and role are checked on the server.
+### 2.3. Integración y ejecución
 
-### 2.3. Integration and Execution
+El código del Sprint se integró en `main` mediante [PR #74](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/pull/74) y [PR #75](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/pull/75).
 
-The integration is available in [main, evaluated version](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/tree/f88be968e19c117b477337edee507d394b94fc8f).
-
-Development contributions were integrated through:
-
-- [PR #74](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/pull/74).
-- [PR #75](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/pull/75).
-
-From the repository root, with Docker available:
+Para levantar el sistema, desde la raíz del repositorio y con Docker instalado:
 
     docker compose up --build -d --wait
     docker compose ps
 
-Default access:
+- Frontend: `http://localhost:3000`
+- API: `http://localhost:8080`
 
-- Frontend: `http://localhost:3000`.
-- API: `http://localhost:8080`.
+Los prerrequisitos y las cuentas de demostración están en el README del repositorio.
 
-See the repository README for prerequisites and demo accounts.
+### 2.4. Evidencia visual del MVP
 
-These commands are reproduction instructions, not a claim that a new Docker execution was performed for this page.
+#### MVP-E01 – HU-06: detalle de habitación
+Muestra el mensaje que aparece cuando la habitación no tiene foto configurada.
 
-### 2.4. Versioned MVP Visual Evidence
+<p align="center"><img src="https://raw.githubusercontent.com/AlysonHenao/HOTELE_PI2_LINDOMAR/f88be968e19c117b477337edee507d394b94fc8f/output/playwright/hu06-detalle.png" alt="MVP-E01 - HU-06 - Detalle de habitación" width="900"></p>
 
-The following screenshots already exist in the evaluated repository. They are previous visual evidence of development contributions, not a newly performed test session.
+#### MVP-E02 – HU-11: reserva cancelada conservada en el historial
+Muestra el estado visible de la reserva; el registro financiero se verifica en las pruebas de backend.
 
-#### MVP-E01 - HU-06: Room Details
+<p align="center"><img src="https://raw.githubusercontent.com/AlysonHenao/HOTELE_PI2_LINDOMAR/f88be968e19c117b477337edee507d394b94fc8f/output/playwright/hu11-cancelada.png" alt="MVP-E02 - HU-11 - Reserva cancelada" width="900"></p>
 
-The image shows the unavailable-photo message when no picture is configured.
+#### MVP-E03 – HU-24: roles y permisos
+La autorización se verifica en el servidor mediante pruebas de integración; la captura solo muestra la interfaz.
 
-<p align="center"><img src="https://raw.githubusercontent.com/AlysonHenao/HOTELE_PI2_LINDOMAR/f88be968e19c117b477337edee507d394b94fc8f/output/playwright/hu06-detalle.png" alt="MVP-E01 - HU-06 - Room details" width="900"></p>
-
-#### MVP-E02 - HU-11: Cancelled Reservation Retained in History
-
-This screenshot demonstrates the visible status. Backend assertions verify the financial entry.
-
-<p align="center"><img src="https://raw.githubusercontent.com/AlysonHenao/HOTELE_PI2_LINDOMAR/f88be968e19c117b477337edee507d394b94fc8f/output/playwright/hu11-cancelada.png" alt="MVP-E02 - HU-11 - Cancelled reservation" width="900"></p>
-
-#### MVP-E03 - HU-24: Roles and Permissions
-
-Server authorization is verified through tests. An interface screenshot alone does not prove access control.
-
-<p align="center"><img src="https://raw.githubusercontent.com/AlysonHenao/HOTELE_PI2_LINDOMAR/f88be968e19c117b477337edee507d394b94fc8f/output/playwright/hu24-roles.png" alt="MVP-E03 - HU-24 - Roles and permissions" width="900"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/AlysonHenao/HOTELE_PI2_LINDOMAR/f88be968e19c117b477337edee507d394b94fc8f/output/playwright/hu24-roles.png" alt="MVP-E03 - HU-24 - Roles y permisos" width="900"></p>
 
 ---
 
-## 3. Updates to Previous Documents
+## 3. Actualización de documentos anteriores
 
-| Document | Required Update | Completion Criterion |
+| Documento | Actualización | Criterio de finalización |
 |---|---|---|
-| Sprint 0: scope and limitations | Update old limitations regarding passwords, authorization, and reservations with reference to the current version | Preserve historical context and distinguish progress by version |
-| Sprint 1: CP-19 | Retain its failed result and link the Sprint 2 rerun | Do not overwrite the historical finding with a new result |
-| HU-06 documentation | Remove the incorrect association between #59 and photographs | #59 concerns HU-18/CA-02/CP-19; the editorial correction is prepared locally |
-| Wiki automated testing strategy | Correct claims about JaCoCo, performance, and merge blocking | Include only verifiable configuration and results |
-| Business case V1 | Reference it as the baseline for V2 | Do not present historical market figures as updated data without verifying sources |
+| Sprint 0: alcance y limitaciones | Actualizar las limitaciones sobre contraseñas, autorización y reservas, indicando a partir de qué versión se resolvieron | Conservar el contexto histórico y distinguir el avance por versión |
+| Sprint 1: CP-19 | Mantener el resultado fallido original y enlazar la re-ejecución del Sprint 2 | No sobrescribir el hallazgo histórico |
+| Documentación de HU-06 | Corregir la asociación errónea entre #59 y las fotografías | #59 corresponde a HU-18 / CA-02 / CP-19 |
+| Estrategia de pruebas automáticas en la Wiki | Ajustar lo referente a JaCoCo, rendimiento y bloqueo de merge | Dejar solo configuración y resultados verificables |
+| Caso de negocio V1 | Usarlo como línea base de la V2 | No presentar cifras de mercado históricas como datos actualizados sin verificar su fuente |
 
 ---
 
-## 4. Backlog and Sprint Closure
+## 4. Backlog y cierre del Sprint
 
-| Technical Item | GitHub Status at Review | Verified Situation / Pending Action |
+### 4.1. Estado de los ítems
+
+Al momento de la revisión, 12 issues tenían la etiqueta Sprint 2: **10 cerrados y 2 abiertos**.
+
+| Ítem técnico | Estado en GitHub | Situación |
 |---|---|---|
-| TT-03 / #70 | Open | CI for PRs to main exists; JaCoCo is missing from pom.xml and verifiable required-check evidence is unavailable |
-| TT-04 / #71 | Closed | The recorded local run passed Checkstyle, Spotless, ESLint, and Prettier |
-| TT-05 / #72 | Open | Full redesign, mobile adaptation, and accessibility require their specific acceptance; screenshots alone do not close this task |
-| Eight Sprint stories and #59 | Closed | A closed issue does not replace testing or client acceptance |
-| Additional 64-scenario QA suite | Prepared locally | Integration and publication pending; it is not yet part of the remote base commit |
+| TT-03 / #70 | Abierto | Existe CI para PRs hacia `main`; falta configurar JaCoCo en `pom.xml` y verificar el *required check* |
+| TT-04 / #71 | Cerrado | Ejecución local aprobada: Checkstyle, Spotless, ESLint y Prettier |
+| TT-05 / #72 | Abierto | Rediseño completo, adaptación móvil y accesibilidad requieren su propia aceptación |
+| Ocho historias del Sprint y #59 | Cerrados | Cierre del issue; la aceptación del cliente se registra aparte |
+| Suite QA adicional de 64 escenarios | Preparada localmente | Pendiente de integrar a `main` |
 
-At review, 12 issues were labeled Sprint 2:
+### 4.2. Acciones para el cierre formal
 
-- **10 closed.**
-- **2 open.**
-
-Project board state, iteration, and formal closure must be checked separately. They cannot be inferred solely from issue status.
-
-### Pending Closure Actions
-
-1. Resolve or replan #70 and #72 with justification.
-2. Integrate local tests intended for delivery.
-3. Update the project board.
-4. Record client acceptance.
-5. Confirm formal Sprint closure.
-
-The Sprint must not be presented as fully closed while this evidence remains missing.
+1. Resolver o replanificar #70 y #72, con justificación.
+2. Integrar a `main` las pruebas locales que se entregarán.
+3. Actualizar el tablero del proyecto (estado e iteración).
+4. Registrar la aceptación del cliente.
+5. Cerrar formalmente el Sprint.
 
 ---
 
-## 5. Ceremonies and Evidence
+## 5. Ceremonias y evidencias
 
-The [Weekly page](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/wiki/Weekly) contains progress reports.
+Los reportes de avance están en la página [Weekly](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/wiki/Weekly).
 
-Statements of completed work do not replace recordings, minutes, or technical evidence supporting each claim.
+| Ceremonia | Fecha | Asistentes | Evidencia (acta / grabación / foto) | Estado |
+|---|---|---|---|---|
+| Sprint Planning | _por completar_ | _por completar_ | _enlace pendiente_ | Pendiente |
+| Seguimiento / Weekly | Ver [Weekly](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/wiki/Weekly) | _por completar_ | Enlazar la evidencia de cada reunión | Parcial |
+| Sprint Review (cliente) | _por completar_ | _por completar_ | _enlace pendiente_ | Pendiente |
+| Retrospectiva | _por completar_ | _por completar_ | _enlace pendiente_ | Pendiente |
 
-| Ceremony | Required Record | Evidence at Review |
-|---|---|---|
-| Sprint Planning | Date, attendees, approved goal, committed scope, and capacity | **Pending:** link specific minutes or recording |
-| Follow-up / Weekly | Progress, blockers, decisions, and owners | Weekly page available; complete evidence associated with each relevant meeting |
-| Client Review | Demo, accepted features, feedback, and pending items | **Pending:** minutes, recording, and verifiable acceptance |
-| Retrospective | What worked, what to improve, and actions with owners and dates | **Pending:** actual minutes and commitments |
+### Plantilla de acta
 
-### Required Record for Each Ceremony
-
-| Field | Information to Record |
+| Campo | Contenido |
 |---|---|
-| Ceremony | Actual meeting name |
-| Date | Actual meeting date |
-| Attendees | People who attended |
-| Evidence | Accessible recording, minutes, or photo link |
-| Decisions | Agreements reached |
-| Actions | Follow-up activities |
-| Owner | Person responsible for each action |
-| Follow-up date | Agreed deadline |
-
-Dates, attendees, decisions, and evidence links must be completed using actual records.
+| Ceremonia | |
+| Fecha | |
+| Asistentes | |
+| Evidencia | |
+| Decisiones | |
+| Acciones | |
+| Responsable | |
+| Fecha de seguimiento | |
 
 ---
 
-## 6. Second Version of the Business Case
+## 6. Caso de negocio – Versión 2
 
-**Status:** qualitative update draft based on the observed product.
+Esta versión actualiza de forma cualitativa el [caso de negocio del Sprint 1](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/wiki/Sprint-1) con base en el producto construido. Está pendiente de validación por el equipo y el cliente.
 
-Team and client review are required before presenting this version as approved.
+### 6.1. Problema y beneficiarios
 
-The baseline is the [Sprint 1 business case](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/wiki/Sprint-1).
+Lindomar busca centralizar las reservas, la disponibilidad y las tareas internas, que antes se coordinaban en herramientas separadas.
 
-### 6.1. Problem and Beneficiaries
+- **Huéspedes:** consultan habitaciones, reservan y gestionan sus reservas.
+- **Administradores:** gestionan información operativa, permisos, asignaciones y ocupación.
+- **Empleados:** identifican su trabajo asignado y reportan avance y finalización.
 
-Lindomar aims to centralize reservations, availability, and internal tasks previously coordinated through separate tools.
+El segmento de hoteles independientes de 20 a 40 habitaciones se mantiene como supuesto del proyecto.
 
-Guests, administrators, and employees remain the main users:
+### 6.2. Evolución de la propuesta de valor
 
-- **Guests:** review rooms, make reservations, and manage their reservations.
-- **Administrators:** manage operational information, permissions, assignments, and occupancy.
-- **Employees:** identify their assigned work and report progress and completion.
-
-The independent hotel segment of 20 to 40 rooms is retained as a project assumption, not as market sizing demonstrated in this review.
-
-### 6.2. Value Proposition Evolution
-
-| MVP V2 Improvement | Need Addressed | Expected Benefit, Not Yet Measured with Real Users |
+| Mejora del MVP V2 | Necesidad | Beneficio esperado (aún no medido con usuarios reales) |
 |---|---|---|
-| Room details and date-based availability | Making an informed booking decision | Less uncertainty about room selection |
-| Cancellation with history and rules | Managing changes of plans | Clearer reservation management and traceability |
-| Roles and session revocation | Defining responsibilities | Reduced exposure to unauthorized operations |
-| Assigned tasks and progress states | Coordinating daily operations | Better tracking of responsibilities |
-| Occupancy by room status | Understanding inventory | Better support for operational decisions |
-| Bug #59 protection | Avoiding a confirmed reservation in a room removed from service | Greater consistency between reservations and operations |
+| Detalle de habitación y disponibilidad por fechas | Decidir la reserva con información completa | Menor incertidumbre al elegir habitación |
+| Cancelación con historial y reglas | Gestionar cambios de planes | Reservas más claras y trazables |
+| Roles y revocación de sesiones | Definir responsabilidades | Menor exposición a operaciones no autorizadas |
+| Tareas asignadas y estados de avance | Coordinar la operación diaria | Mejor seguimiento de responsabilidades |
+| Ocupación por estado de habitación | Entender el inventario | Mejor apoyo a decisiones operativas |
+| Protección del Bug #59 | Evitar una reserva confirmada en una habitación retirada del servicio | Mayor coherencia entre reservas y operación |
 
-### 6.3. Feasibility, Risks, and Pending Validation
+### 6.3. Viabilidad, riesgos y validaciones pendientes
 
-The current solution uses:
+**Solución actual:** aplicación web, API en Spring Boot, PostgreSQL en despliegue y H2 en las pruebas automáticas locales.
 
-- A web application.
-- A Spring Boot API.
-- PostgreSQL for deployment.
-- H2 for local automated tests.
-
-The code demonstrates prototype functionality but does not establish operational savings, financial return, actual adoption, or market validation.
-
-| Aspect | Information Required to Validate V2 |
+| Aspecto | Información por reunir |
 |---|---|
-| Costs | Development, infrastructure, maintenance, training, and support, with sources and time period |
-| Benefits | Baseline times/errors and subsequent measurement; improvement percentages require actual data |
-| Commercial model | Confirm whether this is an internal solution, a licensed product, or a service and how it will be funded |
-| Client validation | Record actual Review feedback and decisions |
-| Risks | Adoption, data integrity, production operation, backups, and access control |
-| Decision | Document continuation, adjustments, or scope changes after evidence validation |
+| Costos | Desarrollo, infraestructura, mantenimiento, capacitación y soporte, con fuentes y periodo |
+| Beneficios | Tiempos y errores de referencia y una medición posterior |
+| Modelo comercial | Definir si es solución interna, producto con licencia o servicio, y su financiación |
+| Validación con el cliente | Registrar la retroalimentación y las decisiones de la Review |
+| Riesgos | Adopción, integridad de datos, operación en producción, copias de seguridad y control de acceso |
+| Decisión | Continuar, ajustar o cambiar el alcance según la evidencia |
 
-No unsupported revenue, commercial prices, ROI, or new statistics are included.
-
-This section is not an approved financial study.
+Esta versión no incluye estimaciones de ingresos, precios, ROI ni estadísticas nuevas; esos datos se agregarán cuando existan fuentes.
 
 ---
 
-## 7. Test Cases Designed and Executed
+## 7. Casos de prueba diseñados y ejecutados
 
-**Recorded execution:** October 14, 2026, using the stated base version plus the local #59 extension.
+**Ejecución registrada:** 14 de octubre de 2026, sobre la versión base indicada más la extensión local del Bug #59.
 
-The following `CP-S2-W-*` codes organize this page. They are not new acceptance criteria and do not replace team cases.
+Los códigos `CP-S2-W-*` organizan los casos de este Sprint y se vinculan a las pruebas automatizadas que los ejecutan. Los pasos y aserciones completos están en el código fuente de las pruebas.
 
-Where an issue lacks numbered criteria, traceability is retained through the story and executed method.
-
-| Case | Story / Rule | Steps and Expected Result | Result / Executable Evidence |
+| Caso | Historia / regla | Pasos y resultado esperado | Resultado y prueba que lo ejecuta |
 |---|---|---|---|
-| CP-S2-W-01 | HU-06, details | Query a room with valid dates; obtain features, nights, total, and availability | **Passed:** roomDetailsContainCurrentInformationAndPeriodPrice |
-| CP-S2-W-02 | HU-06, alternative | Query invalid dates or a missing room; reject with 400/404 | **Passed:** missingRoomAndInvalidDatesHaveExplicitErrors |
-| CP-S2-W-03 | HU-11, cancellation | Cancel within the deadline; preserve history, release dates, and record one original-amount refund | **Passed:** cancellationReleasesDatesPreservesHistoryAndRefundsOriginalAmountOnce |
-| CP-S2-W-04 | HU-11, alternative | Attempt to cancel a started/completed stay; reject without refund | **Passed:** startedAndCompletedStaysCannotBeCancelledEvenByAdmin |
-| CP-S2-W-05 | HU-24, roles | Change a role as administrator and verify previous session revocation | **Passed:** adminCanAssignRolesAndAllOldSessionsAreRevoked |
-| CP-S2-W-06 | HU-24, alternative | Attempt self-role change and invalid roles; reject according to the rule | **Passed:** roleValidationProtectsSelfAndRejectsUnknownRolesOrUsers |
-| CP-S2-W-07 | HU-25 | Assign a valid task to an employee; persist as PENDING | **Passed:** adminAssignsOnlyValidTasksToEmployees |
-| CP-S2-W-08 | HU-25, alternative | Assign to invalid role/employee or submit invalid data; reject | **Passed:** taskAssignmentRejectsWrongRoleUnknownEmployeeAndInvalidFields |
-| CP-S2-W-09 | HU-26 | Query own tasks; include own, exclude others, and deny guest access | **Passed:** employeeViewsOnlyOwnAssignedTasks; scenarios within one method |
-| CP-S2-W-10 | HU-27 | Start own task; prevent skipped/reversed transitions and changes to another employee's task | **Passed:** employeeCanStartOwnPendingTaskButCannotSkipOrReverseTheWorkflow; scenarios within one method |
-| CP-S2-W-11 | HU-28 | Complete own in-progress task; prevent completing pending/other tasks or completing twice | **Passed:** employeeCompletesOnlyAnOwnInProgressTaskAndCannotCompleteItTwice; scenarios within one method |
-| CP-S2-W-12 | HU-34 | Query five room states and calculated occupancy | **Passed:** dashboardReportsEveryRoomStateAndTheOccupancyRate |
-| CP-S2-W-13 | HU-34, alternative | Query dashboard with no rooms; return zero occupancy | **Passed:** dashboardUsesZeroOccupancyWhenThereAreNoRooms |
-| CP-19 | HU-18/CA-02/#59 | Attempt removal from service with an active reservation, then query the reservation | **Passed locally:** see QA-E01 to QA-E03 |
+| CP-S2-W-01 | HU-06, detalle | Consultar una habitación con fechas válidas; obtener características, noches, total y disponibilidad | **Aprobado:** `roomDetailsContainCurrentInformationAndPeriodPrice` |
+| CP-S2-W-02 | HU-06, alterno | Consultar con fechas inválidas o habitación inexistente; rechazo 400/404 | **Aprobado:** `missingRoomAndInvalidDatesHaveExplicitErrors` |
+| CP-S2-W-03 | HU-11, cancelación | Cancelar dentro del plazo; conservar historial, liberar fechas y registrar un reembolso por el valor original | **Aprobado:** `cancellationReleasesDatesPreservesHistoryAndRefundsOriginalAmountOnce` |
+| CP-S2-W-04 | HU-11, alterno | Intentar cancelar una estadía iniciada o completada; rechazo sin reembolso | **Aprobado:** `startedAndCompletedStaysCannotBeCancelledEvenByAdmin` |
+| CP-S2-W-05 | HU-24, roles | Cambiar un rol como administrador y verificar la revocación de sesiones anteriores | **Aprobado:** `adminCanAssignRolesAndAllOldSessionsAreRevoked` |
+| CP-S2-W-06 | HU-24, alterno | Intentar cambiar el propio rol o usar roles inválidos; rechazo | **Aprobado:** `roleValidationProtectsSelfAndRejectsUnknownRolesOrUsers` |
+| CP-S2-W-07 | HU-25 | Asignar una tarea válida a un empleado; queda `PENDING` | **Aprobado:** `adminAssignsOnlyValidTasksToEmployees` |
+| CP-S2-W-08 | HU-25, alterno | Asignar a un rol o empleado inválido, o enviar datos inválidos; rechazo | **Aprobado:** `taskAssignmentRejectsWrongRoleUnknownEmployeeAndInvalidFields` |
+| CP-S2-W-09 | HU-26 | Consultar tareas propias; incluir las propias, excluir las ajenas y negar acceso a huéspedes | **Aprobado:** `employeeViewsOnlyOwnAssignedTasks` (varios escenarios en un método) |
+| CP-S2-W-10 | HU-27 | Iniciar tarea propia; impedir saltos o reversas de estado y cambios en tareas ajenas | **Aprobado:** `employeeCanStartOwnPendingTaskButCannotSkipOrReverseTheWorkflow` (varios escenarios en un método) |
+| CP-S2-W-11 | HU-28 | Finalizar tarea propia en progreso; impedir finalizar tareas pendientes, ajenas o ya finalizadas | **Aprobado:** `employeeCompletesOnlyAnOwnInProgressTaskAndCannotCompleteItTwice` (varios escenarios en un método) |
+| CP-S2-W-12 | HU-34 | Consultar los cinco estados de habitación y la ocupación calculada | **Aprobado:** `dashboardReportsEveryRoomStateAndTheOccupancyRate` |
+| CP-S2-W-13 | HU-34, alterno | Consultar el tablero sin habitaciones; ocupación cero | **Aprobado:** `dashboardUsesZeroOccupancyWhenThereAreNoRooms` |
+| CP-19 | HU-18 / CA-02 / #59 | Intentar retirar del servicio una habitación con reserva activa y luego consultar la reserva | **Aprobado localmente:** ver QA-E01 a QA-E03 |
 
-Details, cancellation, and role methods are in `Sprint2IntegrationTest`.
+Ubicación de las pruebas: los métodos de detalle, cancelación y roles están en `Sprint2IntegrationTest`; los de tareas y tablero, en `StaffSprint2IntegrationTest`.
 
-Task and dashboard methods are in `StaffSprint2IntegrationTest`.
+### 7.1. Antecedente del Bug #59
 
-Complete steps and assertions remain in the test source. This table summarizes automated results, not new independent manual executions.
+En el Sprint 1, el caso CP-19 detectó una inconsistencia: un administrador podía marcar una habitación como no disponible mientras la reserva del huésped seguía confirmada. El resultado fallido original se conserva en la página del Sprint 1.
 
-### 7.1. Bug #59 Background
+La versión base de este Sprint ya incluía la corrección. En el Sprint 2 la verificamos y agregamos 64 escenarios locales de regresión.
 
-During Sprint 1, CP-19 identified an inconsistency: an administrator could mark a room as unavailable while the guest's reservation remained confirmed.
+**HU-18 / CA-02:** dada una habitación con una reserva activa, el intento de dejarla no disponible debe evitar un estado inconsistente o manejar claramente la reserva afectada. La solución implementada rechaza el cambio de la habitación.
 
-The original failed result is preserved in Sprint 1.
+### 7.2. Evidencia actual de CP-19
 
-The evaluated base version already contained the fix. This review verified that fix and added 64 local regression scenarios.
+#### QA-E01 – Intento de mantenimiento rechazado
+**Precondiciones:** habitación QA59 disponible con una reserva confirmada del 20 al 22 de octubre de 2026.
+**Acción:** el administrador intenta pasar la habitación a Mantenimiento.
+**Resultado:** HTTP 409; QA59 sigue Disponible.
 
-**HU-18 / CA-02:** given a room with an active reservation, an attempt to make the room unavailable must prevent an inconsistent state or clearly handle the affected reservation.
+<p align="center"><img src="https://github.com/user-attachments/assets/f509f9d2-688e-4072-9dab-964eb62aeb7f" alt="QA-E01 - CP-19 - Mantenimiento rechazado" width="900"></p>
 
-The implemented alternative is to reject the conflicting room change.
+#### QA-E02 – Intento de fuera de servicio rechazado
+**Acción:** el administrador intenta pasar la misma habitación a Fuera de servicio.
+**Resultado:** HTTP 409; se conserva el estado anterior. El mismo estado final visible en ambas capturas corresponde a dos intentos rechazados distintos.
 
-### 7.2. Current CP-19 Evidence
+<p align="center"><img src="https://github.com/user-attachments/assets/21618172-f9a2-4fef-9bc3-9b1c6cb2725c" alt="QA-E02 - CP-19 - Fuera de servicio rechazado" width="900"></p>
 
-#### QA-E01 - Maintenance Attempt Rejected
+#### QA-E03 – Reserva del huésped conservada
+**Acción:** tras los dos intentos rechazados, el huésped abre Mis reservas.
+**Resultado:** la reserva sigue confirmada y es coherente con una habitación que no salió del servicio.
 
-**Preconditions:** room QA59 is available and has a confirmed reservation for October 20–22, 2026.
+<p align="center"><img src="https://github.com/user-attachments/assets/4b0d7c17-939a-46f5-9bdb-d854e6e5008e" alt="QA-E03 - CP-19 - Reserva conservada" width="900"></p>
 
-**Action:** the administrator attempts to change the room to Maintenance.
-
-**Actual result:** HTTP 409; QA59 remains Available.
-
-<p align="center"><img src="https://github.com/user-attachments/assets/f509f9d2-688e-4072-9dab-964eb62aeb7f" alt="QA-E01 - CP-19 - Maintenance rejected" width="900"></p>
-
-#### QA-E02 - Out of Service Attempt Rejected
-
-**Action:** the administrator attempts to change the same room to Out of Service.
-
-**Actual result:** HTTP 409; the previous status is preserved.
-
-The same visible final status in both screenshots represents two different rejected attempts.
-
-<p align="center"><img src="https://github.com/user-attachments/assets/21618172-f9a2-4fef-9bc3-9b1c6cb2725c" alt="QA-E02 - CP-19 - Out of Service rejected" width="900"></p>
-
-#### QA-E03 - Guest Reservation Preserved
-
-**Action:** after both rejected attempts, the guest opens My Reservations.
-
-**Actual result:** the reservation remains confirmed and consistent with a room that was not removed from service.
-
-Local test data: QA59, October 20–22, 2026.
-
-<p align="center"><img src="https://github.com/user-attachments/assets/4b0d7c17-939a-46f5-9bdb-d854e6e5008e" alt="QA-E03 - CP-19 - Guest reservation preserved" width="900"></p>
-
-The actual Spanish interface message was:
+Mensaje mostrado por la interfaz:
 
 > La habitación tiene reservas activas. Reubica o cancela las reservas antes de retirarla del servicio.
 
-English translation:
+### 7.3. Resumen de ejecución de CP-19
 
-> The room has active reservations. Relocate or cancel the reservations before removing it from service.
-
-### 7.3. CP-19 Execution Summary
-
-| Verification | HTTP Response | Final Room Status | Final Reservation Status | Result |
+| Verificación | Respuesta HTTP | Estado final de la habitación | Estado final de la reserva | Resultado |
 |---|---|---|---|---|
-| Attempt MAINTENANCE | 409 | AVAILABLE | CONFIRMED | **Passed** |
-| Attempt OUT_OF_SERVICE | 409 | AVAILABLE | CONFIRMED | **Passed** |
-| View My Reservations | Successful query | AVAILABLE, verified through API | CONFIRMED | **Passed** |
+| Intento de MAINTENANCE | 409 | AVAILABLE | CONFIRMED | **Aprobado** |
+| Intento de OUT_OF_SERVICE | 409 | AVAILABLE | CONFIRMED | **Aprobado** |
+| Consulta de Mis reservas | Consulta exitosa | AVAILABLE (verificado por API) | CONFIRMED | **Aprobado** |
 
-Test data was prepared through the API in an isolated local database. The interface workflow was executed using Playwright.
-
-The reservation correctly remains confirmed because the conflicting change to the room was rejected.
+Los datos de prueba se prepararon por API en una base de datos local aislada, y el flujo de interfaz se ejecutó con Playwright.
 
 ---
 
-## 8. Automated Software Testing
+## 8. Pruebas automáticas de software
 
-### 8.1. Strategy: Master Document Table
+### 8.1. Estrategia
 
-| Functionality | Test Type | Justification |
+| Funcionalidad | Tipo de prueba | Justificación |
 |---|---|---|
-| HU-06: details and availability | Parameterized integration | Checks API, room data, calculations, and operational states |
-| HU-11: cancellation and deadline | Integration and unit | Checks persistence/refund and temporal boundaries using a fixed clock |
-| HU-24: roles and sessions | Integration | Checks actual server permissions and session revocation |
-| HU-25 to HU-28: task workflow | Integration | Checks assignment, ownership, and transitions over persisted data |
-| HU-34: occupancy | Integration | Compares states and calculation, including empty inventory |
-| HU-18 / #59 | Integration, parameterization, and concurrency | Checks both endpoints, statuses, periods, isolation, and simultaneous conflicts |
-| CP-19 interface workflow | Playwright E2E | Checks the visible message and subsequent guest query |
+| HU-06: detalle y disponibilidad | Integración parametrizada | Verifica API, datos de la habitación, cálculos y estados operativos |
+| HU-11: cancelación y plazo | Integración y unitarias | Verifica persistencia y reembolso, y los límites de tiempo con un reloj fijo |
+| HU-24: roles y sesiones | Integración | Verifica permisos reales del servidor y revocación de sesiones |
+| HU-25 a HU-28: flujo de tareas | Integración | Verifica asignación, propiedad y transiciones sobre datos persistidos |
+| HU-34: ocupación | Integración | Compara estados y cálculo, incluido el inventario vacío |
+| HU-18 / #59 | Integración, parametrización y concurrencia | Verifica ambos endpoints, estados, periodos, aislamiento y conflictos simultáneos |
+| Flujo de interfaz de CP-19 | E2E con Playwright | Verifica el mensaje visible y la consulta posterior del huésped |
 
-Observed authorization uses server validations, including `requireUser` calls.
+La autorización se valida en el servidor mediante llamadas a `requireUser`. No se usan pruebas de rendimiento en este Sprint.
 
-It is not attributed to `@PreAuthorize` without code evidence.
+### 8.2. Camino feliz y flujo alterno por funcionalidad
 
-No performance tests or sub-500 ms latency are presented as executed.
+HU-06, HU-11, HU-24, HU-25 y HU-34 tienen métodos separados para el camino feliz y para el flujo alterno.
 
-### 8.2. Happy Path and Alternative Flow per Functionality
+HU-26, HU-27 y HU-28 verifican ambos tipos de escenario dentro de un único método por historia. **Pendiente:** separarlos en pruebas independientes (una de camino feliz y otra de flujo alterno por historia), ejecutarlos y documentarlos.
 
-HU-06, HU-11, HU-24, HU-25, and HU-34 have separate methods covering successful and alternative flows.
+### 8.3. Resultados de la ejecución local
 
-HU-26, HU-27, and HU-28 check both scenario types within a single method per functionality.
-
-To strictly demonstrate the master document's minimum of **two automated tests per functionality**, these scenarios still need to be separated into independent tests, executed, and documented.
-
-The total number of assertions or invocations does not replace this per-functionality requirement.
-
-### 8.3. Recorded Local Results
-
-| Suite | Invocations | Failures | Errors | Skipped |
+| Suite | Invocaciones | Fallos | Errores | Omitidas |
 |---|---:|---:|---:|---:|
 | Sprint1IntegrationTest | 37 | 0 | 0 | 0 |
 | Sprint2IntegrationTest | 33 | 0 | 0 | 0 |
 | StaffSprint2IntegrationTest | 7 | 0 | 0 | 0 |
 | CancellationPolicyTest | 4 | 0 | 0 | 0 |
 | HotelStoriesIntegrationTest | 2 | 0 | 0 | 0 |
-| Bug59RegressionTest, local extension | 64 | 0 | 0 | 0 |
-| **Executed local total** | **147** | **0** | **0** | **0** |
+| Bug59RegressionTest (extensión local) | 64 | 0 | 0 | 0 |
+| **Total local** | **147** | **0** | **0** | **0** |
 
-The 147 invocations include:
+Las 147 invocaciones son **83** de las suites que ya están en `main` más **64** escenarios nuevos del Bug #59 que aún solo existen en local. No son pruebas manuales ni una ejecución de CI con la extensión integrada.
 
-- **83 invocations** from suites in the remote base.
-- **64 newly prepared local scenarios** for Bug #59.
+### 8.4. Cobertura de regresión del Bug #59
 
-They are not 147 manual tests or a CI run with the extension already integrated.
-
-The local extension is not yet part of the remote base commit.
-
-### 8.4. Bug #59 Regression Coverage
-
-| Group | Scenarios | Result |
+| Grupo | Escenarios | Resultado |
 |---|---:|---|
-| Active reservations: two endpoints, two targets, two reservation statuses, and three periods | 24 | **24 passed** |
-| Non-conflicting conditions: two endpoints, two targets, and seven conditions | 28 | **28 passed** |
-| Active reservation belonging to another room | 4 | **4 passed** |
-| One active reservation among inactive reservations | 4 | **4 passed** |
-| Concurrent reservation creation and room status change | 4 | **4 passed** |
-| **Total** | **64** | **64 passed** |
+| Reservas activas: 2 endpoints, 2 estados destino, 2 estados de reserva y 3 periodos | 24 | 24 aprobados |
+| Condiciones sin conflicto: 2 endpoints, 2 estados destino y 7 condiciones | 28 | 28 aprobados |
+| Reserva activa de otra habitación | 4 | 4 aprobados |
+| Una reserva activa entre reservas inactivas | 4 | 4 aprobados |
+| Creación de reserva concurrente con cambio de estado | 4 | 4 aprobados |
+| **Total** | **64** | **64 aprobados** |
 
-The seven non-conflicting conditions are:
+Las siete condiciones sin conflicto son:
 
-1. No reservation.
-2. Cancelled future reservation.
-3. Completed future reservation.
-4. Confirmed past reservation.
-5. Confirmed reservation with check-out today.
-6. Checked-in reservation with past dates.
-7. Checked-in reservation with check-out today.
+1. Sin reservas.
+2. Reserva futura cancelada.
+3. Reserva futura completada.
+4. Reserva confirmada en el pasado.
+5. Reserva confirmada con check-out hoy.
+6. Reserva en check-in con fechas pasadas.
+7. Reserva en check-in con check-out hoy.
 
-The tests use a fixed June 10, 2030 clock. This synthetic date is not the actual execution date.
+Las pruebas usan un reloj fijo (10 de junio de 2030); esa fecha es sintética. Un check-out en la fecha actual no bloquea el cambio, porque la regla compara `check-out > hoy`.
 
-Check-out on the current date does not block the change under the implemented rule, which compares `check-out > today`.
+### 8.5. Evidencia de ejecución y límites
 
-### 8.5. Execution Evidence and Limits
+Los archivos XML de Surefire, los logs de Maven y los logs del frontend forman el paquete de evidencia.
 
-Surefire XML files, Maven logs, and frontend logs were retained in the evidence package.
-
-| Evidence | Content |
+| Evidencia | Contenido |
 |---|---|
-| QA-E01 | Rejected Maintenance attempt |
-| QA-E02 | Rejected Out of Service attempt |
-| QA-E03 | Guest reservation after both rejected attempts |
-| CP19-navegador.json | HTTP responses and final room/reservation statuses |
-| TEST-co.lindomar.Bug59RegressionTest.xml | Results of the 64 new scenarios |
-| Other TEST-*.xml files | Results of the 83 existing test invocations |
-| backend-verify.log | Maven execution, tests, Spotless, and Checkstyle |
-| frontend-lint.log | ESLint and Prettier checks |
-| frontend-build.log | Frontend build |
+| QA-E01 / QA-E02 / QA-E03 | Capturas de CP-19 |
+| CP19-navegador.json | Respuestas HTTP y estados finales de habitación y reserva |
+| TEST-co.lindomar.Bug59RegressionTest.xml | Resultados de los 64 escenarios nuevos |
+| Otros TEST-*.xml | Resultados de las 83 invocaciones existentes |
+| backend-verify.log | Ejecución de Maven, pruebas, Spotless y Checkstyle |
+| frontend-lint.log | ESLint y Prettier |
+| frontend-build.log | Build del frontend |
 
-Recorded local checks passed:
+Verificaciones locales aprobadas: `mvn verify`, Spotless, Checkstyle, `npm run lint` y `npm run build`.
 
-- `mvn verify`.
-- Spotless.
-- Checkstyle.
-- `npm run lint`.
-- `npm run build`.
+**Límites conocidos:**
 
-H2 in PostgreSQL mode is not an actual PostgreSQL execution.
+- H2 en modo PostgreSQL no equivale a ejecutar sobre PostgreSQL real.
+- Aún no se mide el porcentaje de cobertura.
+- Los cuatro escenarios concurrentes no son una prueba de estrés.
 
-No coverage percentage was measured. The four concurrent scenarios are not a stress test.
+### 8.6. CI, calidad y extras
 
-### 8.6. CI, Quality Checks, and Extras
+El [workflow versionado](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/blob/f88be968e19c117b477337edee507d394b94fc8f/.github/workflows/ci.yml) ejecuta backend, frontend y build de imágenes Docker en los PRs hacia `main`. En la [ejecución revisada](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/actions/runs/38580167558) los tres jobs terminaron exitosamente.
 
-The [versioned workflow](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/blob/f88be968e19c117b477337edee507d394b94fc8f/.github/workflows/ci.yml) runs backend, frontend, and Docker image builds on PRs to `main`.
-
-In the [reviewed PR execution](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/actions/runs/38580167558), all three jobs succeeded.
-
-This result alone does not establish code coverage or branch protection.
-
-| Extra / Check | Verified Status |
+| Extra | Estado |
 |---|---|
-| Static analysis | Configured; recorded local execution passed |
-| PR tests | Configured for PRs targeting main |
-| Prevent merging when tests fail | **Verification pending:** the protection query did not return verifiable configuration; also review rulesets and permissions |
-| JaCoCo | **Pending:** an artifact upload step exists, but pom.xml does not configure the plugin and the workflow ignores a missing report |
-| Coverage | **Not measured in this execution:** no verified percentage or threshold available |
+| Análisis estático | Configurado; ejecución local aprobada |
+| Pruebas en cada PR | Configuradas para PRs hacia `main` |
+| Bloqueo de merge si fallan las pruebas | **Pendiente de verificar:** revisar branch protection / rulesets y permisos |
+| JaCoCo | **Pendiente:** el workflow sube un artefacto, pero `pom.xml` no configura el plugin |
+| Cobertura | **Pendiente:** sin porcentaje ni umbral definidos |
 
-### 8.7. Reproduction Commands
+### 8.7. Cómo reproducir las pruebas
 
-From `backend`, with Java 21 and Maven:
+Desde `backend`, con Java 21 y Maven:
 
     mvn --batch-mode --no-transfer-progress verify
 
-To execute the local Bug #59 suite after adding `Bug59RegressionTest.java` to `backend/src/test/java/co/lindomar/`:
+Para ejecutar la suite local del Bug #59 (después de agregar `Bug59RegressionTest.java` en `backend/src/test/java/co/lindomar/`):
 
     mvn --batch-mode --no-transfer-progress -Dtest=Bug59RegressionTest test
 
-From `frontend`:
+Desde `frontend`:
 
     npm ci
     npm run lint
@@ -471,287 +383,231 @@ From `frontend`:
 
 ---
 
-## 9. Usability Testing Protocol
+## 9. Protocolo de pruebas de usabilidad
 
-**Status: planning proposal for team validation.**
+En este Sprint planeamos las pruebas; se ejecutarán en el Sprint 3. Aún no hay participantes reclutados ni resultados.
 
-Only planning is required in Sprint 2. Execution is planned for Sprint 3.
+### 9.1. Objetivo
 
-No recruited participants or usability results are evidenced in this review.
+Evaluar si huéspedes, empleados y administradores:
 
-### 9.1. Objective
+- Entienden la navegación.
+- Completan sus tareas principales.
+- Interpretan los estados de reservas, habitaciones y tareas.
+- Entienden los mensajes de validación y de conflicto.
 
-Evaluate whether guests, employees, and administrators:
+### 9.2. Formato y participantes
 
-- Understand navigation.
-- Complete their main tasks.
-- Interpret reservation, room, and task statuses.
-- Understand validation and conflict messages.
+**Formato:** sesiones moderadas, presenciales o remotas, con la misma versión de la aplicación y datos de prueba equivalentes. **Duración:** 20 a 30 minutos por sesión.
 
-### 9.2. Format and Participants
-
-**Proposed format:** moderated in-person or remote sessions, using the same application version and equivalent test data.
-
-**Proposed sample:**
-
-| Profile | Proposed Participants |
+| Perfil | Participantes |
 |---|---:|
-| Guests | 5 |
-| Employees | 5 |
-| Administrators | 5 |
+| Huéspedes | 5 |
+| Empleados | 5 |
+| Administradores | 5 |
 | **Total** | **15** |
 
-Participants should have experience representative of their role.
+Los participantes deben tener experiencia representativa de su rol. La muestra es exploratoria, no estadísticamente representativa.
 
-This is an exploratory sample, not a statistically representative one.
+**Por definir:** reclutamiento, fechas de sesión, moderador, observador, lugar o plataforma, y condiciones de grabación.
 
-**To be confirmed:**
+### 9.3. Tareas, hipótesis, preguntas y criterios
 
-- Recruitment.
-- Session dates.
-- Moderator.
-- Observer.
-- Location or remote meeting platform.
-- Recording arrangements.
+Los umbrales son metas que nos proponemos para el Sprint 3.
 
-**Proposed duration:** 20 to 30 minutes per session.
-
-### 9.3. Hypotheses, Tasks, Questions, and Measurable Criteria
-
-The following thresholds are proposed targets, not results or approved requirements.
-
-Hypotheses are based on the interface and risks in the observed workflow.
-
-| ID / Profile | Hypothesis | Participant Task | Research Question | Proposed Criterion |
+| ID / Perfil | Hipótesis | Tarea del participante | Pregunta de investigación | Criterio de evaluación |
 |---|---|---|---|---|
-| U01 / guest | Details before booking help users decide and complete a reservation | Find a room for the given dates and needs, review what it offers, and book it | Are features, availability, and total understood before confirmation? | At least 90% unassisted success; task time up to 3 minutes |
-| U02 / guest | A visible policy helps users understand whether cancellation is allowed | Your plans changed: review your next reservation and determine whether you can cancel it; do so if permitted | Are the deadline and final status understood? | At least 4 of 5 complete correctly and explain the result; up to 2 minutes |
-| U03 / employee | An own-task list makes work easier to find and update | Find the activity you must perform, report that you started it, and record its completion | Are pending, in-progress, and completed states distinguished? | At least 4 of 5 complete the sequence without help; locate the task within 3 navigation clicks, excluding login |
-| U04 / administrator | The task form supports assigning responsibilities without confusion | Assign an inspection to an employee for a specified date | Are the assignee, deadline, and assignment outcome understood? | At least 4 of 5 save a task with correct data; up to 3 minutes |
-| U05 / administrator | Indicators distinguish occupancy from operational blocks | Describe how many rooms are occupied and which cannot be offered | Are occupied, reserved, and out-of-service states distinguished? | At least 4 of 5 interpret statuses correctly; up to 1 minute |
-| U06 / administrator | The #59 message explains a block without prompting an incorrect action | You need to remove a room from service, but it has an active reservation: attempt the change and explain what happened | Is the reason for rejection and what needs reviewing understood? | At least 4 of 5 explain the conflict; no inconsistent change |
+| U01 / huésped | El detalle previo ayuda a decidir y completar una reserva | Encuentra una habitación para las fechas y necesidades dadas, revisa lo que ofrece y resérvala | ¿Se entienden características, disponibilidad y total antes de confirmar? | 5 de 5 completan sin ayuda; hasta 3 minutos |
+| U02 / huésped | Una política visible ayuda a entender si se puede cancelar | Tus planes cambiaron: revisa tu próxima reserva y determina si puedes cancelarla; hazlo si es posible | ¿Se entienden el plazo y el estado final? | Al menos 4 de 5 completan y explican el resultado; hasta 2 minutos |
+| U03 / empleado | Una lista de tareas propias facilita encontrarlas y actualizarlas | Encuentra la actividad que debes realizar, reporta que la iniciaste y registra su finalización | ¿Se distinguen los estados pendiente, en progreso y finalizada? | Al menos 4 de 5 completan sin ayuda; encuentran la tarea en máximo 3 clics (sin contar el inicio de sesión) |
+| U04 / administrador | El formulario de tareas permite asignar responsabilidades sin confusión | Asigna una inspección a un empleado para una fecha dada | ¿Se entienden responsable, fecha límite y resultado de la asignación? | Al menos 4 de 5 guardan la tarea con datos correctos; hasta 3 minutos |
+| U05 / administrador | Los indicadores distinguen ocupación de bloqueos operativos | Describe cuántas habitaciones están ocupadas y cuáles no se pueden ofrecer | ¿Se distinguen los estados ocupada, reservada y fuera de servicio? | Al menos 4 de 5 interpretan correctamente; hasta 1 minuto |
+| U06 / administrador | El mensaje del #59 explica el bloqueo sin inducir una acción incorrecta | Necesitas retirar del servicio una habitación con reserva activa: intenta el cambio y explica qué pasó | ¿Se entienden el motivo del rechazo y qué debe revisarse? | Al menos 4 de 5 explican el conflicto; ningún cambio inconsistente |
 
-With five guests, reaching at least 90% on U01 requires **five successes out of five**.
+Con cinco huéspedes, un 90 % en U01 exige 5 éxitos de 5; 4 de 5 no se redondea a 90 %. Cuando sea posible, el orden de las tareas dentro de cada perfil se alternará para reducir el efecto de aprendizaje.
 
-Four out of five must not be rounded to 90%.
+### 9.4. Guion de la sesión
 
-Tasks within a profile will be counterbalanced where feasible to reduce learning effects.
+1. Explicar el propósito: se evalúa el sistema, no a la persona.
+2. Obtener autorización informada para participar y, por separado, para grabar.
+3. Usar cuentas y datos sintéticos.
+4. Preguntar por la experiencia previa con reservas o con las tareas del rol.
+5. Leer cada escenario sin nombrar botones ni guiar la solución.
+6. Iniciar el cronómetro.
+7. Registrar acciones, errores y dudas.
+8. Anotar cualquier ayuda y clasificar el resultado como asistido.
+9. Tras cada tarea preguntar:
+   - «¿Qué esperaba que pasara?»
+   - «¿Qué le generó duda?»
+   - «¿Cómo interpreta este resultado?»
+10. Recoger la facilidad percibida en escala de 1 a 5 y una sugerencia de mejora.
+11. Cerrar, agradecer y registrar observaciones sin datos personales innecesarios.
 
-### 9.4. Session Script
+La escala de facilidad de 1 a 5 es propia; no corresponde a la escala SUS.
 
-1. Explain the purpose: the system is being evaluated, not the person.
-2. Obtain informed authorization to participate and separate permission to record.
-3. Use synthetic accounts and data.
-4. Ask about prior experience with reservations or the role's tasks.
-5. Read each scenario without naming buttons or guiding the solution.
-6. Start timing.
-7. Record actions, errors, and doubts.
-8. Note any help and classify the outcome as assisted.
-9. After each task, ask:
-   - “What did you expect to happen?”
-   - “What made you uncertain?”
-   - “How would you interpret this result?”
-10. Collect perceived ease on a 1-to-5 scale and one improvement suggestion.
-11. Close, thank the participant, and record observations without unnecessary personal data.
+### 9.5. Métricas
 
-The 1-to-5 ease scale is not presented as the System Usability Scale (SUS).
+    Tasa de éxito sin ayuda = tareas completadas correctamente sin ayuda / intentos válidos × 100
 
-### 9.5. Metrics
+También se registrarán:
 
-**Unassisted success rate:**
+- Tiempo por tarea.
+- Clics de navegación definidos.
+- Errores.
+- Ayudas recibidas.
+- Comprensión de estados.
+- Facilidad percibida.
 
-    Correctly completed tasks without assistance / valid attempts × 100
+Cada intento se clasifica como *no completado*, *completado con ayuda* o *completado sin ayuda*. No se excluirán fallos para mejorar la tasa de éxito.
 
-Also record:
+### 9.6. Plantilla de recolección de datos
 
-- Time per task.
-- Defined navigation clicks.
-- Errors.
-- Assistance.
-- Status comprehension.
-- Perceived ease.
-
-Classify each attempt as:
-
-- Not completed.
-- Completed with help.
-- Completed without help.
-
-Failures must not be excluded to artificially improve the success rate.
-
-### 9.6. Data Collection Template
-
-| Anonymous Participant | Profile | Task | Outcome | Time | Clicks | Errors / Assistance | Comprehension | Ease 1–5 | Observations |
+| Participante (anónimo) | Perfil | Tarea | Resultado | Tiempo | Clics | Errores / Ayuda | Comprensión | Facilidad 1–5 | Observaciones |
 |---|---|---|---|---|---|---|---|---|---|
-| Execution pending | — | — | Not executed | — | — | — | — | — | Complete in Sprint 3 |
+| _Se completa en el Sprint 3_ | | | | | | | | | |
 
-### 9.7. Planned Analysis
+### 9.7. Análisis previsto
 
-1. Analyze results by profile and task.
-2. Compare results against the proposed criteria.
-3. Classify hypotheses as supported, unsupported, or inconclusive.
-4. Prioritize findings by impact and frequency.
-5. Propose changes linked to the observed findings.
-6. Record limitations of the sample and session conditions.
-
-Feature availability alone does not demonstrate usability.
+1. Analizar resultados por perfil y tarea.
+2. Compararlos con los criterios propuestos.
+3. Clasificar cada hipótesis como confirmada, no confirmada o no concluyente.
+4. Priorizar hallazgos por impacto y frecuencia.
+5. Proponer cambios ligados a lo observado.
+6. Registrar las limitaciones de la muestra y de las condiciones de las sesiones.
 
 ---
 
-## 10. Presentation and Defense
+## 10. Sustentación
 
-### 10.1. For the Client
+### 10.1. Para el cliente (Sprint Review)
 
-Proposed presentation sequence:
+1. Objetivo del Sprint.
+2. Problema operativo que se aborda.
+3. Demo del flujo del huésped.
+4. Demo del flujo del empleado.
+5. Demo del flujo del administrador.
+6. Avances y beneficios esperados.
+7. Trabajo pendiente y limitaciones (#70, #72 y validaciones abiertas).
+8. Retroalimentación del cliente y decisiones de aceptación.
 
-1. Approved Sprint goal.
-2. Operational problem addressed.
-3. Guest workflow demonstration.
-4. Employee workflow demonstration.
-5. Administrator workflow demonstration.
-6. Progress and expected benefits.
-7. Outstanding work and limitations.
-8. Client feedback and acceptance decisions.
+### 10.2. Para el profesor
 
-Disclose #70, #72, and pending validations.
-
-Acceptance must be supported by an actual record.
-
-### 10.2. For the Instructor
-
-| Required Area | Presentation Content |
+| Área | Contenido |
 |---|---|
-| Development | Demo of the eight stories and corrected #59 behavior |
-| Business case | Changes from V1, proposed benefits, assumptions, and pending validation |
-| Usability | Tasks, hypotheses, questions, metrics, and Sprint 3 execution plan |
-| Automated testing | Run the suite, show happy/alternative cases, results, and limits; distinguish main from the local extension |
+| Desarrollo | Demo de las ocho historias y del comportamiento corregido del #59 |
+| Caso de negocio | Cambios frente a la V1, beneficios propuestos, supuestos y validaciones pendientes |
+| Usabilidad | Tareas, hipótesis, preguntas, métricas y plan de ejecución del Sprint 3 |
+| Pruebas automáticas | Ejecución de la suite, casos felices y alternos, resultados y límites; distinguir lo que está en `main` de la extensión local |
 
-### 10.3. Presentation Evidence to Complete
+### 10.3. Registro de la sustentación
 
-| Item | Status |
+| Ítem | Estado |
 |---|---|
-| Presentation date | Pending |
-| Actual attendees | Pending |
-| Slide deck link | Pending |
-| Recording | Pending |
-| Client/instructor questions | Pending |
-| Agreements and follow-up actions | Pending |
-
-Attendance at the defense is mandatory under the master document.
+| Fecha | _por completar_ |
+| Asistentes | _por completar_ |
+| Enlace a las diapositivas | _por completar_ |
+| Grabación | _por completar_ |
+| Preguntas del cliente y del profesor | _por completar_ |
+| Acuerdos y acciones de seguimiento | _por completar_ |
 
 ---
 
-## 11. Final Delivery Checklist
+## 11. Deuda y pendientes del Sprint
 
-- [x] Wiki structure aligned with master document deliverables.
-- [x] Verified code, issues, configuration, and results distinguished from proposals.
-- [x] Visual evidence linked and historical CP-19 finding preserved.
-- [ ] Confirm goal, dates, and commitment through Planning minutes.
-- [ ] Review and approve the business case update using actual information.
-- [ ] Attach specific ceremony and presentation evidence.
-- [ ] Separate happy/alternative tests for HU-26, HU-27, and HU-28 and execute them.
-- [ ] Integrate the local QA extension if it will be delivered as Sprint code.
-- [ ] Complete or replan TT-03 and TT-05.
-- [ ] Verify coverage and required checks.
-- [ ] Publish technical evidence files with links accessible to the evaluator.
-- [ ] Confirm updated board, client acceptance, and formal Sprint closure.
+- [ ] Confirmar objetivo, fechas y compromiso con el acta de Planning.
+- [ ] Revisar y aprobar la actualización del caso de negocio con información real.
+- [ ] Adjuntar evidencias específicas de ceremonias y de la sustentación.
+- [ ] Separar en pruebas independientes el camino feliz y el alterno de HU-26, HU-27 y HU-28, y ejecutarlos.
+- [ ] Integrar la extensión QA local (Bug59RegressionTest) a `main`.
+- [ ] Completar o replanificar TT-03 (#70) y TT-05 (#72).
+- [ ] Configurar JaCoCo, medir cobertura y verificar los checks requeridos para merge.
+- [ ] Publicar los archivos de evidencia técnica con enlaces accesibles.
+- [ ] Actualizar el tablero, registrar la aceptación del cliente y cerrar formalmente el Sprint.
 
 ---
 
-## 12. Appendix: Bug #59 Regression Scenarios
+## 12. Anexo: escenarios de regresión del Bug #59
 
-The following scenarios belong to the local `Bug59RegressionTest` extension.
+Los escenarios pertenecen a la extensión local `Bug59RegressionTest`.
 
-### Conventions
+**Convenciones**
 
-- **M:** MAINTENANCE.
-- **FS:** OUT_OF_SERVICE.
-- **d±n:** days relative to June 10, 2030.
-- **409:** conflicting room status change rejected.
-- **200:** room status change accepted and persisted.
-- **200/409:** exactly one concurrent operation succeeds and the other is rejected.
+- **M:** MAINTENANCE. **FS:** OUT_OF_SERVICE.
+- **d±n:** días relativos al 10 de junio de 2030.
+- **409:** cambio de estado de la habitación rechazado por conflicto.
+- **200:** cambio aceptado y persistido.
+- **200/409:** exactamente una de las dos operaciones concurrentes tiene éxito y la otra se rechaza.
 
-For the 24 active-reservation cases, tests verify:
-
-1. HTTP 409.
-2. Unchanged persisted room data.
-3. Unchanged reservation status.
-4. Reservation visibility for its guest.
-
-For accepted changes, tests verify HTTP 200 and the persisted target status.
-
-Concurrent cases verify that booking and an incompatible operational status change cannot both succeed.
+En los 24 casos con reserva activa se verifica: HTTP 409, datos de la habitación sin cambios, estado de la reserva sin cambios y visibilidad de la reserva para su huésped. En los cambios aceptados se verifica HTTP 200 y el estado destino persistido. En los casos concurrentes se verifica que la reserva y el cambio de estado incompatible no puedan tener éxito a la vez.
 
 <details>
-<summary>View the 64 executed scenarios</summary>
+<summary>Ver los 64 escenarios ejecutados</summary>
 
-| Case | Method | Target | Reservation Status and Period / Condition | Expected and Verified HTTP | Result |
+| Caso | Método | Destino | Estado de la reserva y periodo / condición | HTTP esperado y verificado | Resultado |
 |---|---|---|---|---|---|
-| CP-S2-59-001 | PATCH | M | CONFIRMED; d+5 to d+7 | 409 | **Passed** |
-| CP-S2-59-002 | PATCH | M | CONFIRMED; d-1 to d+1 | 409 | **Passed** |
-| CP-S2-59-003 | PATCH | M | CONFIRMED; d+0 to d+2 | 409 | **Passed** |
-| CP-S2-59-004 | PATCH | M | CHECKED_IN; d+5 to d+7 | 409 | **Passed** |
-| CP-S2-59-005 | PATCH | M | CHECKED_IN; d-1 to d+1 | 409 | **Passed** |
-| CP-S2-59-006 | PATCH | M | CHECKED_IN; d+0 to d+2 | 409 | **Passed** |
-| CP-S2-59-007 | PATCH | FS | CONFIRMED; d+5 to d+7 | 409 | **Passed** |
-| CP-S2-59-008 | PATCH | FS | CONFIRMED; d-1 to d+1 | 409 | **Passed** |
-| CP-S2-59-009 | PATCH | FS | CONFIRMED; d+0 to d+2 | 409 | **Passed** |
-| CP-S2-59-010 | PATCH | FS | CHECKED_IN; d+5 to d+7 | 409 | **Passed** |
-| CP-S2-59-011 | PATCH | FS | CHECKED_IN; d-1 to d+1 | 409 | **Passed** |
-| CP-S2-59-012 | PATCH | FS | CHECKED_IN; d+0 to d+2 | 409 | **Passed** |
-| CP-S2-59-013 | PUT | M | CONFIRMED; d+5 to d+7 | 409 | **Passed** |
-| CP-S2-59-014 | PUT | M | CONFIRMED; d-1 to d+1 | 409 | **Passed** |
-| CP-S2-59-015 | PUT | M | CONFIRMED; d+0 to d+2 | 409 | **Passed** |
-| CP-S2-59-016 | PUT | M | CHECKED_IN; d+5 to d+7 | 409 | **Passed** |
-| CP-S2-59-017 | PUT | M | CHECKED_IN; d-1 to d+1 | 409 | **Passed** |
-| CP-S2-59-018 | PUT | M | CHECKED_IN; d+0 to d+2 | 409 | **Passed** |
-| CP-S2-59-019 | PUT | FS | CONFIRMED; d+5 to d+7 | 409 | **Passed** |
-| CP-S2-59-020 | PUT | FS | CONFIRMED; d-1 to d+1 | 409 | **Passed** |
-| CP-S2-59-021 | PUT | FS | CONFIRMED; d+0 to d+2 | 409 | **Passed** |
-| CP-S2-59-022 | PUT | FS | CHECKED_IN; d+5 to d+7 | 409 | **Passed** |
-| CP-S2-59-023 | PUT | FS | CHECKED_IN; d-1 to d+1 | 409 | **Passed** |
-| CP-S2-59-024 | PUT | FS | CHECKED_IN; d+0 to d+2 | 409 | **Passed** |
-| CP-S2-59-025 | PATCH | M | No reservation | 200 | **Passed** |
-| CP-S2-59-026 | PATCH | M | CANCELLED; d+5 to d+7 | 200 | **Passed** |
-| CP-S2-59-027 | PATCH | M | COMPLETED; d+5 to d+7 | 200 | **Passed** |
-| CP-S2-59-028 | PATCH | M | CONFIRMED; d-4 to d-2 | 200 | **Passed** |
-| CP-S2-59-029 | PATCH | M | CONFIRMED; d-2 to d+0 | 200 | **Passed** |
-| CP-S2-59-030 | PATCH | M | CHECKED_IN; d-4 to d-2 | 200 | **Passed** |
-| CP-S2-59-031 | PATCH | M | CHECKED_IN; d-2 to d+0 | 200 | **Passed** |
-| CP-S2-59-032 | PATCH | FS | No reservation | 200 | **Passed** |
-| CP-S2-59-033 | PATCH | FS | CANCELLED; d+5 to d+7 | 200 | **Passed** |
-| CP-S2-59-034 | PATCH | FS | COMPLETED; d+5 to d+7 | 200 | **Passed** |
-| CP-S2-59-035 | PATCH | FS | CONFIRMED; d-4 to d-2 | 200 | **Passed** |
-| CP-S2-59-036 | PATCH | FS | CONFIRMED; d-2 to d+0 | 200 | **Passed** |
-| CP-S2-59-037 | PATCH | FS | CHECKED_IN; d-4 to d-2 | 200 | **Passed** |
-| CP-S2-59-038 | PATCH | FS | CHECKED_IN; d-2 to d+0 | 200 | **Passed** |
-| CP-S2-59-039 | PUT | M | No reservation | 200 | **Passed** |
-| CP-S2-59-040 | PUT | M | CANCELLED; d+5 to d+7 | 200 | **Passed** |
-| CP-S2-59-041 | PUT | M | COMPLETED; d+5 to d+7 | 200 | **Passed** |
-| CP-S2-59-042 | PUT | M | CONFIRMED; d-4 to d-2 | 200 | **Passed** |
-| CP-S2-59-043 | PUT | M | CONFIRMED; d-2 to d+0 | 200 | **Passed** |
-| CP-S2-59-044 | PUT | M | CHECKED_IN; d-4 to d-2 | 200 | **Passed** |
-| CP-S2-59-045 | PUT | M | CHECKED_IN; d-2 to d+0 | 200 | **Passed** |
-| CP-S2-59-046 | PUT | FS | No reservation | 200 | **Passed** |
-| CP-S2-59-047 | PUT | FS | CANCELLED; d+5 to d+7 | 200 | **Passed** |
-| CP-S2-59-048 | PUT | FS | COMPLETED; d+5 to d+7 | 200 | **Passed** |
-| CP-S2-59-049 | PUT | FS | CONFIRMED; d-4 to d-2 | 200 | **Passed** |
-| CP-S2-59-050 | PUT | FS | CONFIRMED; d-2 to d+0 | 200 | **Passed** |
-| CP-S2-59-051 | PUT | FS | CHECKED_IN; d-4 to d-2 | 200 | **Passed** |
-| CP-S2-59-052 | PUT | FS | CHECKED_IN; d-2 to d+0 | 200 | **Passed** |
-| CP-S2-59-053 | PATCH | M | CONFIRMED reservation for another room; future | 200 | **Passed** |
-| CP-S2-59-054 | PATCH | FS | CONFIRMED reservation for another room; future | 200 | **Passed** |
-| CP-S2-59-055 | PUT | M | CONFIRMED reservation for another room; future | 200 | **Passed** |
-| CP-S2-59-056 | PUT | FS | CONFIRMED reservation for another room; future | 200 | **Passed** |
-| CP-S2-59-057 | PATCH | M | CANCELLED + COMPLETED + CONFIRMED; one active future reservation | 409 | **Passed** |
-| CP-S2-59-058 | PATCH | FS | CANCELLED + COMPLETED + CONFIRMED; one active future reservation | 409 | **Passed** |
-| CP-S2-59-059 | PUT | M | CANCELLED + COMPLETED + CONFIRMED; one active future reservation | 409 | **Passed** |
-| CP-S2-59-060 | PUT | FS | CANCELLED + COMPLETED + CONFIRMED; one active future reservation | 409 | **Passed** |
-| CP-S2-59-061 | PATCH | M | Concurrent creation of a future reservation | 200/409 | **Passed** |
-| CP-S2-59-062 | PATCH | FS | Concurrent creation of a future reservation | 200/409 | **Passed** |
-| CP-S2-59-063 | PUT | M | Concurrent creation of a future reservation | 200/409 | **Passed** |
-| CP-S2-59-064 | PUT | FS | Concurrent creation of a future reservation | 200/409 | **Passed** |
+| CP-S2-59-001 | PATCH | M | CONFIRMED; d+5 a d+7 | 409 | **Aprobado** |
+| CP-S2-59-002 | PATCH | M | CONFIRMED; d-1 a d+1 | 409 | **Aprobado** |
+| CP-S2-59-003 | PATCH | M | CONFIRMED; d+0 a d+2 | 409 | **Aprobado** |
+| CP-S2-59-004 | PATCH | M | CHECKED_IN; d+5 a d+7 | 409 | **Aprobado** |
+| CP-S2-59-005 | PATCH | M | CHECKED_IN; d-1 a d+1 | 409 | **Aprobado** |
+| CP-S2-59-006 | PATCH | M | CHECKED_IN; d+0 a d+2 | 409 | **Aprobado** |
+| CP-S2-59-007 | PATCH | FS | CONFIRMED; d+5 a d+7 | 409 | **Aprobado** |
+| CP-S2-59-008 | PATCH | FS | CONFIRMED; d-1 a d+1 | 409 | **Aprobado** |
+| CP-S2-59-009 | PATCH | FS | CONFIRMED; d+0 a d+2 | 409 | **Aprobado** |
+| CP-S2-59-010 | PATCH | FS | CHECKED_IN; d+5 a d+7 | 409 | **Aprobado** |
+| CP-S2-59-011 | PATCH | FS | CHECKED_IN; d-1 a d+1 | 409 | **Aprobado** |
+| CP-S2-59-012 | PATCH | FS | CHECKED_IN; d+0 a d+2 | 409 | **Aprobado** |
+| CP-S2-59-013 | PUT | M | CONFIRMED; d+5 a d+7 | 409 | **Aprobado** |
+| CP-S2-59-014 | PUT | M | CONFIRMED; d-1 a d+1 | 409 | **Aprobado** |
+| CP-S2-59-015 | PUT | M | CONFIRMED; d+0 a d+2 | 409 | **Aprobado** |
+| CP-S2-59-016 | PUT | M | CHECKED_IN; d+5 a d+7 | 409 | **Aprobado** |
+| CP-S2-59-017 | PUT | M | CHECKED_IN; d-1 a d+1 | 409 | **Aprobado** |
+| CP-S2-59-018 | PUT | M | CHECKED_IN; d+0 a d+2 | 409 | **Aprobado** |
+| CP-S2-59-019 | PUT | FS | CONFIRMED; d+5 a d+7 | 409 | **Aprobado** |
+| CP-S2-59-020 | PUT | FS | CONFIRMED; d-1 a d+1 | 409 | **Aprobado** |
+| CP-S2-59-021 | PUT | FS | CONFIRMED; d+0 a d+2 | 409 | **Aprobado** |
+| CP-S2-59-022 | PUT | FS | CHECKED_IN; d+5 a d+7 | 409 | **Aprobado** |
+| CP-S2-59-023 | PUT | FS | CHECKED_IN; d-1 a d+1 | 409 | **Aprobado** |
+| CP-S2-59-024 | PUT | FS | CHECKED_IN; d+0 a d+2 | 409 | **Aprobado** |
+| CP-S2-59-025 | PATCH | M | Sin reservas | 200 | **Aprobado** |
+| CP-S2-59-026 | PATCH | M | CANCELLED; d+5 a d+7 | 200 | **Aprobado** |
+| CP-S2-59-027 | PATCH | M | COMPLETED; d+5 a d+7 | 200 | **Aprobado** |
+| CP-S2-59-028 | PATCH | M | CONFIRMED; d-4 a d-2 | 200 | **Aprobado** |
+| CP-S2-59-029 | PATCH | M | CONFIRMED; d-2 a d+0 | 200 | **Aprobado** |
+| CP-S2-59-030 | PATCH | M | CHECKED_IN; d-4 a d-2 | 200 | **Aprobado** |
+| CP-S2-59-031 | PATCH | M | CHECKED_IN; d-2 a d+0 | 200 | **Aprobado** |
+| CP-S2-59-032 | PATCH | FS | Sin reservas | 200 | **Aprobado** |
+| CP-S2-59-033 | PATCH | FS | CANCELLED; d+5 a d+7 | 200 | **Aprobado** |
+| CP-S2-59-034 | PATCH | FS | COMPLETED; d+5 a d+7 | 200 | **Aprobado** |
+| CP-S2-59-035 | PATCH | FS | CONFIRMED; d-4 a d-2 | 200 | **Aprobado** |
+| CP-S2-59-036 | PATCH | FS | CONFIRMED; d-2 a d+0 | 200 | **Aprobado** |
+| CP-S2-59-037 | PATCH | FS | CHECKED_IN; d-4 a d-2 | 200 | **Aprobado** |
+| CP-S2-59-038 | PATCH | FS | CHECKED_IN; d-2 a d+0 | 200 | **Aprobado** |
+| CP-S2-59-039 | PUT | M | Sin reservas | 200 | **Aprobado** |
+| CP-S2-59-040 | PUT | M | CANCELLED; d+5 a d+7 | 200 | **Aprobado** |
+| CP-S2-59-041 | PUT | M | COMPLETED; d+5 a d+7 | 200 | **Aprobado** |
+| CP-S2-59-042 | PUT | M | CONFIRMED; d-4 a d-2 | 200 | **Aprobado** |
+| CP-S2-59-043 | PUT | M | CONFIRMED; d-2 a d+0 | 200 | **Aprobado** |
+| CP-S2-59-044 | PUT | M | CHECKED_IN; d-4 a d-2 | 200 | **Aprobado** |
+| CP-S2-59-045 | PUT | M | CHECKED_IN; d-2 a d+0 | 200 | **Aprobado** |
+| CP-S2-59-046 | PUT | FS | Sin reservas | 200 | **Aprobado** |
+| CP-S2-59-047 | PUT | FS | CANCELLED; d+5 a d+7 | 200 | **Aprobado** |
+| CP-S2-59-048 | PUT | FS | COMPLETED; d+5 a d+7 | 200 | **Aprobado** |
+| CP-S2-59-049 | PUT | FS | CONFIRMED; d-4 a d-2 | 200 | **Aprobado** |
+| CP-S2-59-050 | PUT | FS | CONFIRMED; d-2 a d+0 | 200 | **Aprobado** |
+| CP-S2-59-051 | PUT | FS | CHECKED_IN; d-4 a d-2 | 200 | **Aprobado** |
+| CP-S2-59-052 | PUT | FS | CHECKED_IN; d-2 a d+0 | 200 | **Aprobado** |
+| CP-S2-59-053 | PATCH | M | Reserva CONFIRMED de otra habitación; futura | 200 | **Aprobado** |
+| CP-S2-59-054 | PATCH | FS | Reserva CONFIRMED de otra habitación; futura | 200 | **Aprobado** |
+| CP-S2-59-055 | PUT | M | Reserva CONFIRMED de otra habitación; futura | 200 | **Aprobado** |
+| CP-S2-59-056 | PUT | FS | Reserva CONFIRMED de otra habitación; futura | 200 | **Aprobado** |
+| CP-S2-59-057 | PATCH | M | CANCELLED + COMPLETED + CONFIRMED; una sola reserva activa futura | 409 | **Aprobado** |
+| CP-S2-59-058 | PATCH | FS | CANCELLED + COMPLETED + CONFIRMED; una sola reserva activa futura | 409 | **Aprobado** |
+| CP-S2-59-059 | PUT | M | CANCELLED + COMPLETED + CONFIRMED; una sola reserva activa futura | 409 | **Aprobado** |
+| CP-S2-59-060 | PUT | FS | CANCELLED + COMPLETED + CONFIRMED; una sola reserva activa futura | 409 | **Aprobado** |
+| CP-S2-59-061 | PATCH | M | Creación concurrente de una reserva futura | 200/409 | **Aprobado** |
+| CP-S2-59-062 | PATCH | FS | Creación concurrente de una reserva futura | 200/409 | **Aprobado** |
+| CP-S2-59-063 | PUT | M | Creación concurrente de una reserva futura | 200/409 | **Aprobado** |
+| CP-S2-59-064 | PUT | FS | Creación concurrente de una reserva futura | 200/409 | **Aprobado** |
 
 </details>
-
----
