@@ -1,22 +1,5 @@
 # Sprint 2 - MVP 
 
-## Contents
-
-1. Goal and deliverables.
-2. MVP V2 development.
-3. Updates to previous documents.
-4. Backlog and Sprint closure.
-5. Ceremonies and evidence.
-6. Second version of the business case.
-7. Test cases designed and executed.
-8. Automated software testing.
-9. Usability testing protocol.
-10. Presentation and defense.
-11. Final delivery checklist.
-12. Appendix: Bug #59 regression scenarios.
-
----
-
 ## 1. Goal and Deliverables
 
 **Proposed goal for team consolidation:** improve Hotel Lindomar's reservation management, permissions, and staff operations, with rules verified through automated tests and a usability protocol prepared for Sprint 3.
