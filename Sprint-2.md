@@ -380,8 +380,6 @@ No performance tests or sub-500 ms response-time results are claimed.
 
 The staff suite now contains **13 independent test methods**.
 
-The following table identifies actual methods included in the successful October 15 execution.
-
 | Functionality | Happy-Path Test | Independent Alternative-Flow Test | Suite |
 |---|---|---|---|
 | HU-06 | `roomDetailsContainCurrentInformationAndPeriodPrice` | `missingRoomAndInvalidDatesHaveExplicitErrors` | Sprint2IntegrationTest |
