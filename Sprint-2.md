@@ -788,33 +788,6 @@ Alyson Henao coordinates presentation arrangements and retains actual attendance
 
 This page does not claim that the presentation or defense has already taken place.
 
----
-
-## 11. Final Delivery Checklist
-
-- [x] Organize the Wiki around the Sprint 2 master document.
-- [x] Document the eight Sprint functionalities and Bug #59.
-- [x] Preserve the historical CP-19 finding.
-- [x] Include visual evidence with embedded image links.
-- [x] Separate happy-path and alternative-flow methods for all eight functionalities.
-- [x] Execute the complete backend suite after the changes.
-- [x] Record 153 passed invocations with zero failures, errors, or skipped tests.
-- [x] Configure `jacoco-maven-plugin`.
-- [x] Generate JaCoCo HTML, XML, and CSV reports.
-- [x] Record actual line coverage: 77.52%.
-- [x] Record actual instruction coverage: 80.44%.
-- [x] Assign usability roles to named team members.
-- [x] Define Google Meet as the usability platform.
-- [x] Define tentative Sprint 3 dates and owners.
-- [x] Define hypotheses, tasks, metrics, and the analysis plan.
-- [ ] Integrate the local code and test changes into the shared repository.
-- [ ] Resolve or replan TT-03 and TT-05.
-- [ ] Verify required-check enforcement.
-- [ ] Review and approve the business case using actual client information.
-- [ ] Execute the Sprint 3 usability sessions.
-- [ ] Publish the technical evidence files with evaluator-accessible links.
-- [ ] Attach actual presentation and acceptance evidence.
-- [ ] Record formal Sprint closure.
 
 ### Project References
 
@@ -824,7 +797,6 @@ This page does not claim that the presentation or defense has already taken plac
 - [Base Sprint2IntegrationTest](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/blob/f88be968e19c117b477337edee507d394b94fc8f/backend/src/test/java/co/lindomar/Sprint2IntegrationTest.java).
 - [Base StaffSprint2IntegrationTest, before the local separation update](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/blob/f88be968e19c117b477337edee507d394b94fc8f/backend/src/test/java/co/lindomar/StaffSprint2IntegrationTest.java).
 - [Bug #59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59).
-- [Team task-allocation chat](https://gemini.google.com/share/ef798c456484?skid=08267e90-306a-4f01-a40b-f739e762ea4e).
 - Team-provided Sprint 2 master document and Week 11 teaching material.
 
 ---
