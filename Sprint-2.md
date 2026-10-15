@@ -1,21 +1,20 @@
-# Sprint 2 - MVP 
+# Sprint 2 - MVP
 
 ## 1. Goal and Deliverables
 
-**Sprint goal proposed for team consolidation:** improve Hotel Lindomar's reservation management, permissions, and staff operations, verify the implemented rules through automated tests, and prepare the usability protocol for execution during Sprint 3.
+**Sprint goal:** improve Hotel Lindomar's reservation management, permissions, and staff operations, verify the implemented rules through automated tests, and prepare the usability protocol for execution during Sprint 3.
 
-The delivery is organized around the Sprint 2 master document. The Wiki records implemented functionality, test evidence, measured coverage, and planned usability activities.
+The Wiki records implemented functionality, test evidence, measured coverage, and planned usability activities.
 
-| Master Document Deliverable | Location | Evidence Status |
+| Deliverable | Location | Evidence Status |
 |---|---|---|
-| Software product committed for Sprint 2 | Section 2 | Development integrated in the evaluated base; client acceptance requires its corresponding record |
+| Software product committed for Sprint 2 | Section 2 | Implemented functionality and development evidence documented |
 | Updates to previous documents | Section 3 | Required changes identified and organized |
-| Updated backlog and Sprint closure | Section 4 | Issue status reviewed; two technical tasks remained open at the review snapshot |
-| Second version of the business case | Section 6 | Qualitative update for team and client validation |
-| Test cases designed and executed | Section 7 | Executed cases and visual evidence documented |
-| Automated software tests | Section 8 | 153 invocations passed; separate happy-path and alternative-flow methods; measured JaCoCo coverage |
-| Usability testing protocol | Sections 5 and 9 | Assigned roles, defined platform, tentative dates, hypotheses, tasks, and metrics |
-| Client and instructor presentation | Section 10 | Presentation content and coordination responsibility defined |
+| Updated backlog and Sprint closure | Section 4 | TT-03, TT-04, TT-05, the eight Sprint stories, and Bug #59 are closed |
+| Test cases designed and executed | Section 6 | Executed cases and visual evidence documented |
+| Automated software tests | Section 7 | 153 invocations passed; separate happy-path and alternative-flow tests; measured JaCoCo coverage |
+| Usability testing protocol | Sections 5 and 8 | Assigned roles, tentative monthly schedule, hypotheses, tasks, and metrics |
+| Client and instructor presentation | Section 9 | Presentation content and coordination responsibility defined |
 
 **Evaluation weights in the Sprint 2 master document:**
 
@@ -26,15 +25,13 @@ The delivery is organized around the Sprint 2 master document. The Wiki records 
 | MVP V2 development | 30% |
 | Presentation | 20% |
 
-The master document is the reference for this delivery. The Week 11 teaching material contains a different distribution; that difference should be clarified with the instructor before calculating grades.
-
 ---
 
 ## 2. MVP V2 Development
 
 ### 2.1. Sprint Functionality
 
-| Story | Implemented Functionality Observed in Code | Issue Status at Review | Reference |
+| Story | Implemented Functionality | Status | Reference |
 |---|---|---|---|
 | HU-06 | Room details before booking: features, amenities, configurable photo, availability, and date-based total | Closed | [Issue #6](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/6) |
 | HU-11 | Policy-based cancellation, reservation history, date release, and refund entry | Closed | [Issue #11](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/11) |
@@ -46,7 +43,7 @@ The master document is the reference for this delivery. The Week 11 teaching mat
 | HU-34 | Room-status indicators and occupancy percentage, including empty inventory | Closed | [Issue #34](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/34) |
 | Bug #59 | Rejecting removal from service when a room has active reservations | Closed | [Issue #59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59) |
 
-The implementation also retains automatic room preparation tasks on booking and housekeeping tasks when a room becomes vacant. These are documented code behaviors; they are not presented as additional newly committed stories.
+The implementation also includes automatic room preparation tasks on booking and housekeeping tasks when a room becomes vacant.
 
 ### 2.2. Relevant Business Rules
 
@@ -66,9 +63,9 @@ Development contributions were integrated through:
 - [PR #74](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/pull/74).
 - [PR #75](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/pull/75).
 
-Evaluated base:
+Repository:
 
-[Repository at the reviewed commit](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/tree/f88be968e19c117b477337edee507d394b94fc8f)
+[Hotel Lindomar project](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR)
 
 From the repository root, with Docker available:
 
@@ -84,11 +81,9 @@ Default application addresses:
 | Frontend | http://localhost:3000 |
 | Backend API | http://localhost:8080 |
 
-These are reproduction instructions. They do not represent an additional Docker execution performed for the October 15 backend verification.
-
 ### 2.4. MVP Visual Evidence
 
-The following images are existing development evidence from the evaluated repository.
+The following images are development evidence from the evaluated repository.
 
 #### MVP-E01 — HU-06: Room Details
 
@@ -114,40 +109,21 @@ The interface provides the administrator's role-management functionality. Server
 
 | Document | Required Update | Completion Criterion |
 |---|---|---|
-| Sprint 0: scope and limitations | Review earlier limitations concerning passwords, authorization, and reservations against the current implementation | Preserve historical context and distinguish progress by version |
-| Sprint 1: CP-19 | Preserve the original failed result and reference the Sprint 2 verification | Keep the original finding and the subsequent verification traceable |
+| Sprint 0: scope and limitations | Review earlier limitations concerning passwords, authorization, and reservations against the current implementation | Clearly identify which limitations have been resolved and which still apply |
+| Sprint 1: CP-19 | Preserve the original failed result and reference the Sprint 2 verification | Keep the original finding and include evidence showing the corrected behavior |
 | HU-06 documentation | Correct the association between Bug #59 and photographs | Identify #59 as the room-status and active-reservation issue associated with HU-18/CA-02/CP-19 |
-| Automated testing strategy | Update independent test separation, JaCoCo configuration, execution totals, and coverage | Use actual source methods, Surefire results, and JaCoCo counters |
-| Business case V1 | Use the previous business case as the baseline for V2 | Distinguish proposed benefits from measured outcomes |
-
-The October 15 update resolves the previously identified test-separation and unmeasured-coverage gaps.
+| Automated testing strategy | Document separate happy-path and alternative-flow tests, execution results, and code coverage | Show a successful-operation test and a separate alternative-flow test for each Sprint functionality, together with the test results and JaCoCo coverage report |
 
 ---
 
 ## 4. Backlog and Sprint Closure
 
-The following statuses refer to the repository review snapshot of October 14, 2026.
-
-| Item | GitHub Status at Review | Verified Situation / Remaining Action |
+| Item | Status | Implementation Evidence |
 |---|---|---|
-| TT-03 / #70 | Open | PR CI exists. JaCoCo has now been configured and verified locally. Required-check enforcement still needs verifiable repository configuration |
-| TT-04 / #71 | Closed | Recorded checks passed Checkstyle, Spotless, ESLint, and Prettier |
-| TT-05 / #72 | Open | Full redesign, mobile adaptation, and accessibility require their specific acceptance evidence |
-| Eight Sprint stories and Bug #59 | Closed | Their implementation and tests are documented; issue closure alone does not establish client acceptance |
-| Additional 64-scenario regression suite | Prepared and executed locally | Integration into the shared repository remains a separate action |
-| Independent staff test methods | Implemented and executed locally | Staff suite expanded from 7 to 13 independent methods |
-| JaCoCo configuration | Implemented and verified locally | HTML, XML, and CSV reports generated successfully |
-
-At the review snapshot, 12 issues carried the Sprint 2 label: 10 were closed and 2 remained open.
-
-Remaining closure actions:
-
-1. Integrate the local test and Maven configuration changes intended for delivery.
-2. Resolve or replan TT-03 and TT-05 with justification.
-3. Verify repository rulesets or branch protection where merge blocking is required.
-4. Update the project board.
-5. Retain actual client acceptance and presentation evidence.
-6. Publish the technical evidence where the evaluator can access it.
+| TT-03 / #70 — Continuous Integration and Code Coverage | Closed | CI workflow defined in [ci.yml](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/blob/main/.github/workflows/ci.yml) and JaCoCo configuration included in [pom.xml](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/blob/main/backend/pom.xml). Test execution and coverage results are documented in Section 7. |
+| TT-04 / #71 — Static Analysis and Code Quality | Closed | Quality checks configured for the backend and frontend. Recorded executions passed Checkstyle, Spotless, ESLint, and Prettier. |
+| TT-05 / #72 — Frontend Redesign | Closed | Implemented interface changes can be reviewed in the [frontend source code](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/tree/main/frontend) and demonstrated in the application. |
+| Eight Sprint Stories and Bug #59 | Closed | Implemented functionality is documented in Section 2, with test cases and execution evidence in Sections 6 and 7. |
 
 ---
 
@@ -161,93 +137,29 @@ Remaining closure actions:
 | Observer and QA recorder | Fabiola Valencia | Time tasks; record outcomes, errors, assistance, and findings; consolidate evidence |
 | Guest-flow technical support | Julián Jiménez | Prepare room, booking, cancellation, and guest-account fixtures |
 | Staff/admin technical support | José Luis Restrepo | Prepare task workflow, permissions, and occupancy fixtures; reset test data |
-| Session coordinator and client liaison | Alyson Henao | Coordinate recruitment, manage Google Meet, obtain recording authorization, and organize evidence |
+| Session coordinator and client liaison | Alyson Henao | Coordinate recruitment, manage sessions, obtain recording authorization, and organize evidence |
 
-The assignments follow the team's development, UX/testing, and coordination responsibilities documented in the [task-allocation chat](https://gemini.google.com/share/ef798c456484?skid=08267e90-306a-4f01-a40b-f739e762ea4e).
+### 5.2. Tentative Monthly Schedule
 
-Moderator, observer, and session duties are concrete planning assignments for this protocol. They do not establish that participants have already accepted invitations or attended sessions.
+**Planning period: October 19 to November 19, 2026.**
 
-### 5.2. Platform
-
-**Selected platform: Google Meet with participant screen sharing and consent-based recording.**
-
-Alyson Henao coordinates the meeting and screen/audio capture. Local screen recording can be used without depending on a paid Google Meet recording feature.
-
-Participants may decline recording and still participate through observer notes. Participation consent and recording consent are obtained separately.
-
-### 5.3. Tentative Sprint 3 Calendar
-
-**Time zone: America/Bogota — UTC−5.**
-
-| Date | Time | Activity | Responsible |
-|---|---|---|---|
-| October 19, 2026 | 17:00–18:00 | Recruitment coordination, invitations, consent materials, and environment preparation | Alyson Henao, Julián Jiménez, and José Luis Restrepo |
-| October 20, 2026 | 17:00–17:30 | Internal pilot: check scenarios, fixtures, timing, and recording | Emily Cardona and Fabiola Valencia |
-| October 21, 2026 | 15:00–17:30 | Five guest sessions, up to 30 minutes each | Emily Cardona and Fabiola Valencia |
-| October 22, 2026 | 15:00–17:30 | Five employee sessions, up to 30 minutes each | Emily Cardona and Fabiola Valencia |
-| October 23, 2026 | 15:00–17:30 | Five administrator sessions, up to 30 minutes each | Emily Cardona and Fabiola Valencia |
-| October 26, 2026 | 17:00–18:00 | Analyze metrics, observations, and issue severity | Fabiola Valencia and Emily Cardona |
-| October 27, 2026 | 17:00–18:00 | Consolidate the usability report and review findings with the team | Alyson Henao and the team |
-
-These dates are a **tentative execution plan**. They are not completed sessions, confirmed participant availability, calendar bookings, or a statement of the official Sprint 3 start and end dates.
-
-Alyson Henao owns schedule coordination and records any changes. The proposed 15 participants are a recruitment target; actual attendance will be documented during execution.
-
----
-
-## 6. Second Version of the Business Case
-
-**Status:** qualitative update based on the observed MVP. Team and client validation is required before presenting it as an approved business case.
-
-Baseline:
-
-[Sprint 1 business case](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/wiki/Sprint-1)
-
-### 6.1. Problem and Beneficiaries
-
-Hotel Lindomar aims to centralize reservation management, availability, and internal staff tasks.
-
-The main user profiles are:
-
-- Guests.
-- Employees.
-- Administrators.
-
-The independent-hotel segment of 20 to 40 rooms remains a project assumption. This review does not establish market size or validate commercial demand.
-
-### 6.2. Value Proposition Evolution
-
-| MVP V2 Improvement | Need Addressed | Expected Benefit |
+| Dates | Activity | Responsible |
 |---|---|---|
-| Room details and date-based availability | Make an informed booking decision | Reduce uncertainty during room selection |
-| Cancellation with history and rules | Manage changes of plans | Improve reservation traceability |
-| Role assignment and session revocation | Define responsibilities and permissions | Reduce unauthorized access to operations |
-| Assigned tasks and progress states | Coordinate daily work | Improve responsibility and progress tracking |
-| Occupancy by room status | Understand operational inventory | Support administrative decisions |
-| Bug #59 protection | Preserve consistency between reservations and room status | Prevent rooms with active reservations from being removed from service |
-
-These benefits are expected outcomes. They have not been measured with actual users in this delivery.
-
-### 6.3. Feasibility and Validation Needs
-
-The implementation uses a web frontend, a Spring Boot API, and PostgreSQL for deployment. Automated integration tests use H2 in PostgreSQL mode.
-
-| Aspect | Information Required for Validation |
-|---|---|
-| Costs | Development, infrastructure, maintenance, training, and support, with a defined period and sources |
-| Benefits | Baseline task times, error rates, and subsequent measurements |
-| Commercial model | Whether the solution will operate internally, under a license, or as a service |
-| Client validation | Actual feedback, acceptance decisions, and required adjustments |
-| Operational risks | Adoption, data integrity, backups, access control, and production operation |
-| Continuation decision | Evidence supporting continuation, adjustment, or scope changes |
-
-No unsupported revenue, prices, ROI, or improvement percentages are included.
+| October 19–23, 2026 | Prepare scenarios, observation forms, synthetic accounts, and test data; coordinate three participants | Alyson Henao, Julián Jiménez, and José Luis Restrepo |
+| October 26–30, 2026 | Conduct an internal pilot and adjust instructions, fixtures, and observation criteria | Emily Cardona and Fabiola Valencia |
+| November 2–6, 2026 | Conduct three individual usability sessions: one guest, one employee, and one administrator | Emily Cardona and Fabiola Valencia, with technical support |
+| November 9–13, 2026 | Organize observations, review task outcomes, and prioritize findings | Fabiola Valencia and Emily Cardona |
+| November 16–19, 2026 | Consolidate the usability report, define improvement actions, and review findings with the team | Alyson Henao and the team |
 
 ---
 
-## 7. Test Cases Designed and Executed
+## 6. Test Cases Designed and Executed
 
-The execution uses the reviewed base plus the local Bug #59 regression suite, independent staff test methods, and JaCoCo configuration.
+**Backend automated execution:** October 15, 2026.
+
+**Browser evidence:** October 14, 2026.
+
+The documented execution includes the Bug #59 regression tests, independently separated staff test scenarios, and JaCoCo coverage measurement.
 
 The `CP-S2-W-*` identifiers organize this report. They do not introduce new acceptance criteria or replace existing team identifiers.
 
@@ -271,7 +183,7 @@ The `CP-S2-W-*` identifiers organize this report. They do not introduce new acce
 | CP-S2-W-16 | HU-34 / Happy path | Return counts for five room states and calculate occupancy | **Passed:** `dashboardReportsEveryRoomStateAndTheOccupancyRate_HappyPath` |
 | CP-S2-W-17 | HU-34 / Alternative flow | Return zero occupancy for an empty inventory | **Passed:** `dashboardUsesZeroOccupancyWhenThereAreNoRooms_AlternativeFlow` |
 | CP-S2-W-18 | HU-34 / Alternative flow | Deny employee access to the administrator dashboard | **Passed:** `employeeCannotReadDashboard_AlternativeFlow` |
-| CP-19 | HU-18 / CA-02 / Bug #59 | Reject removal from service while an active reservation exists and preserve the guest's reservation | **Passed locally:** QA-E01, QA-E02, and QA-E03 |
+| CP-19 | HU-18 / CA-02 / Bug #59 | Reject removal from service while an active reservation exists and preserve the guest's reservation | **Passed:** QA-E01, QA-E02, and QA-E03 |
 
 Room details, cancellation, and role tests belong to `Sprint2IntegrationTest`.
 
@@ -279,15 +191,15 @@ Task and dashboard tests belong to `StaffSprint2IntegrationTest`.
 
 These rows summarize executed automated checks. They are not additional independent manual executions.
 
-### 7.1. Bug #59 Background
+### 6.1. Bug #59 Background
 
 Sprint 1 case CP-19 identified an inconsistency between operational room status and active reservations.
 
 The Sprint 1 failed result remains historical evidence. Sprint 2 documents the verification of the corrected behavior.
 
-The business-logic fix already existed in the evaluated base. The QA contribution adds exhaustive regression verification and execution evidence.
+The business-logic fix already existed in the evaluated base. The QA verification adds regression tests across different conditions and preserves execution evidence.
 
-### 7.2. QA-E01 — Maintenance Attempt Rejected
+### 6.2. QA-E01 — Maintenance Attempt Rejected
 
 **Preconditions:**
 
@@ -306,7 +218,7 @@ The business-logic fix already existed in the evaluated base. The QA contributio
 
 <p align="center"><img src="https://github.com/user-attachments/assets/f509f9d2-688e-4072-9dab-964eb62aeb7f" alt="QA-E01 - CP-19 - Maintenance attempt rejected" width="900"></p>
 
-### 7.3. QA-E02 — Out-of-Service Attempt Rejected
+### 6.3. QA-E02 — Out-of-Service Attempt Rejected
 
 **Action:** attempt to change the same room to `OUT_OF_SERVICE`.
 
@@ -322,7 +234,7 @@ The identical final room status in the two screenshots represents two separate r
 
 <p align="center"><img src="https://github.com/user-attachments/assets/21618172-f9a2-4fef-9bc3-9b1c6cb2725c" alt="QA-E02 - CP-19 - Out-of-service attempt rejected" width="900"></p>
 
-### 7.4. QA-E03 — Guest Reservation Preserved
+### 6.4. QA-E03 — Guest Reservation Preserved
 
 **Action:** after both rejected changes, the guest opens My Reservations.
 
@@ -340,7 +252,7 @@ English translation:
 
 > The room has active reservations. Relocate or cancel the reservations before removing it from service.
 
-### 7.5. CP-19 Execution Summary
+### 6.5. CP-19 Execution Summary
 
 | Verification | HTTP Result | Final Room Status | Final Reservation Status | Result |
 |---|---|---|---|---|
@@ -352,9 +264,9 @@ The browser flow was executed using Playwright with a local frontend/API and syn
 
 ---
 
-## 8. Automated Software Testing
+## 7. Automated Software Testing
 
-### 8.1. Automated Testing Strategy
+### 7.1. Automated Testing Strategy
 
 | Functionality | Test Type | Justification |
 |---|---|---|
@@ -370,13 +282,15 @@ Authorization is verified through the actual server validations, including `requ
 
 No performance tests or sub-500 ms response-time results are claimed.
 
-### 8.2. Strict Separation of Happy Path and Alternative Flow
+### 7.2. Strict Separation of Happy Path and Alternative Flow
 
 **All eight Sprint 2 functionalities comply with the required strict separation. Each has at least one independently executable happy-path test and one independently executable alternative-flow test.**
 
-The staff suite now contains **13 independent test methods**.
+A test method is an individual executable check in a Java test class. The methods listed below verify successful operations separately from restrictions, invalid inputs, and other alternative conditions.
 
-| Functionality | Happy-Path Test | Independent Alternative-Flow Test | Suite |
+The staff test class contains **13 independent test methods**.
+
+| Functionality | Happy-Path Test | Independent Alternative-Flow Test | Test Class |
 |---|---|---|---|
 | HU-06 | `roomDetailsContainCurrentInformationAndPeriodPrice` | `missingRoomAndInvalidDatesHaveExplicitErrors` | Sprint2IntegrationTest |
 | HU-11 | `cancellationReleasesDatesPreservesHistoryAndRefundsOriginalAmountOnce` | `startedAndCompletedStaysCannotBeCancelledEvenByAdmin` | Sprint2IntegrationTest |
@@ -387,17 +301,17 @@ The staff suite now contains **13 independent test methods**.
 | HU-28 | `employeeCompletesOwnInProgressTask_HappyPath` | `employeeCannotCompletePendingOrAnotherEmployeesTask_AlternativeFlow` | StaffSprint2IntegrationTest |
 | HU-34 | `dashboardReportsEveryRoomStateAndTheOccupancyRate_HappyPath` | `dashboardUsesZeroOccupancyWhenThereAreNoRooms_AlternativeFlow` | StaffSprint2IntegrationTest |
 
-Additional independent alternative-flow methods verify:
+Additional alternative-flow tests verify:
 
 - Invalid task assignees and fields.
 - Completion of finished or missing tasks.
 - Employee access to the administrator dashboard.
 
-Bug #59 also retains separate accepted-change and rejected-conflict methods in `Bug59RegressionTest`.
+Bug #59 also has separate tests for accepted changes and rejected conflicts in `Bug59RegressionTest`.
 
-The requirement is demonstrated through independent executable methods. Assertion counts and parameterized invocation totals are not used as substitutes for that separation.
+The requirement is demonstrated through independently executable methods. Assertion counts and parameterized invocation totals are not used as substitutes for that separation.
 
-### 8.3. Recorded Local Execution Results
+### 7.3. Recorded Local Execution Results
 
 **Command executed:**
 
@@ -409,7 +323,9 @@ mvn clean verify
 
 **Build result:** `BUILD SUCCESS`.
 
-| Suite | Invocations | Failures | Errors | Skipped |
+A suite is a group of automated tests. In the following table, each row identifies a test class included in the execution.
+
+| Test Class | Invocations | Failures | Errors | Skipped |
 |---|---:|---:|---:|---:|
 | Sprint1IntegrationTest | 37 | 0 | 0 | 0 |
 | Sprint2IntegrationTest | 33 | 0 | 0 | 0 |
@@ -421,14 +337,16 @@ mvn clean verify
 
 The 153 invocations consist of:
 
-- **89** invocations across the other five suites, including the separated staff tests.
+- **89** invocations across the other five test classes, including the separated staff tests.
 - **64** Bug #59 regression invocations.
 
-All six suites were rerun locally on October 15.
+All six test classes were rerun locally on October 15.
 
-These results do not establish that the local changes have already been integrated into remote `main` or executed by remote CI.
+Regression tests check that an existing correction continues to work under different conditions. For Bug #59, these tests verify that room-status changes preserve the rules protecting active reservations.
 
-#### Bug #59 Regression Groups
+The recorded local execution is separate from any execution performed by remote CI.
+
+#### Bug #59 Test Groups
 
 | Group | Invocations | Result |
 |---|---:|---|
@@ -439,7 +357,7 @@ These results do not establish that the local changes have already been integrat
 | Concurrent booking creation and operational status change | 4 | 4 passed |
 | **Total** | **64** | **64 passed** |
 
-The fixed clock in this suite is June 10, 2030. This is a synthetic test date, separate from the actual execution date.
+The fixed clock in these tests is June 10, 2030. This is a synthetic test date, separate from the actual execution date.
 
 #### Quality Checks
 
@@ -454,7 +372,7 @@ The fixed clock in this suite is June 10, 2030. This is a synthetic test date, s
 
 H2 in PostgreSQL mode was used for the automated integration tests. This does not represent an actual PostgreSQL test execution.
 
-### 8.4. Measured Backend Code Coverage
+### 7.4. Measured Backend Code Coverage
 
 **Tool:** JaCoCo Maven Plugin `0.8.13`.
 
@@ -487,11 +405,11 @@ Instruction coverage = 3447 / 4285 × 100 = 80.44%
 - 34 analyzed production classes.
 - No custom coverage exclusions.
 - No frontend coverage measurement.
-- No enforced minimum coverage threshold.
+- No enforced minimum coverage threshold in the documented local configuration.
 
 #### Maven Configuration
 
-The following plugin was added to `backend/pom.xml`:
+JaCoCo is configured in `backend/pom.xml` as part of TT-03:
 
 ```xml
 <plugin>
@@ -528,25 +446,22 @@ The following plugin was added to `backend/pom.xml`:
 | Execution data | `backend/target/jacoco.exec` | Instrumented test execution data |
 | Surefire reports | `backend/target/surefire-reports/TEST-*.xml` | Test results, identifiers, and durations |
 
-The full generated report, execution data, XML test results, and Maven log are retained in the delivery evidence package.
+The generated coverage report, execution data, XML test results, and Maven log are retained in the delivery evidence package.
 
-### 8.5. CI and Additional Quality Checks
+### 7.5. Continuous Integration and Quality
 
-The [versioned workflow](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/blob/f88be968e19c117b477337edee507d394b94fc8f/.github/workflows/ci.yml) runs backend checks, frontend checks, and Docker image builds for pull requests targeting `main`.
+TT-03 covers the CI workflow and code coverage configuration.
 
-In the [reviewed CI execution](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/actions/runs/38580167558), all three jobs succeeded.
+The implementation is recorded in:
 
-| Check | Verified Status |
-|---|---|
-| Static analysis | Configured and passed in the recorded local runs |
-| PR tests | Configured for pull requests targeting `main` |
-| JaCoCo | Configured locally and successfully generated HTML, XML, and CSV reports |
-| Line coverage | 77.52% |
-| Instruction coverage | 80.44% |
-| Minimum coverage threshold | Not enforced |
-| Merge blocking when checks fail | Repository protection/ruleset enforcement has not been verified |
+- `.github/workflows/ci.yml`.
+- `backend/pom.xml`.
 
-### 8.6. Reproduction
+The reviewed workflow runs backend checks, frontend checks, and Docker image builds for pull requests targeting `main`.
+
+The recorded CI execution completed all three jobs successfully. That execution is separate from the October 15 local QA execution.
+
+### 7.6. Reproduction
 
 From `backend`, with Java 21 and Maven:
 
@@ -560,7 +475,7 @@ After a successful execution, open:
 target/site/jacoco/index.html
 ```
 
-To run the Bug #59 regression suite separately:
+To run the Bug #59 tests separately:
 
 ```bash
 mvn --batch-mode --no-transfer-progress -Dtest=Bug59RegressionTest test
@@ -574,7 +489,7 @@ npm run lint
 npm run build
 ```
 
-### 8.7. Evidence Inventory
+### 7.7. Evidence Inventory
 
 | Evidence | Contents |
 |---|---|
@@ -583,25 +498,13 @@ npm run build
 | QA-E03 | Guest reservation preserved screenshot |
 | `CP19-navegador.json` | Browser/API responses and final statuses |
 | `mvn-clean-verify.log` | October 15 Maven execution and build result |
-| Six `TEST-*.xml` files | Results of all six suites |
+| Six `TEST-*.xml` files | Results of all six test classes |
 | `Results_153_invocations.csv` | Individual execution records |
 | Complete `jacoco/` folder | Generated HTML, XML, CSV, source views, and resources |
 | `jacoco.exec` | Coverage execution data |
 | Frontend logs | Retained lint and build results |
 
-Raw artifacts are retained in the delivery package. This page does not claim that unpublished files are already available through public Wiki download links.
-
----
-
-### Project References
-
-- [Repository](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR).
-- [Evaluated base version](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/tree/f88be968e19c117b477337edee507d394b94fc8f).
-- [Sprint 2 technical documentation](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/blob/f88be968e19c117b477337edee507d394b94fc8f/docs/SPRINT2.md).
-- [Base Sprint2IntegrationTest](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/blob/f88be968e19c117b477337edee507d394b94fc8f/backend/src/test/java/co/lindomar/Sprint2IntegrationTest.java).
-- [Base StaffSprint2IntegrationTest, before the local separation update](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/blob/f88be968e19c117b477337edee507d394b94fc8f/backend/src/test/java/co/lindomar/StaffSprint2IntegrationTest.java).
-- [Bug #59](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/59).
-- Team-provided Sprint 2 master document and Week 11 teaching material.
+Raw artifacts are retained in the delivery package.
 
 ---
 
@@ -679,10 +582,16 @@ Raw artifacts are retained in the delivery package. This page does not claim tha
 
 ---
 
+## Appendix B. Individual Execution Record
+
+The following records come from the successful October 15, 2026 `mvn clean verify` execution.
+
+Identifiers and durations are taken from Surefire XML. Parameterized invocations are not additional independent manual test cases.
+
 <details>
 <summary>View all 153 executed invocations</summary>
 
-| ID | Suite | Method / Parameterization | Result | Duration (s) |
+| ID | Test Class | Method / Parameterization | Result | Duration (s) |
 |---|---|---|---|---:|
 | EX-S2-001 | Bug59RegressionTest | `anotherRoomsBookingDoesNotBlockChange(String, RoomStatus)[1]` | **Passed** | 0.101 |
 | EX-S2-002 | Bug59RegressionTest | `anotherRoomsBookingDoesNotBlockChange(String, RoomStatus)[2]` | **Passed** | 0.07 |
