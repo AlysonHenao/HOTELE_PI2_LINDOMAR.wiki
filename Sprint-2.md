@@ -540,8 +540,6 @@ The [versioned workflow](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/blob
 
 In the [reviewed CI execution](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/actions/runs/38580167558), all three jobs succeeded.
 
-That earlier run is separate from the October 15 local execution.
-
 | Check | Verified Status |
 |---|---|
 | Static analysis | Configured and passed in the recorded local runs |
