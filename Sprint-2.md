@@ -247,10 +247,6 @@ No unsupported revenue, prices, ROI, or improvement percentages are included.
 
 ## 7. Test Cases Designed and Executed
 
-**Backend automated execution:** October 15, 2026.
-
-**Browser evidence:** October 14, 2026.
-
 The execution uses the reviewed base plus the local Bug #59 regression suite, independent staff test methods, and JaCoCo configuration.
 
 The `CP-S2-W-*` identifiers organize this report. They do not introduce new acceptance criteria or replace existing team identifiers.
