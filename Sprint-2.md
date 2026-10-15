@@ -133,31 +133,39 @@ The interface provides the administrator's role-management functionality. Server
 
 | Role | Assigned Team Member | Responsibility |
 |---|---|---|
-| Moderator and protocol owner | Emily Cardona | Read neutral scenarios, conduct interviews, and collect perceived ease |
-| Observer and QA recorder | Fabiola Valencia | Time tasks; record outcomes, errors, assistance, and findings; consolidate evidence |
-| Guest-flow technical support | Julián Jiménez | Prepare room, booking, cancellation, and guest-account fixtures |
-| Staff/admin technical support | José Luis Restrepo | Prepare task workflow, permissions, and occupancy fixtures; reset test data |
-| Session coordinator and client liaison | Alyson Henao | Coordinate recruitment, manage sessions, obtain recording authorization, and organize evidence |
+| Moderator and session coordinator | Fabiola Valencia | Contact participants and schedule the Google Meet sessions, read the scenarios, conduct interviews, and collect perceived ease |
+| Observer and QA recorder | Emily Cardona | Time tasks; record outcomes, errors, assistance received, and findings; organize the evidence |
 
-### 5.2. Tentative Monthly Schedule
+Fabiola and Emily share the preparation of the test data (rooms, bookings, accounts, and tasks) and obtaining recording consent.
 
-**Planning period: October 19 to November 19, 2026.**
+### 5.2. Participants
 
-| Dates | Activity | Responsible |
-|---|---|---|
-| October 19–23, 2026 | Prepare scenarios, observation forms, synthetic accounts, and test data; coordinate three participants | Alyson Henao, Julián Jiménez, and José Luis Restrepo |
-| October 26–30, 2026 | Conduct an internal pilot and adjust instructions, fixtures, and observation criteria | Emily Cardona and Fabiola Valencia |
-| November 2–6, 2026 | Conduct three individual usability sessions: one guest, one employee, and one administrator | Emily Cardona and Fabiola Valencia, with technical support |
-| November 9–13, 2026 | Organize observations, review task outcomes, and prioritize findings | Fabiola Valencia and Emily Cardona |
-| November 16–19, 2026 | Consolidate the usability report, define improvement actions, and review findings with the team | Alyson Henao and the team |
+Five sessions of up to 30 minutes each will be held:
 
----
+- 3 customers (individuals), who test the guest flow.
+- 1 company employee, who tests the staff flow.
+- 1 administrator (the project's product owner), who tests the administration flow.
+
+### 5.3. Platform
+
+Sessions will be held on Google Meet, with screen sharing by the participant. Recording is optional and requires consent. If a participant declines recording, they still take part and the observer takes notes.
+
+### 5.4. Tentative Sprint 3 Calendar
+
+Time zone: America/Bogota (UTC−5).
+
+| Date | Time | Activity | Responsible |
+|---|---|---|---|
+| November 2, 2026 | 17:00–18:00 | Contact participants, prepare consent materials and test data | Fabiola Valencia and Emily Cardona |
+| November 3, 2026 | 17:00–17:30 | Internal pilot: check scenarios, timing, and recording | Fabiola Valencia and Emily Cardona |
+| November 4, 2026 | 15:00–16:30 | 3 customer sessions | Fabiola Valencia and Emily Cardona |
+| November 5, 2026 | 15:00–16:00 | 2 sessions: employee and administrator (product owner) | Fabiola Valencia and Emily Cardona |
+| November 6, 2026 | 17:00–18:00 | Analyze metrics, observations, and issue severity | Fabiola Valencia and Emily Cardona |
+| November 9, 2026 | 17:00–18:00 | Consolidate the usability report and review findings with the team | Fabiola Valencia and Emily Cardona |
+
+These dates are a tentative plan. They do not confirm participant availability or the official Sprint 3 start and end dates. Fabiola and Emily record any changes to the schedule.
 
 ## 6. Test Cases Designed and Executed
-
-**Backend automated execution:** October 15, 2026.
-
-**Browser evidence:** October 14, 2026.
 
 The documented execution includes the Bug #59 regression tests, independently separated staff test scenarios, and JaCoCo coverage measurement.
 
