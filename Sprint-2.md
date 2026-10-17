@@ -516,6 +516,24 @@ Raw artifacts are retained in the delivery package.
 
 ---
 
+## 8. Usability Test Hypotheses
+
+The following hypotheses are assumptions to be validated during the five usability sessions planned for Sprint 3. They are not test results. Each hypothesis will be evaluated using task completion, completion time, errors, assistance required, and perceived ease on a five-point scale.
+
+| ID | Hypothesis | Participant / Scenario | Validation Threshold |
+|---|---|---|---|
+| H-US-01 | Guests can review a room's relevant information and create a reservation without assistance. | Three customers: inspect a room, select valid dates, and confirm a reservation. | At least 2 of 3 customers complete the task without assistance and each successful attempt takes no more than 5 minutes. |
+| H-US-02 | Guests can identify an eligible reservation and cancel it while understanding the resulting status. | Three customers: open their reservations and cancel an eligible stay. | At least 2 of 3 customers complete the task without a critical navigation error and each successful attempt takes no more than 3 minutes. |
+| H-US-03 | An employee can understand the task workflow and move an assigned task from pending to completed. | One employee: locate an assigned task, start it, complete it, and optionally attach photographic evidence. | The employee completes the workflow without assistance in no more than 4 minutes and does not attempt an invalid status transition. |
+| H-US-04 | An administrator can manage staff operations without confusing roles or permissions. | One administrator: assign a task to an employee and modify a permitted user's role. | The administrator completes both tasks without assistance in no more than 6 minutes per task and does not attempt an unauthorized operation. |
+| H-US-05 | The application is perceived as easy to use across the three evaluated roles. | All five participants after completing their assigned scenarios. | At least 4 of 5 participants rate overall ease of use at 4 or 5 on the five-point scale. |
+
+For this protocol, **assistance** means guidance from the moderator beyond reading the written scenario. A **critical navigation error** means that the participant cannot recover without moderator intervention or must restart the scenario.
+
+For each hypothesis, the observer records the outcome as **confirmed**, **partially confirmed**, or **not confirmed**, together with the measured evidence and the usability findings that should enter the Sprint 3 backlog.
+
+---
+
 <details>
 <summary>View all 64 executed Bug #59 scenarios</summary>
 
