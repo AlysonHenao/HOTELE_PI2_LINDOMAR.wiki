@@ -774,3 +774,7 @@ Identifiers and durations are taken from Surefire XML. Parameterized invocations
 | EX-S2-153 | StaffSprint2IntegrationTest | `employeeStartsOwnPendingTask_HappyPath` | **Passed** | 0.062 |
 
 </details>
+
+### EVIDENCE
+<img width="1280" height="1101" alt="WhatsApp Image 2026-10-15 at 12 30 09 PM" src="https://github.com/user-attachments/assets/0471ae96-f90b-4f73-8a57-e6539e17473e" />
+<img width="1280" height="895" alt="image" src="https://github.com/user-attachments/assets/4940c9d0-d658-4e45-8d65-889bfda0787c" />
