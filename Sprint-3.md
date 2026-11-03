@@ -79,8 +79,45 @@ Costos adicionales según el consumo de recursos y las necesidades de soporte.
 
 ## Análisis
 
+Para determinar la sostenibilidad y factibilidad del sistema de gestión hotelera de Lindomar, se evaluaron tres dimensiones críticas: técnica, operativa y económica.
+
+### 1. Viabilidad Técnica
+El proyecto presenta una **alta viabilidad técnica**, sustentada en los siguientes factores:
+* **Arquitectura moderna y desacoplada:** La solución implementa un frontend en React (Vite) y un backend robusto en Spring Boot (Java 21) conectado a una base de datos relacional PostgreSQL. Esta arquitectura en capas garantiza mantenibilidad, escalabilidad y separación de responsabilidades.
+* **Uso exclusivo de tecnologías de código abierto:** El stack no depende de licencias propietarias ni cajas negras que generen *vendor lock-in*.
+* **Infraestructura ligera y contenedorizada:** La aplicación se encuentra dockerizada (`docker-compose`) y configurada con proxy inverso Nginx, lo que permite su despliegue reproducible tanto en servidores locales (on-premise) como en nubes públicas gestionadas (AWS, Railway, Render) con requerimientos de cómputo mínimos (1 vCPU, 1–2 GB RAM).
+* **Calidad y estabilidad asegurada:** El proyecto cuenta con pipeline de integración continua (CI en GitHub Actions), análisis estático estricto (Checkstyle, ESLint), y una suite de pruebas unitarias, de integración y E2E con cobertura superior al 80% (medida con JaCoCo), mitigando el riesgo de regresiones y fallos en producción.
+
+### 2. Viabilidad Operativa
+La solución demuestra ser **plenamente viable a nivel operativo** en el contexto real del Hotel Lindomar:
+* **Facilidad de adopción y curva de aprendizaje mínima:** La interfaz de usuario fue diseñada bajo principios de usabilidad centrada en el usuario (evaluada y validada mediante protocolo de usabilidad formal con usuarios reales). No requiere software instalado en los dispositivos del hotel; funciona desde cualquier navegador web en computadores, tablets o smartphones.
+* **Alineación con los procesos cotidianos del hotel:** El sistema digitaliza los flujos naturales de los tres roles clave:
+  * *Huésped:* Consulta directa de disponibilidad, reserva en línea y solicitud de servicios auxiliares.
+  * *Empleado:* Panel de asignación y reporte de tareas de mantenimiento y aseo en tiempo real.
+  * *Administrador:* Control centralizado de ocupación, tarifas, módulos financieros y estimación de personal requerida (HU-37).
+* **Soporte y documentación:** La entrega incluye un Manual de Usuario detallado por rol con material gráfico paso a paso y perfiles demo preconfigurados para capacitar al personal nuevo en menos de dos horas.
+
+### 3. Viabilidad Económica y Análisis Costo-Beneficio
+El análisis financiero contrasta la inversión inicial contra los ahorros y eficiencias directas para el hotel:
+
+* **Inversión Pre-Operativa Inicial:** **$ 28.130.000 COP** (cubriendo diseño, desarrollo completo de los 3 sprints, pruebas de calidad, usabilidad y puesta a punto).
+* **Costo Operativo Mensual Estimado:** Entre **$ 350.000 y $ 500.000 COP / mes** (hosting en la nube, base de datos gestionada, dominio, respaldo y soporte técnico).
+
+#### Beneficios Tangibles y Ahorros Proyectados
+1. **Ahorro en Comisiones de OTAs (Booking, Expedia):** Las plataformas intermediarias cobran comisiones entre el 15% y el 18% por cada reserva. Para un hotel boutique que facture $ 15.000.000 COP mensuales en alojamiento, canalizar apenas el 35% de sus reservas hacia la plataforma directa propia representa un ahorro neto de **$ 800.000 a $ 1.050.000 COP mensuales**.
+2. **Eliminación de Sobreventa (*Overbooking*) y Errores de Registro:** La centralización y sincronización automática de estados de habitación previene dobles reservas y habitaciones no cobradas, evitando pérdidas promedio estimadas en **$ 400.000 COP mensuales**.
+3. **Optimización de Personal y Tiempos de Limpieza:** El módulo de estimación de personal de aseo y gestión de tareas reduce tiempos muertos y costos de horas extras en un 15%, ahorrando aproximadamente **$ 450.000 COP mensuales** en costos operativos.
+4. **Beneficio Neto Mensual Estimado:** Aprox. **$ 1.650.000 – $ 1.900.000 COP / mes** (después de deducir el costo operativo del hosting).
+5. **Período de Recuperación de la Inversión (Payback):** Estimado entre **15 y 17 meses**, un plazo altamente favorable tratándose de un activo digital propio que incrementa el valor comercial del negocio a largo plazo.
+
 ## Conclusión
 
+Con base en el análisis integral del Caso de Negocio, **se concluye de manera contundente que el proyecto de desarrollo y puesta en marcha del Sistema de Gestión del Hotel Lindomar es TOTALMENTE VIABLE.**
+
+* **Desde el punto de vista técnico y operativo**, el sistema resuelve la fragmentación histórica de los procesos del hotel mediante una arquitectura escalable, mantenible y accesible, validada en campo por sus usuarios finales.
+* **Desde la perspectiva estratégica y financiera**, la relación costo-beneficio es altamente positiva: el proyecto no solo sustituye costos recurrentes de intermediarios externos y mitiga pérdidas por errores manuales, sino que otorga al Hotel Lindomar soberanía sobre los datos de sus clientes y sobre su canal de venta directa.
+
+Se recomienda proceder con el despliegue a producción y la adopción operativa formal, asegurando la continuidad de las políticas de respaldo y el mantenimiento preventivo documentado en este cierre de proyecto.
 # Informe de cierre
 
 # Resultados Pruebas de Usabilidad
