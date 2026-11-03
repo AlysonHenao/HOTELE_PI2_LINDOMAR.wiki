@@ -117,34 +117,29 @@
 # Weekly 12 (20-10-2026)
 | **Member** | **1. Work completed last week** | **2. Issues/blockers?** | **3. Plan for this week** |
 |------------|---------------------------------|-------------------------|---------------------------|
-| Alyson Henao | 
-| Emily Cardona | 
-| Fabiola Valencia |
-| Jose Luis Restrepo |
-| Julián Jimenez | 
-
-**Evidence:**
+| Alyson Henao | Facilitated the Sprint 2 retrospective, reviewed the professor's evaluation feedback, and led initial Sprint 3 workload planning and task distribution. | Clarifying specific feedback regarding pre/post usability questionnaires and technical evidence links. | Configure the Sprint 3 backlog, set up In Progress/In Review workflow columns on the GitHub project board, and create initial sprint issues. |
+| Emily Cardona | Participated in the Sprint 2 review, analyzed user feedback on navigation, and evaluated frontend structure for role-based modularization. | No critical blockers reported. | Begin refactoring `main.jsx` into modular role views and refine usability task flows to better isolate individual user actions. |
+| Fabiola Valencia | Analyzed Sprint 2 QA outcomes and reviewed rubric remarks regarding missing pre- and post-task questionnaires. | Need to align pre- and post-task interview questions directly with each usability hypothesis. | Formulate comprehensive pre/post-task questions, draft participant consent agreements, and update the usability protocol. |
+| Jose Luis Restrepo | Participated in Sprint 2 review, inspected the monolithic `HotelController` (~1000 lines), and evaluated public cloud deployment platforms (Render, Railway, AWS). | Refactoring the core controller carries merge conflict risks with other backend work in progress. | Prioritize technical debt TT-01 to decouple `HotelController` into dedicated services and modular controllers before feature work accelerates. |
+| Julián Jimenez | Concluded Sprint 2 deliverable wrap-up, identified business rule edge cases in the finance module, and planned test seed data. | No critical blockers reported. | Implement server-side validations for financial records, ensure idempotent reminder payments (HU-30/31/32), and prepare test seed scripts. |
 
 
 # Weekly 13 (27-10-2026)
 | **Member** | **1. Work completed last week** | **2. Issues/blockers?** | **3. Plan for this week** |
 |------------|---------------------------------|-------------------------|---------------------------|
-| Alyson Henao | 
-| Emily Cardona | 
-| Fabiola Valencia |
-| Jose Luis Restrepo |
-| Julián Jimenez | 
-
-**Evidence:**
+| Alyson Henao | Configured Sprint 3 project board columns, created and assigned sprint issues, and started drafting Section 4 pre-operation budget for the Business Case. | Accurately estimating digital asset and intellectual property unit costs. | Continue pre-operation financial analysis, begin implementing expense reminder validations (HU-36), and review team pull requests. |
+| Emily Cardona | Advanced the modularization of `main.jsx` into separate components by user role and coordinated the usability testing schedule with Fabiola. | Ensuring component extraction does not disrupt existing role routing or state persistence. | Finalize `main.jsx` modularization, coordinate usability session participant slots, and begin outlining the Guest section of the User Manual. |
+| Fabiola Valencia | Completed pre- and post-task usability questions addressing rubric observations, organized participant forms, and designed automated tests for requests and reminders. | Coordinating participant availability within the target usability testing window. | Conduct pilot usability session, coordinate test logistics for the test window, and draft the Employee section of the User Manual. |
+| Jose Luis Restrepo | Successfully split `HotelController` into modular controllers and services (TT-01), verified test suite continuity, and initiated public cloud provisioning. | Securing credentials outside configuration files and enforcing strict CORS rules for cloud hosting. | Finalize public cloud deployment setup (PostgreSQL instance, environment secrets, Nginx reverse proxy, HTTPS) and address error handling inconsistencies. |
+| Julián Jimenez | Enforced server-side checks against negative amounts and made reminder payment idempotent; prepared database seed datasets for usability testing. | Minor alignment required between backend payment confirmations and frontend state updates. | Complete automated test coverage for finance endpoints, assist with GitHub Actions deployment workflows, and start the Admin User Manual section. |
 
 
 # Weekly 14 (03-11-2026)
 | **Member** | **1. Work completed last week** | **2. Issues/blockers?** | **3. Plan for this week** |
 |------------|---------------------------------|-------------------------|---------------------------|
-| Alyson Henao | 
-| Emily Cardona | 
-| Fabiola Valencia |
-| Jose Luis Restrepo |
-| Julián Jimenez | 
+| Alyson Henao | Advanced pre-operation financial tables, developed backend logic and tests for expense reminder validation (HU-36), and reviewed merged pull requests. | Balancing development deliverables with sprint closure documentation and usablity tracking. | Implement HU-37 (cleaning staff estimation endpoint), finalize Section 4 and Section 6 of the Business Case, and begin consolidating the Project Closure Report. |
+| Emily Cardona | Finalized frontend modularization, conducted the usability pilot test, and began observing live testing sessions while recording metrics and error rates. | Accurately synchronizing error logging and qualitative notes during live user sessions. | Conclude usability observation sessions, analyze time-on-task and SUS metrics, and produce step-by-step screenshots for the Guest User Manual. |
+| Fabiola Valencia | Moderated the pilot and initial usability test sessions, gathered informed consents, administered pre/post questionnaires, and executed regression tests. | Rescheduling participant time slots around external work/study conflicts. | Conclude remaining moderated usability interviews, synthesize SUS and qualitative user feedback, and expand automated test coverage for alternative flows. |
+| Jose Luis Restrepo | Deployed the application to the public cloud with managed PostgreSQL, secured environment variables, and corrected endpoint error response statuses. | Ensuring stable database connection pooling and SSL termination on the deployed environment. | Perform smoke testing on the cloud application, document the deployment process for the Wiki and README, and update Sprint 0 deployment diagrams. |
+| Julián Jimenez | Configured automated deployment actions in GitHub (`ci.yml`), verified finance endpoint resilience, and drafted core Administrator manual workflows. | Required adjustment in repository secret permissions for automated cloud triggers. | Draft operation budget details (§4), implement minor backend adjustments based on early usability findings, and finalize the Administrator manual. |
 
-**Evidence:**
