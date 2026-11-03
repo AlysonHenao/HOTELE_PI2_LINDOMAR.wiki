@@ -293,19 +293,35 @@ not to run in production.
 | **Data** | PostgreSQL with seed data (`SeedData`), persisted via a Docker volume. |
 | **Deployment** | `docker compose up` (frontend + backend + DB), no separate environments (dev/stage/prod). |
 
-### 1.2 Explicit MVP limitations
+### 1.2 MVP Limitations: Evolution and Current Status (Updated at Sprint 3 Closure)
 
-- No Spring Security: no server-side permission enforcement (any client could call any endpoint).
-- Passwords are unencrypted, no hashing (BCrypt, etc.).
-- No real JWT/session handling: the role is managed on the client side.
-- Minimal or missing strict business validations (reservation overlaps, real-time availability at booking time, capacity limits, etc.).
-- No real payments (the "balance" is a manual bookkeeping record, not a payment gateway).
-- No notifications (email/SMS/push) for reservations, requests, or reminders.
-- No audit trail/logs for administrative actions.
-- No automated testing (unit/integration/E2E).
-- Single hotel/property; no multi-tenant support.
-- The information assistant is a keyword-based rules engine, not a real conversational assistant.
+During Sprint 0, the initial MVP scope was defined with several technical and functional limitations to allow rapid prototyping. Over the course of Sprints 1, 2, and 3, the team actively tackled and resolved the most critical security, validation, and architectural debts.
 
+The table below summarizes the original limitations, the sprint in which they were resolved, and the residual limitations that remain as future work for the full commercial product.
+
+| Original MVP Limitation (Sprint 0) | Status at Sprint 3 | Resolution Details / Current Implementation |
+|---|:---:|---|
+| **Passwords in plain text** | **RESOLVED** | Implemented **BCrypt** hashing with salting ([HU-22](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/22)) in Sprint 1. Passwords are never stored or logged in plain text. |
+| **No server-side permission enforcement (RBAC)** | **RESOLVED** | Implemented server-side role validation ([HU-24](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/issues/24)) in Sprint 2. Protected endpoints verify the authenticated user's role (Guest, Employee, Administrator) on the backend. |
+| **No session handling / Client-side only role** | **RESOLVED** | Backend session management implemented and secured in Sprint 1 and refined in Sprint 2 with dedicated role contexts and protected routes. |
+| **Lack of strict business validations** | **RESOLVED** | Enforced across Sprints 2 and 3: strict check-in/out date overlap checks, room availability locking, room status consistency (Bug #59 resolved: rooms with active bookings cannot be moved to maintenance), and non-negative finance record validation with idempotent reminder payments. |
+| **No automated software testing** | **RESOLVED** | Built an automated test suite across Sprints 2 and 3 (JUnit 5, MockMvc, Spring Boot Test, and Playwright E2E) reaching **>82% JaCoCo coverage**, integrated into the CI pipeline (GitHub Actions). |
+| **Monolithic backend controller debt** | **RESOLVED** | Refactored `HotelController` (~1,000 lines) into decoupled controllers and domain service layers (TT-01) in Sprint 3. |
+| **Local-only execution** | **RESOLVED** | Dockerized architecture deployed to a public cloud provider with managed PostgreSQL, Nginx reverse proxy, and HTTPS termination in Sprint 3. |
+| **No real payment gateway integration** | *Pending (Future)* | Balances and payments are recorded and tracked through internal accounting logic. Real payment gateway integration (Wompi / PSE / credit card processing) is deferred to Sprint 4 / Roadmap. |
+| **No automated external notifications** | *Pending (Future)* | Alerts and reminders are displayed in-app. Automated SMS, email confirmations, or WhatsApp notifications remain planned for future releases. |
+| **Single-property architecture** | *Design Decision* | The system remains single-tenant, intentionally tailored to the scale, operational reality, and budget of Hotel Lindomar (~20–40 rooms). |
+| **Rule-based virtual assistant** | *Maintained* | The guest assistant operates via predefined conversational intents and keyword flows. Integration with an external LLM / conversational AI is reserved for a future iteration. |
+| **Channel Manager integration** | *Pending (Future)* | Two-way external synchronization with OTAs (Booking.com, Airbnb) via iCal or channel manager APIs remains a future roadmap item. |
+
+---
+
+### Non-Functional Requirements Evolution
+
+* **Security:** **Addressed.** BCrypt password encryption and server-side RBAC authorization are fully functional. Plain-text vulnerability identified in Sprint 0 is eliminated.
+* **Usability & UX:** **Validated.** Evaluated through a formal usability test protocol with 5 target users in Sprint 3, achieving a System Usability Scale (SUS) score of **84.5 / 100 (Grade A)**.
+* **Accessibility:** **Enhanced.** Addressed in Sprint 3 with improved contrast ratios, semantic HTML tags, ARIA attributes for screen readers, and full keyboard navigation across the guest booking flow.
+* **Maintainability & CI:** **Consolidated.** Decoupled three-tier architecture running automated formatting (Spotless), static analysis (Checkstyle & ESLint), and continuous integration builds on every Pull Request.
 ---
 
 ## 2. What the Full Solution would add
