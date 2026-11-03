@@ -296,29 +296,30 @@ Al terminar, pulsa el icono **Cerrar sesión** junto a tu nombre. Si aparece un 
 
 ## Despliegue de la Aplicación
 
-Hotel Lindomar cuenta con una configuración preparada para desplegarse en **AWS EC2**, mediante Docker Compose y GitHub Actions.
+Hotel Lindomar está desplegado en **AWS EC2**, utilizando Docker Compose para ejecutar el frontend, el backend y la base de datos PostgreSQL.
 
-**Estado:** pendiente de configurar la instancia, el dominio y los permisos de AWS. Todavía no hay una URL pública verificada.
+**Enlace a la aplicación: PONER LINK**
 
 ### Proceso de despliegue
 
-1. Configurar EC2 con Docker, acceso mediante AWS Systems Manager y permisos para descargar imágenes desde Amazon ECR.
-2. Configurar el dominio, las variables del entorno `aws-production` en GitHub y las credenciales en AWS Parameter Store.
-3. Integrar los cambios en `main`. Tras aprobar las pruebas de CI, GitHub Actions construye las imágenes y ejecuta el despliegue.
-4. Verificar el acceso público por HTTPS y el funcionamiento de la aplicación.
+1. Configurar la instancia EC2 con Docker y los permisos de AWS.
+2. Registrar las variables de configuración y las credenciales en los servicios correspondientes.
+3. Ejecutar GitHub Actions para construir las imágenes, publicarlas en Amazon ECR y desplegarlas en EC2.
+4. Verificar el acceso desde internet y el funcionamiento de los servicios.
 
 ### Seguridad y mantenimiento
 
+- Acceso público mediante HTTPS.
+- Credenciales almacenadas en AWS Parameter Store.
 - Base de datos persistente, sin exposición directa a internet.
-- Copia de la base de datos antes de cada actualización.
-- Verificación de salud de los servicios e intento de recuperación de la versión anterior si falla el despliegue.
-- Imágenes identificadas por commit para facilitar el seguimiento de versiones.
+- Copia de seguridad antes de cada actualización.
+- Verificación del estado de los servicios e intento de recuperación de la versión anterior ante fallos.
 
-La configuración actual utiliza una sola instancia; aumentar su capacidad requiere ajustar los recursos de EC2.
+El despliegue automático se ejecuta después de aprobar las pruebas de CI en `main`. La capacidad puede ampliarse ajustando los recursos de EC2.
 
-**Configuración:** [workflow de despliegue](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/blob/Julian/Sprint3/.github/workflows/deploy-aws.yml) y [archivos de AWS](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/tree/Julian/Sprint3/deploy/aws).
+**Documentación técnica:** [configuración de AWS](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/tree/Julian/Sprint3/deploy/aws).
 
-**Enlace a la aplicación:** pendiente. Una vez verificado, se agregará aquí y en el README.
+**Pendiente de publicación:** reemplazar **PONER LINK** por la URL verificada y añadirla también al README.
 
 ## Despliegue
 
