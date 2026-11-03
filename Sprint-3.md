@@ -294,7 +294,31 @@ Al terminar, pulsa el icono **Cerrar sesión** junto a tu nombre. Si aparece un 
 
 ## Guía
 
-# Despliegue de la Aplicación
+## Despliegue de la Aplicación
+
+Hotel Lindomar cuenta con una configuración preparada para desplegarse en **AWS EC2**, mediante Docker Compose y GitHub Actions.
+
+**Estado:** pendiente de configurar la instancia, el dominio y los permisos de AWS. Todavía no hay una URL pública verificada.
+
+### Proceso de despliegue
+
+1. Configurar EC2 con Docker, acceso mediante AWS Systems Manager y permisos para descargar imágenes desde Amazon ECR.
+2. Configurar el dominio, las variables del entorno `aws-production` en GitHub y las credenciales en AWS Parameter Store.
+3. Integrar los cambios en `main`. Tras aprobar las pruebas de CI, GitHub Actions construye las imágenes y ejecuta el despliegue.
+4. Verificar el acceso público por HTTPS y el funcionamiento de la aplicación.
+
+### Seguridad y mantenimiento
+
+- Base de datos persistente, sin exposición directa a internet.
+- Copia de la base de datos antes de cada actualización.
+- Verificación de salud de los servicios e intento de recuperación de la versión anterior si falla el despliegue.
+- Imágenes identificadas por commit para facilitar el seguimiento de versiones.
+
+La configuración actual utiliza una sola instancia; aumentar su capacidad requiere ajustar los recursos de EC2.
+
+**Configuración:** [workflow de despliegue](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/blob/Julian/Sprint3/.github/workflows/deploy-aws.yml) y [archivos de AWS](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/tree/Julian/Sprint3/deploy/aws).
+
+**Enlace a la aplicación:** pendiente. Una vez verificado, se agregará aquí y en el README.
 
 ## Despliegue
 
