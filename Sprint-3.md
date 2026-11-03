@@ -205,6 +205,92 @@ Aquellos riesgos menores inherentes a la operación que el equipo y el cliente a
 ## Resultado
 
 # Manual de Usuario
+## Administrador
+
+Ingresa con tu cuenta de administrador y utiliza el menú lateral para acceder a **Habitaciones, Reservas, Tareas, Equipo y usuarios y Finanzas**.
+
+### 1. Habitaciones
+
+![Inventario de habitaciones](https://raw.githubusercontent.com/AlysonHenao/HOTELE_PI2_LINDOMAR/7d7becc47d2d5629a82d351705a46cafd2fd1924/docs/sprint3/images/02-habitaciones.png)
+
+- **Crear:** pulsa **Nueva habitación**, completa número, piso, tipo, capacidad, precio, servicios y estado. Selecciona **Crear habitación**.
+- **Editar:** pulsa el icono **Editar**, modifica los datos y selecciona **Guardar cambios**.
+- **Cambiar estado:** selecciona Disponible, Ocupada, Reservada, Mantenimiento o Fuera de servicio desde la lista.
+- **Eliminar:** pulsa la papelera y confirma.
+
+**Importante:** no se pueden eliminar habitaciones con historial de reservas ni retirarlas del servicio mientras tengan reservas activas.
+
+### 2. Reservas
+
+![Gestión de reservas](https://raw.githubusercontent.com/AlysonHenao/HOTELE_PI2_LINDOMAR/7d7becc47d2d5629a82d351705a46cafd2fd1924/docs/sprint3/images/03-reservas.png)
+
+1. Abre **Reservas**.
+2. Busca por huésped, habitación o número de reserva. También puedes filtrar por estado y fechas.
+3. Revisa los datos y utiliza el selector de estado:
+
+| Acción | Cambio |
+|---|---|
+| Registrar ingreso | Confirmada → Alojado |
+| Finalizar estadía | Alojado → Finalizada |
+| Cancelar | Seleccionar Cancelada y confirmar el reembolso, si la política lo permite. |
+
+Pulsa **Limpiar** para quitar los filtros. Las reservas canceladas conservan su historial.
+
+### 3. Tareas
+
+![Tareas del personal](https://raw.githubusercontent.com/AlysonHenao/HOTELE_PI2_LINDOMAR/7d7becc47d2d5629a82d351705a46cafd2fd1924/docs/sprint3/images/04-tareas.png)
+
+1. Abre **Tareas** y pulsa **Asignar tarea**.
+2. Completa título, descripción, empleado responsable, fecha límite y prioridad.
+3. Pulsa **Asignar y notificar**.
+4. Consulta su avance: **Pendiente → En progreso → Completada**.
+5. Si existe una fotografía de finalización, pulsa **Ver evidencia**.
+
+Solo los empleados pueden recibir tareas. Revisa las tareas automáticas antes de crear una equivalente.
+
+### 4. Usuarios y roles
+
+![Usuarios y roles](https://raw.githubusercontent.com/AlysonHenao/HOTELE_PI2_LINDOMAR/7d7becc47d2d5629a82d351705a46cafd2fd1924/docs/sprint3/images/05-usuarios.png)
+
+1. Abre **Equipo y usuarios**.
+2. Identifica la cuenta por nombre y correo.
+3. Selecciona el nuevo rol y confirma.
+
+| Rol | Acceso principal |
+|---|---|
+| Huésped | Sus reservas y solicitudes. |
+| Empleado | Sus tareas y atención de solicitudes. |
+| Administrador | Gestión del hotel, usuarios y finanzas. |
+
+El usuario deberá iniciar sesión nuevamente después del cambio. No puedes modificar tu propio rol; otro administrador debe hacerlo.
+
+### 5. Finanzas
+
+![Panel financiero](https://raw.githubusercontent.com/AlysonHenao/HOTELE_PI2_LINDOMAR/7d7becc47d2d5629a82d351705a46cafd2fd1924/docs/sprint3/images/06-finanzas.png)
+
+**Registrar un movimiento:**
+
+1. Pulsa **Nuevo movimiento**.
+2. Selecciona Ingreso o Gasto.
+3. Completa concepto, valor positivo y fecha.
+4. Pulsa **Guardar movimiento** y verifica el registro.
+
+**Programar un gasto:**
+
+1. Pulsa **Programar gasto**.
+2. Completa concepto, categoría, valor estimado y fecha límite.
+3. Pulsa **Programar recordatorio**.
+4. Cuando ocurra el gasto, selecciona **Registrar gasto** y confirma el importe.
+
+**Consultar el balance:** revisa las tarjetas de Ingresos, Gastos y Balance. El balance equivale a **ingresos menos gastos**.
+
+**Importante:** las reservas generan su ingreso automáticamente. No lo registres nuevamente. Los recordatorios pendientes no afectan el balance hasta registrar el gasto. La aplicación registra movimientos internos; no realiza pagos bancarios.
+
+### 6. Cerrar sesión
+
+Al terminar, pulsa el icono **Cerrar sesión** junto a tu nombre. Si aparece un error, revisa el mensaje y comprueba si la operación quedó registrada antes de repetirla.
+
+*Las capturas utilizan datos de demostración.*
 
 ## Guía
 
