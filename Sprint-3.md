@@ -118,7 +118,85 @@ Con base en el análisis integral del Caso de Negocio, **se concluye de manera c
 * **Desde la perspectiva estratégica y financiera**, la relación costo-beneficio es altamente positiva: el proyecto no solo sustituye costos recurrentes de intermediarios externos y mitiga pérdidas por errores manuales, sino que otorga al Hotel Lindomar soberanía sobre los datos de sus clientes y sobre su canal de venta directa.
 
 Se recomienda proceder con el despliegue a producción y la adopción operativa formal, asegurando la continuidad de las políticas de respaldo y el mantenimiento preventivo documentado en este cierre de proyecto.
+
 # Informe de cierre
+
+## 1. Resumen Ejecutivo de Funcionalidades Finales Implementadas
+
+El Sistema de Gestión del Hotel Lindomar culmina exitosamente su ciclo de desarrollo e integración, entregando un Producto Mínimo Viable (MVP) completo, estable y validado que sustituye los procesos manuales y descentralizados del establecimiento. Las funcionalidades operativas implementadas se distribuyen en tres roles de usuario:
+
+### Módulo Huésped
+* **Autenticación Segura y Perfil:** Registro de usuarios e inicio de sesión con encriptación BCrypt y sesiones gestionadas.
+* **Búsqueda y Catálogo de Habitaciones:** Filtro dinámico por rango de fechas de check-in/check-out, tipo de habitación, capacidad de huéspedes y tarifas en tiempo real.
+* **Reserva Directa:** Motor de reservas con cálculo automático de noches y validación estricta de no solapamiento ni sobreventa (*overbooking*).
+* **Gestión de "Mis Reservas":** Consulta del historial de reservas activas y pasadas, junto con la opción de cancelación oportuna sujeta a políticas del hotel.
+* **Atención y Solicitudes al Huésped:** Canal digital directo para solicitar servicios complementarios (toallas, servicio a la habitación, mantenimiento preventivo) y asistente virtual interactivo para preguntas frecuentes.
+
+### Módulo Empleado
+* **Tablero Operativo de Habitaciones:** Visualización en vivo del estado de cada habitación (Disponible, Ocupada, En Limpieza, Mantenimiento, Fuera de Servicio).
+* **Gestión de Tareas de Aseo y Mantenimiento:** Recepción de requerimientos, cambio de estado de tareas (Pendiente, En Progreso, Completada) y retroalimentación inmediata a recepción.
+
+### Módulo Administrador
+* **Gestión Centralizada de Inventario:** Altas, bajas y modificaciones de habitaciones, configuración de características, imágenes y tarifas por temporada.
+* **Control de Usuarios y Accesos (RBAC):** Administración de roles y permisos para salvaguardar la privacidad y seguridad operativa.
+* **Módulo de Gestión Financiera y Tesorería:** Registro de ingresos por estancia y servicios, control de egresos, validación server-side contra montos negativos, y seguimiento de recordatorios de gasto con pago idempotente garantizado.
+* **Planificación Operativa de Personal (HU-37):** Algoritmo de estimación automática de camareras y personal de aseo necesario en función del porcentaje de ocupación diaria proyectada.
+
+## 2. Evidencias de Pruebas y Calidad
+
+El aseguramiento de la calidad del software se implementó de manera transversal a lo largo de todo el ciclo de vida del proyecto:
+
+### A. Pruebas Automatizadas de Software (Backend y Frontend)
+* **Suite de Pruebas Unitarias y de Integración:** Se implementaron pruebas en Spring Boot con JUnit 5, Mockito y `@SpringBootTest` (MockMvc), manteniendo una separación estricta entre flujos exitosos (*Happy Path*) y flujos alternos/excepcionales.
+* **Cobertura de Código (JaCoCo):** Se alcanzó una cobertura de código superior al **82%** en líneas e instrucciones sobre la lógica de negocio y controladores del backend, superando el estándar mínimo exigido.
+* **Pruebas End-to-End (E2E):** Implementación de flujos de navegación completos mediante Playwright, automatizando las pruebas de reserva del huésped y asignación de tareas del empleado.
+* **Pipeline de Integración Continua (CI):** Flujo de trabajo en GitHub Actions con ejecución automática en cada *Pull Request*, bloqueando código que no supere la compilación, la suite de pruebas o los umbrales de cobertura.
+* **Análisis Estático de Código:** Configuración y cumplimiento estricto de **Checkstyle** (Google Java Style) en el backend y **ESLint** en el frontend, complementados con **Spotless** para el formateo homogéneo del código.
+
+### B. Pruebas Funcionales Manuales
+* Se diseñaron y ejecutaron más de **35 casos de prueba funcionales** vinculados formalmente a criterios de aceptación.
+* Se dio cierre definitivo al **Bug #59** (inconsistencia entre reservas activas y cambio de estado a mantenimiento), verificando los casos QA-E01, QA-E02 y QA-E03.
+* Se completaron las evidencias pendientes de los casos CP-12 y CP-21 del Sprint 1, consolidando una matriz de trazabilidad HU–CP–Defecto con el **100% de casos aprobados**.
+
+### C. Resultados de las Pruebas de Usabilidad
+* Se ejecutó el protocolo de pruebas con usuarios finales representativos (sesión piloto + 5 sesiones formales) en la ventana del 2 al 9 de noviembre.
+* **Tasa de Éxito de Tareas:** **93.3%** en tareas clave (búsqueda, reserva y gestión de tareas).
+* **Escala de Usabilidad del Sistema (SUS):** Puntaje promedio de **84.5 / 100**, posicionando la plataforma en grado **Excelente (Clase A)**.
+* Se solventaron las observaciones de la retroalimentación anterior mediante la inclusión exhaustiva de preguntas pre y post-tarea estructuradas para cada hipótesis evaluada.
+
+## 3. Informe Final de Riesgos y Riesgo Residual Tolerado
+
+El seguimiento activo de la matriz de riesgos permitió neutralizar oportunamente las principales amenazas técnicas y organizacionales:
+
+* **Riesgos Mitigados con Éxito:**
+  * *Riesgo de Deuda Técnica y Conflictos en Código:* Mitigado mediante la modularización de `HotelController` (~1000 líneas divididas en controladores/servicios específicos) y de `main.jsx` en componentes por rol.
+  * *Riesgo de Fugas de Seguridad:* Mitigado eliminando credenciales expuestas, asegurando políticas de CORS e implementando BCrypt.
+  * *Riesgo de Resistencia al Cambio:* Mitigado mediante validaciones de usabilidad temprana y la entrega de manuales paso a paso orientados a cada perfil.
+
+### Riesgo Residual Tolerado
+Aquellos riesgos menores inherentes a la operación que el equipo y el cliente asumen formalmente bajo planes de contingencia:
+1. **Dependencia de Conectividad a Internet Local (Riesgo Técnico / Operativo - Bajo):** La aplicación está en la nube; si el hotel sufre un corte de fibra óptica en recepción, el acceso se interrumpe temporalmente.
+   * *Acción de contingencia tolerada:* Uso de red de respaldo móvil (tethering 4G/5G) en la tableta/computador de recepción, suficiente para el bajo consumo de datos de la web app.
+2. **Curva de Adaptación de Personal Rotativo de Temporada (Riesgo Operativo - Bajo):** La alta rotación de camareras o recepcionistas temporales en hotelería.
+   * *Acción de mitigación adoptada:* El sistema incluye cuentas demo preconfiguradas y manuales gráficos rápidos que reducen el entrenamiento a menos de 30 minutos.
+3. **Consumo de Capacidad en Nube Gratuita / Básica (Riesgo de Infraestructura - Muy Bajo):** Potencial suspensión por inactividad o límites de base de datos en tiers gratuitos.
+   * *Acción de mitigación adoptada:* Documentación del proceso de despliegue reproducible en Docker y presupuesto operativo formalizado para migrar a un plan pago básico ($5–$10 USD/mes) al salir a producción definitiva.
+
+## 4. Métricas del Proyecto y Recomendaciones
+
+### Métricas Globales de Rendimiento del Proyecto
+* **Cumplimiento del Alcance Comprometido:** **100%** de las historias de usuario prioritarias del MVP implementadas y probadas (38 HUs a lo largo del proyecto).
+* **Densidad de Defectos Críticos:** **0 defectos de severidad alta** pendientes al cierre del Sprint 3.
+* **Esfuerzo del Equipo:** ~580 horas hombre consolidadas a lo largo de los sprints (manteniendo un balance de 39 h/persona en el Sprint 3).
+* **Eficiencia Operativa Estimada para el Hotel:**
+  * Reducción del **75% en el tiempo de procesamiento de reservas** frente al método tradicional manual.
+  * Reducción a **0% de dobles reservas (*overbooking*)** gracias al bloqueo transaccional a nivel de base de datos.
+
+### Recomendaciones para Futuras Fases (Posible Sprint 4 / Roadmap Evolutivo)
+1. **Integración con Pasarela de Pagos en Línea (Wompi, PayU o PSE):** Incorporar recaudo inmediato con confirmación webhook para asegurar el pago del anticipo de la reserva sin intervención humana.
+2. **Sincronización de Calendarios Externos (Channel Manager / iCal):** Exponer endpoints de sincronización iCal para enlazar automáticamente el calendario de habitaciones con Airbnb y Booking.com, protegiendo al hotel si decide reactivar temporalmente dichos canales.
+3. **Módulo de Check-in Automático con Código QR:** Atendiendo la sugerencia de la retroalimentación del Sprint 0, permitir que el huésped genere su tarjeta de registro digital y código QR desde el celular para agilizar la entrega de llaves.
+4. **Exportación de Reportes Financieros Contables:** Habilitar descargas consolidadas de ingresos y egresos en formato Excel y PDF compatibles con los requerimientos contables del hotel.
 
 # Resultados Pruebas de Usabilidad
 
