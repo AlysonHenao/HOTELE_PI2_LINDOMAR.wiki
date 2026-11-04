@@ -6,7 +6,7 @@
 
 Hotel Lindomar dispone de un MVP web para consultar habitaciones, gestionar reservas, atender solicitudes, coordinar tareas y registrar movimientos internos del hotel. La entrega académica reúne código, documentación y evidencia de pruebas; la adopción comercial exige cerrar seguridad, continuidad, operación y financiación.
 
-El juicio provisional es **Viable con ajustes**, sujeto a aprobación del PO. El costo inicial presupuestado es COP 28.130.000; los beneficios monetarios no están demostrados con datos del hotel y el escenario base conservador no recupera esa inversión en doce meses.
+El juicio provisional es **Viable con ajustes**, sujeto a aprobación del PO. El presupuesto económico inicial estudiantil es COP 8.500.000 (7.350.000 en especie + 1.150.000 de desembolso supuesto); los beneficios monetarios no están demostrados con datos del hotel y el escenario base conservador no recupera esa inversión en doce meses.
 
 [COMPLETAR: aprobación del resumen, alcance contractual y objetivos medibles; obtener acta del PO y documento maestro].
 
@@ -30,43 +30,42 @@ El público objetivo incluye viajeros que reservan alojamiento y personal que ne
 
 ## 5. Finanzas
 
-### 5.1 Inversión preoperativa
+### 5.1 Inversión preoperativa — escenario estudiantil
 
-Se conserva el presupuesto original. **Supuesto presupuestal; valida el PO:** cantidades, dedicaciones, tarifas y contratación efectiva no están acreditadas por facturas. Cada subtotal se calcula como costo unitario × cantidad.
+**Presupuesto propuesto: COP 8.500.000. Supuesto académico; valida el PO.** Se reemplaza el escenario comercial anterior por uno de desarrollo realizado por cinco estudiantes, con equipos propios y herramientas gratuitas previstas. Las cantidades y tarifas siguientes son supuestos de planeación, no gastos ejecutados, cotizaciones ni salarios contratados. La duración de 3,5 meses se conserva del presupuesto previo y debe cotejarse con la dedicación real.
 
-| **RUBROS** | **UNIDAD** | **COSTO UNITARIO (COP)** | **CANTIDAD** | **SUBTOTAL (COP)** |
-|---|---|---:|:---:|---:|
-| **PERSONAL** | | | | **$ 23.100.000** |
-| Scrum Master / Project Lead (Alyson Henao) | Mes (medio tiempo) | $ 1.600.000 | 3.5 | $ 5.600.000 |
-| Backend & Cloud Architect (José Luis Restrepo) | Mes (medio tiempo) | $ 1.500.000 | 3.5 | $ 5.250.000 |
-| Full-Stack Developer (Julián Jimenez) | Mes (medio tiempo) | $ 1.400.000 | 3.5 | $ 4.900.000 |
-| UX/UI Designer & QA Tester (Emily Cardona) | Mes (medio tiempo) | $ 1.100.000 | 3.5 | $ 3.850.000 |
-| QA Tester & Usability Lead (Fabiola Valencia) | Mes (medio tiempo) | $ 1.000.000 | 3.5 | $ 3.500.000 |
-| **EQUIPOS** | | | | **$ 2.450.000** |
-| Depreciación / Uso de Laptops de desarrollo (5 equipos) | Mes/equipo | $ 120.000 | 17.5 | $ 2.100.000 |
-| Equipos periféricos para pruebas de usabilidad (micrófonos, cámaras de testeo) | Global | $ 350.000 | 1 | $ 350.000 |
-| **LICENCIAS** | | | | **$ 780.000** |
-| Licencias de herramientas de diseño colaborativo (Figma Pro) | Mes / usuario | $ 60.000 | 6 (2 usuarios × 3 meses) | $ 360.000 |
-| Servicios de CI/CD y análisis de código (GitHub Team / Actions adicionales) | Mes | $ 70.000 | 3 | $ 210.000 |
-| Entorno de base de datos y staging para pruebas de integración | Mes | $ 70.000 | 3 | $ 210.000 |
-| **ACTIVOS DIGITALES** | | | | **$ 380.000** |
-| Adquisición de dominio web comercial (.com / .co por 1 año) | Anual | $ 120.000 | 1 | $ 120.000 |
-| Certificados SSL / Gestión DNS Cloudflare | Configuración | $ 0 | 1 | $ 0 |
-| Kit de componentes visuales, iconografía y banco de imágenes hoteleras | Paquete | $ 260.000 | 1 | $ 260.000 |
-| **TRANSPORTE Y LOGÍSTICA** | | | | **$ 520.000** |
-| Desplazamientos para levantamiento de requerimientos y reuniones con PO | Visitas | $ 30.000 | 8 | $ 240.000 |
-| Transporte e insumos para sesiones presenciales de pruebas de usabilidad con usuarios | Sesiones | $ 70.000 | 4 | $ 280.000 |
-| **REGISTRO DE PROPIEDAD INTELECTUAL** | | | | **$ 250.000** |
-| Registro de obra y soporte lógico (Software) ante la DNDA (Trámite gratuito en Colombia) | Trámite | $ 0 | 1 | $ 0 |
-| Gastos notariales, depósito legal de código y asesoría de licenciamiento | Global | $ 250.000 | 1 | $ 250.000 |
-| **PUBLICIDAD Y COMERCIALIZACIÓN** | | | | **$ 650.000** |
-| Material promocional de lanzamiento para huéspedes (Habladores para habitaciones, pendón recepción) | Lote impreso | $ 400.000 | 1 | $ 400.000 |
-| Campaña digital de expectativa y social media para reservas directas | Campaña inicial | $ 250.000 | 1 | $ 250.000 |
-| **TOTAL INVERSIÓN PRE-OPERACIÓN** | | | | **$ 28.130.000** |
+La valoración del trabajo representa **aporte académico en especie**. No se presenta como salario mensual ni como obligación de pago al equipo. El uso de portátiles propios tampoco exige comprarlos de nuevo. Si se acuerda remuneración, compra de equipo o una licencia paga, se debe recalcular el desembolso con el PO.
 
-Verificación: personal = 5.600.000 + 5.250.000 + 4.900.000 + 3.850.000 + 3.500.000 = **23.100.000**. Equipos = 2.100.000 + 350.000 = **2.450.000**. Licencias = 360.000 + 210.000 + 210.000 = **780.000**. Activos = 120.000 + 0 + 260.000 = **380.000**. Logística = 240.000 + 280.000 = **520.000**. Registro/asesoría = 0 + 250.000 = **250.000**. Publicidad = 400.000 + 250.000 = **650.000**.
+| Rubro | Unidad y cantidad supuestas | Valor unitario (COP) | Cálculo del subtotal (COP) | Tipo |
+|---|---|---:|---|---|
+| Coordinación / Scrum Master — Alyson | 3,5 meses de aporte académico | 400.000 | 3,5 × 400.000 = 1.400.000 | En especie |
+| Backend y nube — José Luis | 3,5 meses de aporte académico | 400.000 | 3,5 × 400.000 = 1.400.000 | En especie |
+| Desarrollo full-stack — Julián | 3,5 meses de aporte académico | 400.000 | 3,5 × 400.000 = 1.400.000 | En especie |
+| Diseño y QA — Emily | 3,5 meses de aporte académico | 300.000 | 3,5 × 300.000 = 1.050.000 | En especie |
+| Pruebas y usabilidad — Fabiola | 3,5 meses de aporte académico | 300.000 | 3,5 × 300.000 = 1.050.000 | En especie |
+| **Subtotal personal** | | | **1.400.000 × 3 + 1.050.000 × 2 = 6.300.000** | **En especie** |
+| Uso/depreciación de portátiles propios | 5 equipos × 3,5 meses = 17,5 equipo-mes | 60.000 | 17,5 × 60.000 = 1.050.000 | En especie |
+| Periféricos e insumos de prueba | 1 provisión | 100.000 | 1 × 100.000 = 100.000 | Desembolso previsto |
+| **Subtotal equipos e insumos** | | | **1.050.000 + 100.000 = 1.150.000** | **Mixto** |
+| Licencias de desarrollo/diseño y pruebas locales | 1 conjunto con opciones gratuitas dentro de sus límites | 0 | 1 × 0 = 0 | Sin compra prevista |
+| Dominio anual | 1 año | 120.000 | 1 × 120.000 = 120.000 | Desembolso previsto |
+| Recursos visuales propios o con licencia gratuita compatible | 1 conjunto | 0 | 1 × 0 = 0 | Sin compra prevista |
+| Reuniones y levantamiento con PO | 8 visitas | 30.000 | 8 × 30.000 = 240.000 | Desembolso previsto |
+| Transporte e insumos de usabilidad | 4 sesiones presupuestadas, no sesiones acreditadas | 70.000 | 4 × 70.000 = 280.000 | Desembolso previsto |
+| **Subtotal transporte y logística** | | | **240.000 + 280.000 = 520.000** | **Desembolso previsto** |
+| Gestión documental/licenciamiento por el equipo, sin asesoría externa contratada | 1 actividad | 0 | 1 × 0 = 0 | Sin compra prevista |
+| Material promocional básico | 1 lote | 160.000 | 1 × 160.000 = 160.000 | Desembolso previsto |
+| Difusión de lanzamiento | 1 provisión | 250.000 | 1 × 250.000 = 250.000 | Desembolso previsto |
+| **Subtotal difusión** | | | **160.000 + 250.000 = 410.000** | **Desembolso previsto** |
+| **TOTAL ECONÓMICO PREOPERACIONAL** | | | **6.300.000 + 1.150.000 + 0 + 120.000 + 520.000 + 0 + 410.000 = 8.500.000** | **En especie + desembolsos** |
 
-Total = 23.100.000 + 2.450.000 + 780.000 + 380.000 + 520.000 + 250.000 + 650.000 = **COP 28.130.000**. Las tarifas cero son supuestos del presupuesto original; no prueban que un servicio ya esté contratado ni que un certificado esté instalado.
+**Composición:** aporte académico y uso de equipos = 6.300.000 + 1.050.000 = **COP 7.350.000 en especie**. Desembolso inicial previsto = 100.000 + 120.000 + 240.000 + 280.000 + 160.000 + 250.000 = **COP 1.150.000**. Total = 7.350.000 + 1.150.000 = **COP 8.500.000**. El desembolso se reduce si el PO confirma recursos prestados, traslados remotos o difusión propia; no se da por realizado ni financiado.
+
+Reducción frente al escenario anterior = 28.130.000 − 8.500.000 = **COP 19.630.000**, equivalente a 19.630.000 ÷ 28.130.000 × 100 = **69,78 %**. La rebaja resulta de cambiar el alcance y la valoración del escenario a uno estudiantil; no acredita una reducción observada en costos reales.
+
+Las partidas de valor cero significan **sin compra prevista en este escenario**, no gratuidad garantizada de servicios comerciales. Se debe comprobar que las funciones, cuotas y licencias gratuitas elegidas cubran el trabajo, sin presuponer suscripciones Pro, beneficios estudiantiles aprobados ni asesoría jurídica gratuita. La operación AWS se presupuesta por separado y no se considera gratuita.
+
+[COMPLETAR: validar con PO la duración de 3,5 meses, valoración de aportes, disponibilidad de equipos propios, herramientas/licencias, cotizaciones y partidas de caja del presupuesto estudiantil; obtener acuerdo del equipo y PO].
 
 ### 5.2 Operación mensual en AWS
 
@@ -103,25 +102,25 @@ Los ahorros previamente propuestos por sobreventa y limpieza se excluyen del ben
 
 ### 5.4 Proyección económica de doce meses
 
-**Supuesto conservador, valida el PO:** inversión económica completa al mes 0; ahorros reconocidos Aₘ = 0 mientras no se acrediten; Vₘ se deja explícito, nunca se presume consumo gratuito. Meses relativos a la puesta en operación, aún sin fecha real. Cada fila usa **flujo acumulado = −28.130.000 + suma(Aₘ − 216.028 − Vₘ)**.
+**Supuesto conservador, valida el PO:** inversión económica completa al mes 0; ahorros reconocidos Aₘ = 0 mientras no se acrediten; Vₘ se deja explícito, nunca se presume consumo gratuito. Meses relativos a la puesta en operación, aún sin fecha real. Cada fila usa **flujo acumulado = −8.500.000 + suma(Aₘ − 216.028 − Vₘ)**.
 
 | Mes | Inversión (COP) | Operación (COP) | Ahorros reconocidos | Flujo acumulado (COP) |
 |---|---:|---|---:|---|
-| 0 | 28.130.000 | 0 (sin operación) | 0 | −28.130.000 |
-| 1 | 0 | 216.028 + V1 | 0 | −28.130.000 − 1 × 216.028 − ΣV(1…1) = −28.346.028 − ΣV(1…1) |
-| 2 | 0 | 216.028 + V2 | 0 | −28.130.000 − 2 × 216.028 − ΣV(1…2) = −28.562.056 − ΣV(1…2) |
-| 3 | 0 | 216.028 + V3 | 0 | −28.130.000 − 3 × 216.028 − ΣV(1…3) = −28.778.084 − ΣV(1…3) |
-| 4 | 0 | 216.028 + V4 | 0 | −28.130.000 − 4 × 216.028 − ΣV(1…4) = −28.994.112 − ΣV(1…4) |
-| 5 | 0 | 216.028 + V5 | 0 | −28.130.000 − 5 × 216.028 − ΣV(1…5) = −29.210.140 − ΣV(1…5) |
-| 6 | 0 | 216.028 + V6 | 0 | −28.130.000 − 6 × 216.028 − ΣV(1…6) = −29.426.168 − ΣV(1…6) |
-| 7 | 0 | 216.028 + V7 | 0 | −28.130.000 − 7 × 216.028 − ΣV(1…7) = −29.642.196 − ΣV(1…7) |
-| 8 | 0 | 216.028 + V8 | 0 | −28.130.000 − 8 × 216.028 − ΣV(1…8) = −29.858.224 − ΣV(1…8) |
-| 9 | 0 | 216.028 + V9 | 0 | −28.130.000 − 9 × 216.028 − ΣV(1…9) = −30.074.252 − ΣV(1…9) |
-| 10 | 0 | 216.028 + V10 | 0 | −28.130.000 − 10 × 216.028 − ΣV(1…10) = −30.290.280 − ΣV(1…10) |
-| 11 | 0 | 216.028 + V11 | 0 | −28.130.000 − 11 × 216.028 − ΣV(1…11) = −30.506.308 − ΣV(1…11) |
-| 12 | 0 | 216.028 + V12 | 0 | −28.130.000 − 12 × 216.028 − ΣV(1…12) = −30.722.336 − ΣV(1…12) |
+| 0 | 8.500.000 | 0 (sin operación) | 0 | −8.500.000 |
+| 1 | 0 | 216.028 + V1 | 0 | −8.500.000 − 1 × 216.028 − ΣV(1…1) = −8.716.028 − ΣV(1…1) |
+| 2 | 0 | 216.028 + V2 | 0 | −8.500.000 − 2 × 216.028 − ΣV(1…2) = −8.932.056 − ΣV(1…2) |
+| 3 | 0 | 216.028 + V3 | 0 | −8.500.000 − 3 × 216.028 − ΣV(1…3) = −9.148.084 − ΣV(1…3) |
+| 4 | 0 | 216.028 + V4 | 0 | −8.500.000 − 4 × 216.028 − ΣV(1…4) = −9.364.112 − ΣV(1…4) |
+| 5 | 0 | 216.028 + V5 | 0 | −8.500.000 − 5 × 216.028 − ΣV(1…5) = −9.580.140 − ΣV(1…5) |
+| 6 | 0 | 216.028 + V6 | 0 | −8.500.000 − 6 × 216.028 − ΣV(1…6) = −9.796.168 − ΣV(1…6) |
+| 7 | 0 | 216.028 + V7 | 0 | −8.500.000 − 7 × 216.028 − ΣV(1…7) = −10.012.196 − ΣV(1…7) |
+| 8 | 0 | 216.028 + V8 | 0 | −8.500.000 − 8 × 216.028 − ΣV(1…8) = −10.228.224 − ΣV(1…8) |
+| 9 | 0 | 216.028 + V9 | 0 | −8.500.000 − 9 × 216.028 − ΣV(1…9) = −10.444.252 − ΣV(1…9) |
+| 10 | 0 | 216.028 + V10 | 0 | −8.500.000 − 10 × 216.028 − ΣV(1…10) = −10.660.280 − ΣV(1…10) |
+| 11 | 0 | 216.028 + V11 | 0 | −8.500.000 − 11 × 216.028 − ΣV(1…11) = −10.876.308 − ΣV(1…11) |
+| 12 | 0 | 216.028 + V12 | 0 | −8.500.000 − 12 × 216.028 − ΣV(1…12) = −11.092.336 − ΣV(1…12) |
 
-Operación fija anual = 12 × 216.028 = **COP 2.592.336**. Necesidad económica bruta a doce meses = 28.130.000 + 2.592.336 + ΣV = **COP 30.722.336 + ΣV**. No significa deuda requerida: descontar inversiones ya pagadas y aportes confirmados. En caja, si el dominio del primer año ya se pagó al mes 0, evitar duplicarlo: 30.722.336 − 120.000 = **COP 30.602.336 + ΣV**, antes de otros ajustes contables/tributarios. [COMPLETAR: gastos ya incurridos, efectivo disponible, aportes, impuestos y flujo de caja real; obtener PO].
+Operación fija anual = 12 × 216.028 = **COP 2.592.336**. Necesidad económica bruta a doce meses = 8.500.000 + 2.592.336 + ΣV = **COP 11.092.336 + ΣV**. Incluye el aporte en especie y no equivale a financiación en efectivo. **Necesidad bruta de caja del escenario estudiantil**, suponiendo que los aportes en especie no se remuneran y el dominio inicial se paga al mes 0: 1.150.000 + 2.592.336 − 120.000 = **COP 3.622.336 + ΣV**. Descontar gastos ya pagados y efectivo/aportes monetarios confirmados; agregar impuestos y cualquier cambio acordado en remuneración. No restar nuevamente los aportes en especie de esta cifra de caja. [COMPLETAR: gastos ya incurridos, efectivo disponible, aportes, impuestos y flujo de caja real; obtener PO].
 
 ### 5.5 Escenarios, equilibrio, payback y financiación
 
@@ -131,13 +130,13 @@ Operación fija anual = 12 × 216.028 = **COP 2.592.336**. Necesidad económica 
 |---|---|---|---|
 | Pesimista: sin OTA y sin ahorros demostrados; V más alto por definir | 0 | −216.028 − V | No hay payback con N ≤ 0 |
 | Base conservador: no reconocer ahorros no verificados | 0 | −216.028 − V | No hay payback hasta demostrar beneficios |
-| Optimista condicional: migración OTA al 18 % | 15.000.000 × 35 % × 18 % = 945.000 | 945.000 − 216.028 − V = 728.972 − V | 28.130.000 ÷ (728.972 − V), si positivo |
+| Optimista condicional: migración OTA al 18 % | 15.000.000 × 35 % × 18 % = 945.000 | 945.000 − 216.028 − V = 728.972 − V | 8.500.000 ÷ (728.972 − V), si positivo |
 
-Sensibilidad adicional al 15 %: N = 787.500 − 216.028 − V = **571.472 − V**. Con V = 0 únicamente como límite matemático, no costo real, payback = 28.130.000 ÷ 571.472 = **49,22 meses**; al 18 % = 28.130.000 ÷ 728.972 = **38,59 meses**. Los costos variables alargan esos plazos; se elimina el payback 15–17 meses sin beneficio neto verificable.
+Sensibilidad adicional al 15 %: N = 787.500 − 216.028 − V = **571.472 − V**. Con V = 0 únicamente como límite matemático, no costo real, payback = 8.500.000 ÷ 571.472 = **14,87 meses**; al 18 % = 8.500.000 ÷ 728.972 = **11,66 meses**. Este payback recupera el valor económico total de 8.500.000, incluidos aportes en especie; no se confunde con recuperar solo el desembolso inicial de 1.150.000. Los costos variables alargan esos plazos; se elimina el payback 15–17 meses sin beneficio neto verificable.
 
-**Equilibrio operativo:** A ≥ 216.028 + V al mes. Si se valida F = 15.000.000 y comisión 15 %, q mínimo = (216.028 + V) ÷ (15.000.000 × 0,15); con V = 0 como límite = **9,60 %**. Al 18 %, q mínimo = (216.028 + V) ÷ 2.700.000; límite = **8,00 %**. **Recuperación en doce meses:** A ≥ 28.130.000 ÷ 12 + 216.028 + V = **2.560.194,67 + V** por mes, superior al ahorro OTA ilustrativo. No confundir equilibrio operativo con recuperación de la inversión.
+**Equilibrio operativo:** A ≥ 216.028 + V al mes. Si se valida F = 15.000.000 y comisión 15 %, q mínimo = (216.028 + V) ÷ (15.000.000 × 0,15); con V = 0 como límite = **9,60 %**. Al 18 %, q mínimo = (216.028 + V) ÷ 2.700.000; límite = **8,00 %**. **Recuperación en doce meses:** A ≥ 8.500.000 ÷ 12 + 216.028 + V = **924.361,33 + V** por mes. El ahorro OTA ilustrativo de 945.000 solo superaría ese umbral si V ≤ 945.000 − 924.361,33 = **20.638,67 COP/mes**, y únicamente si el hotel valida que ese ahorro es realizable. No confundir equilibrio operativo con recuperación de la inversión.
 
-**Burn rate neto operativo:** max(0, 216.028 + V − A) COP/mes. **Runway:** efectivo disponible después de inversión ÷ burn rate; si burn rate es cero, no hay agotamiento por este flujo, pero siguen pendientes reservas y otros gastos. **Financiación requerida:** max(0, pagos pendientes de inversión + egresos de caja de doce meses − ahorros realizables − efectivo/aportes confirmados). [COMPLETAR: fuente de financiamiento, condiciones, aportes y caja inicial; obtener PO]. No se inventa una duración de runway sin caja disponible.
+**Burn rate neto operativo:** max(0, 216.028 + V − A) COP/mes. **Runway:** efectivo disponible después de inversión ÷ burn rate; si burn rate es cero, no hay agotamiento por este flujo, pero siguen pendientes reservas y otros gastos. **Financiación requerida:** max(0, desembolsos pendientes de preoperación (base supuesta: 1.150.000, sin aportes en especie) + egresos de caja de doce meses − ahorros realizables − efectivo/aportes confirmados). [COMPLETAR: fuente de financiamiento, condiciones, aportes y caja inicial; obtener PO]. No se inventa una duración de runway sin caja disponible.
 
 ## 6. Riesgos
 

@@ -126,6 +126,8 @@ Cada entrada copia un pendiente del borrador e indica la página donde resolverl
 - **P092** · [Sprint-3-Pruebas-de-Usabilidad](Sprint-3-Pruebas-de-Usabilidad) · [COMPLETAR: formularios y exportación anonimizada de respuestas; obtener Fabiola]
 - **P093** · [Sprint-3-Pruebas-de-Usabilidad](Sprint-3-Pruebas-de-Usabilidad) · [COMPLETAR: PR/SHA, participante, tarea y resultado antes/después; obtener QA]
 
+- **Presupuesto estudiantil** · [Caso de negocio](Sprint-3-Caso-de-Negocio) · [COMPLETAR: validar con PO la duración de 3,5 meses, valoración de aportes, disponibilidad de equipos propios, herramientas/licencias, cotizaciones y partidas de caja del presupuesto estudiantil; obtener acuerdo del equipo y PO]
+
 ## 2. Contradicciones corregidas
 
 | Antes | Corrección en el borrador |
@@ -136,7 +138,7 @@ Cada entrada copia un pendiente del borrador e indica la página donde resolverl
 | Doble pago implícito del dominio | Se distingue proyección económica de caja y se evita duplicar el dominio del primer año ya presupuestado en preoperación. |
 | Operación 350.000–500.000 sin tabla | Se reemplaza por la base fija con cálculo y costos variables explícitos. |
 | Ahorros OTA calculados sobre ventas equivocadas | Se calcula 15.000.000 × 35 % × 15–18 % = 787.500–945.000; si no hay OTA usada, el beneficio es cero. |
-| Beneficio bruto presentado como neto y payback 15–17 meses | Se deduce operación más variables; sensibilidad matemática da 49,22 o 38,59 meses con V=0, no un pronóstico real. |
+| Beneficio bruto presentado como neto y payback 15–17 meses | Se deduce operación más variables; sensibilidad del escenario estudiantil da 14,87 o 11,66 meses con V=0, no un pronóstico real. |
 | Viabilidad total sin fondos ni beneficios probados | Juicio provisional Viable con ajustes y condiciones; se explica cuándo la dimensión económica sería inviable. |
 | Inventario limitado a R1/R2/R4 | Se incorporan R1–R7 y mercado, legal/datos y financiero/TRM; matriz y RACI quedan propuestas pendientes de escala/aprobación oficial. |
 | Riesgos técnicos omitidos del residual | R1/R2/R4 quedan abiertos y condicionados; no se inventa tolerancia firmada del PO ni nube gratuita. |
@@ -167,3 +169,7 @@ El [guion por integrante](Sprint-3-Ceremonias#guion-propuesto-de-sustentación--
 ## 4. Criterio para finalizar
 
 Un pendiente se cierra cuando exista el dato o evidencia, se compruebe su acceso y se actualicen todas las páginas afectadas. El PO valida supuestos, presupuesto, viabilidad y aceptación. Registrar PR/SHA cuando se trate de implementación; no sustituir un marcador por una afirmación sin fuente.
+
+## Actualización solicitada: escenario estudiantil
+
+Por solicitud de Julián, el borrador reemplaza el presupuesto comercial por **COP 8.500.000**, con supuestos a validar por PO. Se distinguen COP 7.350.000 en especie y COP 1.150.000 de desembolsos previstos. Se recalculan las doce filas de proyección, financiación, umbral de recuperación, sensibilidad de payback, cierre y guion. La página Sprint-3 anterior conserva el presupuesto histórico como antecedente y enlaza el escenario vigente del borrador.

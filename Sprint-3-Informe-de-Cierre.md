@@ -42,7 +42,7 @@ No consta aceptación formal de riesgo residual por el PO. Se registran condicio
 
 ## 4. Sostenibilidad y condiciones de entrega
 
-No se presupone nube gratuita. Operación de referencia previa = COP 212.028; dominio corregido: 212.028 − 6.000 + 120.000 ÷ 12 = **COP 216.028/mes + variables**, supuesto a validar por PO. La inversión presupuestada conserva COP 28.130.000 con suma comprobada en el caso de negocio. No existe recuperación demostrada de la inversión mientras no se acrediten ahorros netos y financiación.
+No se presupone nube gratuita. Operación de referencia previa = COP 212.028; dominio corregido: 212.028 − 6.000 + 120.000 ÷ 12 = **COP 216.028/mes + variables**, supuesto a validar por PO. El presupuesto estudiantil propuesto suma COP 8.500.000 = 7.350.000 de aportes en especie + 1.150.000 de desembolsos previstos, con cálculo en el caso de negocio y validación pendiente del PO. No existe recuperación demostrada de la inversión mientras no se acrediten ahorros netos y financiación.
 
 Juicio provisional: **Viable con ajustes**, condicionado a evidencia técnica, operación segura, adopción y fondos. Puede pasar a Inviable económicamente si no se validan financiación y beneficios. Antes de uso real: HTTPS verificado, cuentas demo retiradas, secretos gestionados, copias externas probadas, política de datos, soporte y entrenamiento real.
 
