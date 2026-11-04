@@ -76,21 +76,37 @@ Costos adicionales según el consumo de recursos y las necesidades de soporte.
 
 Evaluación cualitativa del entorno de demostración en GCP para los riesgos a cargo de José Luis Restrepo. La probabilidad y el impacto son estimaciones del equipo técnico, no frecuencias medidas.
 
+![Matriz 5 × 5 de probabilidad e impacto. R1 y R2: posible (3) por impacto mayor (4), 12 puntos, alto. R4: probable (4) por impacto mayor (4), 16 puntos, alto.](https://raw.githubusercontent.com/wiki/AlysonHenao/HOTELE_PI2_LINDOMAR/sprint3-matriz-probabilidad-impacto.png)
+
+La escala visual representa la probabilidad media como **posible (3)**, la alta como **probable (4)** y el impacto alto como **mayor (4)**. El producto de ambos valores conserva la clasificación alta de los tres riesgos.
+
+<details>
+<summary>Ver evaluación y justificación en texto</summary>
+
 | Código | Probabilidad | Impacto | Nivel | Justificación |
 |---|---|---|---|---|
 | R1 | Media | Alto | Alto | Los contenedores tienen comprobaciones de salud y reinicio automático, pero la aplicación depende de una sola máquina. |
 | R2 | Media | Alto | Alto | El volumen y la copia previa protegen frente a ciertos fallos del despliegue. La copia en la misma máquina no cubre la pérdida de ese disco ni los cambios posteriores al respaldo. |
 | R4 | Alta | Alto | Alto | BCrypt y los permisos por rol reducen el riesgo. La demo pública en GCP todavía usa HTTP y conserva cuentas de demostración; no debe recibir credenciales ni datos reales. |
 
+</details>
+
 ## Matriz RACI
 
 Propuesta operativa para estos tres riesgos: **R** ejecuta la respuesta, **A** coordina y valida el cierre, **C** aporta criterio y **I** recibe el estado.
+
+![Matriz RACI de R1, R2 y R4. José Luis Restrepo ejecuta la respuesta y Alyson Henao valida el cierre. Los consultados e informados se detallan en la tabla de texto.](https://raw.githubusercontent.com/wiki/AlysonHenao/HOTELE_PI2_LINDOMAR/sprint3-matriz-raci.png)
+
+<details>
+<summary>Ver asignaciones RACI en texto</summary>
 
 | Código | R — Responsable | A — Aprobación | C — Consulta | I — Informado |
 |---|---|---|---|---|
 | R1 | José Luis Restrepo | Alyson Henao | Julián Jiménez | Equipo y recepción |
 | R2 | José Luis Restrepo | Alyson Henao | Julián Jiménez y Fabiola Valencia | Equipo y recepción |
 | R4 | José Luis Restrepo | Alyson Henao | Julián Jiménez y Fabiola Valencia | Equipo y personal afectado |
+
+</details>
 
 ## Estrategias de Mitigación
 
