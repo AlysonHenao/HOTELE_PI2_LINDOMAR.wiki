@@ -68,10 +68,29 @@ Costos adicionales según el consumo de recursos y las necesidades de soporte.
 ## Inventario de Riesgos
 |**Código**|**Riesgo**|**Descripción**|
 |---|---|---|
+| R1 | Indisponibilidad del servicio en la nube | Si la instancia o sus contenedores dejan de responder, huéspedes y personal pierden temporalmente el acceso a reservas y tareas. |
+| R2 | Pérdida o corrupción de datos en PostgreSQL | Un fallo de almacenamiento, una actualización o un cambio accidental puede afectar reservas, cuentas y registros operativos. |
+| R4 | Accesos no autorizados o exposición de credenciales | El uso indebido de una sesión, credenciales conocidas o tráfico sin cifrar puede exponer datos o permitir cambios no autorizados. |
 
-## Matriz de Probablidad e Impacto
+## Matriz de Probabilidad e Impacto
+
+Evaluación cualitativa del entorno de demostración en GCP para los riesgos a cargo de José Luis Restrepo. La probabilidad y el impacto son estimaciones del equipo técnico, no frecuencias medidas.
+
+| Código | Probabilidad | Impacto | Nivel | Justificación |
+|---|---|---|---|---|
+| R1 | Media | Alto | Alto | Los contenedores tienen comprobaciones de salud y reinicio automático, pero la aplicación depende de una sola máquina. |
+| R2 | Media | Alto | Alto | El volumen y la copia previa protegen frente a ciertos fallos del despliegue. La copia en la misma máquina no cubre la pérdida de ese disco ni los cambios posteriores al respaldo. |
+| R4 | Alta | Alto | Alto | BCrypt y los permisos por rol reducen el riesgo. La demo pública en GCP todavía usa HTTP y conserva cuentas de demostración; no debe recibir credenciales ni datos reales. |
 
 ## Matriz RACI
+
+Propuesta operativa para estos tres riesgos: **R** ejecuta la respuesta, **A** coordina y valida el cierre, **C** aporta criterio y **I** recibe el estado.
+
+| Código | R — Responsable | A — Aprobación | C — Consulta | I — Informado |
+|---|---|---|---|---|
+| R1 | José Luis Restrepo | Alyson Henao | Julián Jiménez | Equipo y recepción |
+| R2 | José Luis Restrepo | Alyson Henao | Julián Jiménez y Fabiola Valencia | Equipo y recepción |
+| R4 | José Luis Restrepo | Alyson Henao | Julián Jiménez y Fabiola Valencia | Equipo y personal afectado |
 
 ## Estrategias de Mitigación
 
@@ -79,13 +98,15 @@ Para cada riesgo que identificamos en nuestro proyecto, definimos una estrategia
 
 | Código | Riesgo | Nivel | Nuestra Estrategia Preventiva | Nuestro Plan de Contingencia (Reactivo) | Responsable del Equipo |
 |---|---|:---:|---|---|---|
-| **R1** | Indisponibilidad o caída de nuestra instancia en AWS EC2 | Alto | Configuramos el reinicio automático en nuestros contenedores Docker (`restart: unless-stopped`) y verificamos el estado de los servicios en cada despliegue. | **Disparador:** Caída del servicio o error 502/504.<br>**Acción:** Revertimos a nuestra versión estable anterior en Amazon ECR y reiniciamos los contenedores mientras recepción opera temporalmente las reservas.<br>**Tiempo de respuesta:** < 15 min. | **José Luis Restrepo** (Backend & Cloud Architect) |
-| **R2** | Pérdida o corrupción de datos en PostgreSQL | Alto | Mantenemos la base de datos en un volumen persistente sin exposición directa a internet y generamos una copia de seguridad antes de cada actualización. | **Disparador:** Fallo de integridad en la base de datos.<br>**Acción:** Restauramos nuestra última copia de seguridad previa al despliegue y verificamos las reservas activas.<br>**Tiempo de respuesta:** < 30 min. | **José Luis Restrepo** (Backend & Cloud Architect) |
+| **R1** | Indisponibilidad del servicio en la nube | Alto | En GCP, Docker reinicia los servicios y verifica su salud. Se conservan las imágenes anteriores para revertir la aplicación. | **Disparador:** la web no responde, presenta errores 502/504 o un servicio deja de estar saludable.<br>**Acción:** revisar el estado de la VM y los contenedores; si coincide con una actualización fallida, revertir frontend y backend sin reemplazar PostgreSQL. Verificar la página y el catálogo antes de reanudar la operación. Recepción registra las reservas temporalmente por el canal acordado.<br>**Objetivo de respuesta inicial:** 15 min. | **José Luis Restrepo** (Backend & Cloud Architect) |
+| **R2** | Pérdida o corrupción de datos en PostgreSQL | Alto | PostgreSQL usa un volumen persistente sin puerto público. En la actualización del Sprint 3 se generó una copia previa y se probó su restauración en una base aislada. Quedan pendientes las copias automáticas externas. | **Disparador:** pérdida de registros, errores de integridad o fallo del disco.<br>**Acción:** pausar escrituras, conservar el estado afectado y restaurar primero en una base separada. Verificar reservas activas, conciliar los cambios posteriores al respaldo y coordinar la recuperación con recepción.<br>**Objetivo de respuesta inicial:** 30 min. | **José Luis Restrepo** (Backend & Cloud Architect) |
 | **R3** | Sobreventa (*Overbooking*) o paso de habitaciones reservadas a mantenimiento | Moderado | Implementamos validaciones en el servidor que bloquean fechas solapadas e impiden pasar a *Mantenimiento* o eliminar habitaciones con reservas activas (cierre del Bug #59). | **Disparador:** Conflicto de disponibilidad en recepción.<br>**Acción:** Reubicamos al huésped en una habitación equivalente disponible desde nuestro panel de Administrador.<br>**Tiempo de respuesta:** Inmediato en check-in. | **Julián Jiménez** (Full-Stack Developer) |
-| **R4** | Accesos no autorizados o exposición de credenciales | Alto | Encriptamos las contraseñas con BCrypt (HU-22), validamos los roles RBAC en nuestro backend (HU-24), resguardamos las credenciales en AWS Parameter Store y habilitamos HTTPS. | **Disparador:** Detección de intento de acceso no autorizado.<br>**Acción:** Revocamos el rol desde *Equipo y usuarios*, rotamos nuestras credenciales en Parameter Store y forzamos un nuevo inicio de sesión.<br>**Tiempo de respuesta:** < 20 min. | **José Luis Restrepo** (Backend & Cloud Architect) |
+| **R4** | Accesos no autorizados o exposición de credenciales | Alto | Las contraseñas se almacenan con hash BCrypt y el servidor valida permisos por rol (HU-24). En GCP, el secreto de PostgreSQL está en un archivo accesible solo por el administrador del servidor. Antes de uso real se deben habilitar HTTPS, retirar las cuentas demo y gestionar los secretos fuera de la VM. | **Disparador:** actividad no autorizada, sesión comprometida o divulgación de una credencial.<br>**Acción:** restringir el acceso afectado, invalidar sesiones, rotar las credenciales comprometidas y revisar registros antes de restablecer el acceso.<br>**Objetivo de respuesta inicial:** 20 min. | **José Luis Restrepo** (Backend & Cloud Architect) |
 | **R5** | Errores de uso o curva de aprendizaje del personal del hotel | Moderado | Validamos nuestra interfaz mediante pruebas de usabilidad con usuarios reales, entregamos nuestro Manual de Usuario con Guía Rápida e incluimos cuentas de demostración. | **Disparador:** Ingreso de personal nuevo o dudas operativas en recepción.<br>**Acción:** Realizamos una capacitación guiada de 30 minutos utilizando nuestras cuentas demo y el manual paso a paso.<br>**Tiempo de respuesta:** < 1 turno laboral. | **Fabiola Valencia** (QA & Usability Lead) / **Emily Cardona** (UX/UI Designer) |
 | **R6** | Corte de conectividad a internet local en el hotel | Bajo (Residual) | Construimos una aplicación web ligera de bajo consumo de datos que no requiere descargas pesadas. | **Disparador:** Caída del proveedor local de internet.<br>**Acción:** Conectamos el equipo o tablet de recepción a una red móvil (4G/5G) para mantener el acceso a nuestra plataforma en la nube.<br>**Tiempo de respuesta:** < 5 min. | **Alyson Henao** (Scrum Master) |
 | **R7** | Introducción de defectos en los cambios finales | Moderado | Ejecutamos nuestro pipeline de CI en GitHub Actions (Checkstyle, ESLint, pruebas con cobertura JaCoCo > 82% y pruebas E2E con Playwright) antes de aprobar cada Pull Request. | **Disparador:** Fallo en nuestras pruebas automáticas de CI.<br>**Acción:** Bloqueamos la fusión a `main`, corregimos el defecto en la rama y volvemos a ejecutar nuestra suite.<br>**Tiempo de respuesta:** < 1 hora. | **Fabiola Valencia** (QA Tester) / **Julián Jiménez** (Full-Stack Developer) |
+
+**Evidencia del entorno GCP:** despliegue de [`aa3fcf3`](https://github.com/AlysonHenao/HOTELE_PI2_LINDOMAR/commit/aa3fcf3faf7abb96fa4a5c50687ed18fed8804f3) del 4 de noviembre de 2026. Se comprobó la salud de los tres contenedores y se conservó el volumen de PostgreSQL con las tres reservas existentes. Los tiempos indicados son objetivos de respuesta, no resultados medidos en un simulacro.
 
 # Viabilidad del Proyecto
 
