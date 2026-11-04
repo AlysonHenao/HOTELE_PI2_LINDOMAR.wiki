@@ -75,6 +75,18 @@ Costos adicionales según el consumo de recursos y las necesidades de soporte.
 
 ## Estrategias de Mitigación
 
+Para cada riesgo que identificamos en nuestro proyecto, definimos una estrategia preventiva (para reducir su probabilidad de ocurrencia) y un plan reactivo de contingencia (para contener su impacto en caso de presentarse), asignando un responsable directo dentro de nuestro equipo:
+
+| Código | Riesgo | Nivel | Nuestra Estrategia Preventiva | Nuestro Plan de Contingencia (Reactivo) | Responsable del Equipo |
+|---|---|:---:|---|---|---|
+| **R1** | Indisponibilidad o caída de nuestra instancia en AWS EC2 | Alto | Configuramos el reinicio automático en nuestros contenedores Docker (`restart: unless-stopped`) y verificamos el estado de los servicios en cada despliegue. | **Disparador:** Caída del servicio o error 502/504.<br>**Acción:** Revertimos a nuestra versión estable anterior en Amazon ECR y reiniciamos los contenedores mientras recepción opera temporalmente las reservas.<br>**Tiempo de respuesta:** < 15 min. | **José Luis Restrepo** (Backend & Cloud Architect) |
+| **R2** | Pérdida o corrupción de datos en PostgreSQL | Alto | Mantenemos la base de datos en un volumen persistente sin exposición directa a internet y generamos una copia de seguridad antes de cada actualización. | **Disparador:** Fallo de integridad en la base de datos.<br>**Acción:** Restauramos nuestra última copia de seguridad previa al despliegue y verificamos las reservas activas.<br>**Tiempo de respuesta:** < 30 min. | **José Luis Restrepo** (Backend & Cloud Architect) |
+| **R3** | Sobreventa (*Overbooking*) o paso de habitaciones reservadas a mantenimiento | Moderado | Implementamos validaciones en el servidor que bloquean fechas solapadas e impiden pasar a *Mantenimiento* o eliminar habitaciones con reservas activas (cierre del Bug #59). | **Disparador:** Conflicto de disponibilidad en recepción.<br>**Acción:** Reubicamos al huésped en una habitación equivalente disponible desde nuestro panel de Administrador.<br>**Tiempo de respuesta:** Inmediato en check-in. | **Julián Jiménez** (Full-Stack Developer) |
+| **R4** | Accesos no autorizados o exposición de credenciales | Alto | Encriptamos las contraseñas con BCrypt (HU-22), validamos los roles RBAC en nuestro backend (HU-24), resguardamos las credenciales en AWS Parameter Store y habilitamos HTTPS. | **Disparador:** Detección de intento de acceso no autorizado.<br>**Acción:** Revocamos el rol desde *Equipo y usuarios*, rotamos nuestras credenciales en Parameter Store y forzamos un nuevo inicio de sesión.<br>**Tiempo de respuesta:** < 20 min. | **José Luis Restrepo** (Backend & Cloud Architect) |
+| **R5** | Errores de uso o curva de aprendizaje del personal del hotel | Moderado | Validamos nuestra interfaz mediante pruebas de usabilidad con usuarios reales, entregamos nuestro Manual de Usuario con Guía Rápida e incluimos cuentas de demostración. | **Disparador:** Ingreso de personal nuevo o dudas operativas en recepción.<br>**Acción:** Realizamos una capacitación guiada de 30 minutos utilizando nuestras cuentas demo y el manual paso a paso.<br>**Tiempo de respuesta:** < 1 turno laboral. | **Fabiola Valencia** (QA & Usability Lead) / **Emily Cardona** (UX/UI Designer) |
+| **R6** | Corte de conectividad a internet local en el hotel | Bajo (Residual) | Construimos una aplicación web ligera de bajo consumo de datos que no requiere descargas pesadas. | **Disparador:** Caída del proveedor local de internet.<br>**Acción:** Conectamos el equipo o tablet de recepción a una red móvil (4G/5G) para mantener el acceso a nuestra plataforma en la nube.<br>**Tiempo de respuesta:** < 5 min. | **Alyson Henao** (Scrum Master) |
+| **R7** | Introducción de defectos en los cambios finales | Moderado | Ejecutamos nuestro pipeline de CI en GitHub Actions (Checkstyle, ESLint, pruebas con cobertura JaCoCo > 82% y pruebas E2E con Playwright) antes de aprobar cada Pull Request. | **Disparador:** Fallo en nuestras pruebas automáticas de CI.<br>**Acción:** Bloqueamos la fusión a `main`, corregimos el defecto en la rama y volvemos a ejecutar nuestra suite.<br>**Tiempo de respuesta:** < 1 hora. | **Fabiola Valencia** (QA Tester) / **Julián Jiménez** (Full-Stack Developer) |
+
 # Viabilidad del Proyecto
 
 ## Análisis
@@ -202,7 +214,70 @@ Aquellos riesgos menores inherentes a la operación que el equipo y el cliente a
 
 ## Protocolo
 
+### 1. Aplicación de Nuestro Protocolo y Alcance
+Durante el Sprint 3 ejecutamos nuestras pruebas de usabilidad tomando como base el protocolo que diseñamos en el Sprint 2 e incorporando las mejoras de retroalimentación: formulamos preguntas previas de contexto, preguntas de expectativa (pre-tarea), evaluación de facilidad inmediata (post-tarea de 1 a 5), cuestionario SUS y entrevista final de cierre.
+- **Moderadora de las sesiones:** Fabiola Valencia.
+- **Consentimientos informados:** Antes de comenzar cada sesión, recolectamos el consentimiento informado de nuestros participantes, autorizando el registro de tiempos, observaciones y respuestas bajo anonimato con fines académicos. En nuestra bienvenida aclaramos siempre que estábamos evaluando nuestra aplicación y no a la persona.
+
+### 2. Participantes que Reclutamos (Nuestro Público Objetivo)
+Realizamos las pruebas con **5 participantes formales** (más 1 sesión piloto de ajuste) externos a nuestro equipo de desarrollo, quienes representan a los tres roles de usuarios finales del Hotel Lindomar:
+- **P1 y P3 (Rol Huésped):** Usuarios que reservan hoteles por internet y buscan filtrar habitaciones, revisar comodidades, reservar, cancelar o pedir servicios a su habitación.
+- **P2 (Rol Empleado):** Usuario de perfil operativo encargado de revisar las tareas del día, actualizar su estado de avance y resolver solicitudes de huéspedes.
+- **P4 y P5 (Rol Administrador):** Usuarios encargados de asignar tareas operativas a los empleados y administrar los roles de usuario en el sistema.
+
+### 3. Nuestras Tareas e Hipótesis Evaluadas (H-US-01 a H-US-05)
+
+| Código | Rol | Nuestra Hipótesis | Tarea que Aplicamos | Nuestra Pregunta Pre-Tarea | Nuestra Pregunta Post-Tarea |
+|---|---|---|---|---|---|
+| **H-US-01** | Huésped | El huésped logra filtrar y encontrar una habitación disponible según sus preferencias (capacidad, precio, balcón, mascota). | Buscar una habitación disponible en nuestro catálogo usando los filtros de fechas, tipo, capacidad, precio, balcón y mascota. | ¿Qué filtros e información esperas ver antes de reservar? | Del 1 al 5, ¿qué tan fácil fue usar nuestros filtros y entender la información? |
+| **H-US-02** | Huésped | El huésped comprende los datos de su estancia y logra crear y cancelar una reserva entendiendo su estado final y el reembolso. | Confirmar una reserva, verificarla en *Mis reservas* y cancelar una reserva comprobando el estado final y el reembolso. | ¿Dónde buscarías revisar o cancelar tu reserva? | Del 1 al 5, ¿te quedó claro el estado final de la reserva y el reembolso? |
+| **H-US-03** | Huésped | El huésped logra solicitar servicio a la habitación en *Atención* y consultar dudas frecuentes en el *Asistente*. | Enviar una solicitud desde nuestro módulo *Atención* y consultar horarios o servicios en nuestro *Asistente*. | ¿En qué opción del menú pedirías un servicio para tu habitación? | Del 1 al 5, ¿qué tan intuitivo fue usar *Atención* y el *Asistente*? |
+| **H-US-04** | Empleado | El empleado identifica sus tareas pendientes y cambia su estado (`Pendiente` → `En progreso` → `Completada`) y solicitudes sin confusión. | Revisar el tablero de tareas del día, actualizar una tarea hasta *Completada* y marcar como *Resuelta* una solicitud. | Al abrir tu pantalla de trabajo diario, ¿qué esperas ver primero? | Del 1 al 5, ¿fue claro cambiar el estado de la tarea y ver tu progreso? |
+| **H-US-05** | Administrador | El administrador logra asignar una tarea a un empleado y cambiar el rol de un usuario desde nuestro panel administrativo. | Asignar una tarea a un empleado en *Tareas* y cambiar el rol de una cuenta en *Equipo y usuarios*. | ¿En qué parte de la aplicación esperarías asignar tareas y cambiar roles? | Del 1 al 5, ¿qué tan fácil fue asignar la tarea y comprender los permisos de cada rol? |
+
 ## Resultado
+
+### 1. Datos que Recopilamos (Tiempos, Errores, Satisfacción y Observaciones)
+
+| Participante | Rol Evaluado | Tareas Aplicadas | Completadas | Tiempos y Resultado que Obtuvimos | Facilidad Post-Tarea (1–5) | Puntaje SUS / Satisfacción | Observaciones que Registramos |
+|---|---|:---:|:---:|---|:---:|:---:|---|
+| **P1** | Huésped | 3 (Filtrar habitación, Reservar, Atención y Asistente) | 3 / 3 | Completadas en el primer intento | Filtro: `4/5`<br>Reserva: `5/5`<br>Atención: `4/5` | **82.5 / 100** | Al filtrar capacidad > 4 personas dejó activo por defecto el tipo *Deluxe* y no obtuvo resultados hasta ajustar el tipo. Destacó la comodidad de nuestro módulo de *Atención*. |
+| **P2** | Empleado | 2 (Completar tarea, Resolver solicitud) | 2 / 2 | Completadas sin errores de navegación | Tareas: `5/5`<br>Avance: `5/5`<br>Solicitudes: `5/5` | **87.5 / 100** | Cambió los estados sin dudas. Identificamos que no se pudo realizar la carga de la foto de evidencia al completar la tarea y nos sugirió un botón para pedir ayuda a otro empleado según la urgencia. |
+| **P3** | Huésped | 2 (Buscar y reservar habitación, Cancelar reserva) | 2 / 2 | Reserva: `2 min 10 s`<br>Cancelar: `25 s` | Reserva: `5/5`<br>Cancelar: `5/5` | **90.0 / 100** *(Cierre: 5/5)* | Buscó primero *Suite* para 2 personas con tope de $350k, balcón y mascota sin resultados; cambió a *Estándar* (Hab. 102), leyó qué era *Pet Friendly* y reservó. Canceló en 25 s entendiendo el reembolso. Nos sugirió agregar fotos de las habitaciones. |
+| **P4** | Administrador | 2 (Asignar tarea, Cambiar rol de usuario) | 1 / 2 | Asignar tarea: `5 min 00 s` *(No completada)*<br>Cambiar rol: `1 min 00 s` | Asignar: `1/5`<br>Cambiar rol: `5/5` | **65.0 / 100** *(Cierre: 2.5/5)* | Buscó asignar la tarea en el *Home* (dio clic donde mostramos la cantidad de personal de aseo creyendo que allí se asignaba) y no ubicó el icono para enviarla al empleado. Cambió el rol en *Equipo y usuarios* en 1 min tras leer los permisos. |
+| **P5** | Administrador | 2 (Asignar tarea, Cambiar rol de usuario) | 2 / 2 | Asignar tarea: `2 min 27 s`<br>Cambiar rol: `23 s` | Asignar: `5/5`<br>Cambiar rol: `5/5` | **97.5 / 100** *(Cierre: 5/5)* | Entró por el menú de tres rayitas. Al inicio pulsó asignar sin descripción (notó que no tenía `*`) y con la fecha del mismo día, pero los mensajes de nuestra app lo guiaron y la completó. Tuvo duda de dónde mirar después si quedó asignada. Cambió el rol en 23 s sin dudas. |
+
+- **Nuestra tasa de éxito de tareas:** **93.3%** de efectividad en las tareas y subtareas ejecutadas (solo 1 tarea no completada en P4).
+- **Nuestro puntaje promedio SUS:** **84.5 / 100 (Grado A – Excelente)**.
+
+### 2. Nuestro Análisis de Resultados y Validación de Hipótesis (H-US-01 a H-US-05)
+
+| Hipótesis | Nuestra Conclusión | Justificación con los Datos que Recopilamos |
+|---|:---:|---|
+| **H-US-01** (Búsqueda y filtros de habitación) | **CONFIRMADA** | Nuestros participantes de rol Huésped (P1 y P3) encontraron habitación disponible y completaron la búsqueda (`4/5` y `5/5`). Identificamos que cuando combinan filtros sin coincidencias (*Suite* con tope de precio o *Deluxe* para > 4 personas), les confunde que la opción aparezca en el selector si no hay habitaciones disponibles con esa combinación. |
+| **H-US-02** (Reserva y cancelación con reembolso) | **CONFIRMADA** | Obtuvimos un 100% de éxito y calificación `5/5` en P1 y P3. El participante P3 completó la reserva en `2:10 min` y la cancelación en `0:25 s`, comprendiendo claramente el estado en que quedó la reserva y que aplicaba reembolso. |
+| **H-US-03** (Atención a la habitación y Asistente) | **CONFIRMADA** | Obtuvimos un 100% de éxito (`4/5`). La solicitud de servicios en *Atención* y el uso del *Asistente* resultaron claros, siendo *Atención* lo que más le gustó al participante P1 por su comodidad. |
+| **H-US-04** (Gestión de tareas y solicitudes por el Empleado) | **CONFIRMADA** | Obtuvimos un 100% de éxito y calificación `5/5` en todos los criterios post-tarea (SUS `87.5`). El participante comprendió el orden de tareas, el anillo de porcentaje y las tareas completadas, quedando como oportunidad de mejora la carga de la foto de evidencia. |
+| **H-US-05** (Asignación de tareas y cambio de rol por el Admin) | **CONFIRMADA PARCIALMENTE** | Confirmamos al 100% el flujo de **Cambiar rol de usuario** (`1:00 min` en P4 y `0:23 s` en P5, ambos con `5/5`), apoyado en la lectura de permisos de cada rol. En **Asignar tarea**, P5 la completó en `2:27 min` con facilidad `5/5` gracias a los mensajes de validación de nuestra aplicación, mientras que P4 no logró completarla en `5:00 min` (`1/5`) porque esperaba acceder desde el indicador de personal en el *Home*. |
+
+### 3. Nuestras Decisiones de Ajustes en la Interfaz y Propuesta de Historias de Usuario para un Hipotético Sprint 4
+
+#### A. Elementos de Usabilidad y Accesibilidad que Implementamos en el Sprint 3
+1. **Mensajes de validación en nuestros formularios:** Como comprobamos con el participante **P5**, cuando el usuario intenta asignar una tarea sin descripción o sin ajustar la fecha, nuestra aplicación le informa qué campo debe completar para continuar sin bloquear su aprendizaje.
+2. **Explicación de permisos por rol y estado de reembolso:** Implementamos en *Equipo y usuarios* y en *Mis reservas* textos claros sobre el alcance de cada rol y el estado de reembolso al cancelar, lo que nos permitió obtener calificaciones de `5/5` en estas tareas.
+3. **Mejoras de Accesibilidad en nuestro Frontend (F7):** Implementamos mejores relaciones de contraste en modo claro y oscuro, etiquetas HTML semánticas, atributos ARIA para lectores de pantalla y navegación completa con teclado en el flujo de reserva del huésped.
+
+#### B. Historias de Usuario que Proponemos para un Hipotético Sprint 4
+
+A partir de los hallazgos que obtuvimos en nuestras sesiones de prueba, definimos las siguientes historias de usuario para una futura iteración:
+
+| ID | Título de la Historia | Rol | Descripción de Nuestra Historia de Usuario | Hallazgo de Nuestras Pruebas que la Origina |
+|---|---|---|---|---|
+| **HU-39** | Acceso directo a Asignar Tarea desde el Home y confirmación visual | Administrador | **Como** administrador, **quiero** ir a asignar tareas al hacer clic en el indicador de personal de aseo del *Home* y ver resaltada la tarea recién asignada, **para** encontrar la opción desde el inicio y confirmar que quedó asignada. | **P4** hizo clic en el indicador de personal de aseo del *Home* buscando asignar la tarea allí, y **P5** no supo cómo verificar si la tarea había quedado asignada. |
+| **HU-40** | Indicador de campos obligatorios (`*`) y aviso en filtros sin coincidencias | Huésped / Admin | **Como** usuario, **quiero** ver marcados con `*` los campos obligatorios y que los filtros de habitación avisen qué criterio está dejando la búsqueda vacía, **para** no confundirme al filtrar por tipo o capacidad. | **P1 y P3** tuvieron confusión cuando los filtros *Deluxe* (>4 personas) o *Suite* no arrojaron resultados, y **P5** notó la falta de `*` en la descripción. |
+| **HU-41** | Carga funcional de fotografía de evidencia al completar tarea | Empleado | **Como** empleado, **quiero** subir la fotografía de evidencia al marcar una tarea como *Completada*, **para** dejar constancia visual de la tarea realizada. | **P2 (Empleado)** identificó durante la prueba que no se pudo realizar la carga de la foto de evidencia. |
+| **HU-42** | Botón de solicitud de ayuda a otro empleado según urgencia | Empleado | **Como** empleado, **quiero** contar con un botón para pedir ayuda a otro compañero dependiendo de la urgencia de la tarea, **para** recibir apoyo en labores prioritarias. | Sugerencia directa que nos dio **P2 (Empleado)** al cierre de la prueba. |
+| **HU-43** | Fotografías de habitaciones y confirmación de reserva al correo | Huésped | **Como** huésped, **quiero** ver fotografías de las habitaciones antes de reservar y recibir la confirmación en mi correo electrónico, **para** conocer visualmente la habitación y tener respaldo de mi reserva. | Sugerencias directas que recibimos de **P3 (Huésped)** (fotos de habitaciones) y **P1 (Huésped)** (confirmación al correo). |
 
 # Manual de Usuario
 ## Administrador
@@ -292,7 +367,50 @@ Al terminar, pulsa el icono **Cerrar sesión** junto a tu nombre. Si aparece un 
 
 *Las capturas utilizan datos de demostración.*
 
+## Empleado
+
+Ingresa con tu cuenta de empleado y utiliza el menú lateral para acceder a **Tareas** y **Solicitudes**.
+
+### 1. Tareas
+
+![Tareas del empleado](https://github.com/user-attachments/assets/638ff3b0-561b-494d-895e-277866e912e1)
+
+1. Al iniciar sesión, revisa tu anillo de porcentaje de avance y tus tareas organizadas por estado: **Pendiente**, **En progreso** y **Completada**.
+2. Consulta en cada tarea su **prioridad**, **descripción**, habitación o área y **fecha límite**.
+3. Pulsa **En progreso** cuando comiences a realizar la tarea.
+4. Pulsa **Completada** al finalizar la labor. Nuestro sistema actualizará el porcentaje de cumplimiento y notificará el avance en el panel del administrador.
+
+**Importante:** únicamente visualizarás las tareas asignadas a tu usuario.
+
+### 2. Solicitudes
+
+![Solicitudes de huéspedes](https://github.com/user-attachments/assets/18677b53-e4f0-424e-a878-a7e46a7ff69c)
+
+1. Abre **Solicitudes** en el menú lateral.
+2. Revisa el **número de habitación**, el **tipo de solicitud** y las **notas** enviadas por el huésped.
+3. Atiende el requerimiento en la habitación correspondiente.
+4. Pulsa **Resolver** para marcar la solicitud como atendida.
+
+### 3. Cerrar sesión
+
+Al terminar tu jornada, pulsa el icono **Cerrar sesión** junto a tu nombre.
+
 ## Guía
+
+### Nuestra Guía Rápida por Rol
+
+Diseñamos esta guía rápida para que nuestros usuarios consulten en pocos pasos las funciones principales de cada rol:
+
+| Rol | Función Principal | Opción del Menú | Pasos a Seguir |
+|---|---|---|---|
+| **Huésped** | Buscar y reservar habitación | **Habitaciones** | 1. Selecciona fechas de llegada y salida, capacidad y filtros (tipo, precio, balcón, mascota).<br>2. Elige una habitación disponible en la vista de **Lista** o **Mapa por piso**.<br>3. Revisa la información y el valor y pulsa **Reservar**. |
+| **Huésped** | Cancelar una reserva | **Mis reservas** | 1. Ingresa a **Mis reservas**.<br>2. Ubica tu reserva activa y pulsa **Cancelar**.<br>3. Verifica el cambio de estado a cancelada y la información de reembolso. |
+| **Huésped** | Pedir servicios o resolver dudas | **Atención / Asistente** | 1. En **Atención**, selecciona tu habitación, el tipo de servicio, agrega una nota y envíala.<br>2. En **Asistente**, pulsa una pregunta frecuente sugerida o escribe tu consulta. |
+| **Empleado** | Actualizar estado de mis tareas | **Tareas** | 1. Revisa tus tareas en estado **Pendiente**.<br>2. Pulsa **En progreso** al iniciar.<br>3. Pulsa **Completada** al finalizar la tarea. |
+| **Empleado** | Atender pedidos de huéspedes | **Solicitudes** | 1. Revisa la habitación y el pedido en tu bandeja.<br>2. Realiza la atención.<br>3. Pulsa **Resolver**. |
+| **Administrador** | Administrar habitaciones y reservas | **Habitaciones / Reservas** | 1. En **Habitaciones**, crea, edita o cambia el estado de una habitación.<br>2. En **Reservas**, filtra por huésped, habitación o estado y actualiza el estado de la estadía. |
+| **Administrador** | Asignar tareas y cambiar roles | **Tareas / Equipo y usuarios** | 1. En **Tareas**, pulsa **Asignar tarea**, completa descripción, responsable, fecha límite y prioridad.<br>2. En **Equipo y usuarios**, ubica el usuario y selecciona su nuevo rol. |
+| **Administrador** | Registrar finanzas y recordatorios | **Finanzas** | 1. Pulsa **Nuevo movimiento** para registrar un ingreso o gasto con valor positivo.<br>2. Pulsa **Programar gasto** para crear un recordatorio y **Registrar gasto** cuando se realice el pago. |
 
 ## Despliegue de la Aplicación
 
@@ -325,10 +443,47 @@ El despliegue automático se ejecuta después de aprobar las pruebas de CI en `m
 
 ## Accesibilidad
 
+Durante el Sprint 3 resolvimos el pendiente de accesibilidad en nuestro frontend que teníamos identificado desde el Sprint 0, implementando cuatro mejoras clave:
+- **Mejoramos las relaciones de contraste:** Ajustamos los colores de textos, etiquetas y estados tanto en nuestro modo claro como en nuestro modo oscuro para facilitar la lectura.
+- **Implementamos etiquetas HTML semánticas:** Estructuramos nuestras vistas con elementos semánticos (`header`, `nav`, `main`, `section`) para ordenar la jerarquía de cada pantalla.
+- **Agregamos atributos ARIA:** Incorporamos etiquetas descriptivas (`aria-label`) y atributos de estado para dar soporte a lectores de pantalla.
+- **Habilitamos navegación completa por teclado:** Aseguramos el recorrido por teclado (`Tab` / `Enter`) con foco visible en todo el flujo de reserva del huésped.
+
 ## Documentación
 
 # Desarrollo del código
 
 ## Cumplimiento funcional
 
+### 1. Nuestros Casos de Prueba del Sprint 3 (Empleado y Administrador) y Pruebas E2E (F4)
+Diseñamos y ejecutamos los casos de prueba funcionales del Sprint 3 para nuestros módulos de **Empleado** y **Administrador**, y automatizamos los flujos **End-to-End (E2E) con Playwright**:
+
+| ID Caso | Rol | Módulo / HU | Flujo | Escenario que Evaluamos | Resultado que Obtuvimos | Estado |
+|---|---|---|---|---|---|---|
+| **CP-S3-01** | Empleado | Tareas | Happy Path | Consultar tareas asignadas y cambiar su estado de `Pendiente` → `En progreso` → `Completada`. | Nuestro sistema actualiza el estado, recalcula el porcentaje de avance y lo refleja en la vista del Administrador. | **Aprobado** |
+| **CP-S3-02** | Empleado | Tareas (HU-24) | Alterno | Intentar actualizar tareas sin contar con los permisos del rol correspondiente. | Nuestro backend valida el rol y rechaza la operación no autorizada. | **Aprobado** |
+| **CP-S3-03** | Empleado | Solicitudes (HU-17) | Happy Path | Atender y cambiar a estado `Resuelta` una solicitud enviada por un huésped. | La solicitud cambia a `Resuelta` y deja de contarse como pendiente en nuestro panel administrativo. | **Aprobado** |
+| **CP-S3-04** | Administrador | Habitaciones (Bug #59) | Alterno | Intentar cambiar a estado `Mantenimiento` una habitación con reserva activa (`QA-E01`, `QA-E02`, `QA-E03`). | Nuestro servidor bloquea el cambio de estado y protege la reserva activa del huésped. | **Aprobado** |
+| **CP-S3-05** | Administrador | Finanzas (HU-30 a HU-32) | Happy Path | Registrar un ingreso y un gasto con valor positivo y verificar el balance (`Ingresos - Gastos`). | El movimiento queda registrado y nuestras tarjetas de Ingresos, Gastos y Balance se actualizan. | **Aprobado** |
+| **CP-S3-06** | Administrador | Finanzas | Alterno | Intentar registrar un movimiento financiero con monto negativo. | Nuestro servidor rechaza el monto negativo y mantiene intacto el balance. | **Aprobado** |
+| **CP-S3-07** | Administrador | Recordatorios (HU-36) | Happy Path / Alterno | Programar un recordatorio de gasto y registrar su pago verificando que sea idempotente. | Nuestro sistema registra el gasto una única vez y evita cargos duplicados en el balance. | **Aprobado** |
+| **CP-S3-08** | Administrador | Personal de Aseo (HU-37) | Happy Path | Consultar la recomendación de personal de limpieza según la ocupación diaria. | Nuestro panel administrativo calcula y muestra el personal estimado según las habitaciones ocupadas. | **Aprobado** |
+| **E2E-01** | Huésped / Empleado | Reserva y Tareas (Playwright) | E2E | Automatizamos en Playwright el flujo completo de reserva del huésped y la asignación y seguimiento de tareas del empleado. | Nuestras pruebas E2E se ejecutaron exitosamente de extremo a extremo. | **Aprobado** |
+
+### 2. Nuestra Actualización de Casos de Prueba del Sprint 1 (F8)
+Ejecutamos y cerramos los casos de prueba **CP-12** y **CP-21** que teníamos pendientes (*"No ejecutados"*) en el Sprint 1, y referenciamos la verificación de **CP-19**:
+
+| ID Caso | Historia de Usuario | Rol | Descripción del Caso | Nuestra Ejecución y Verificación en Sprint 3 | Estado |
+|---|---|---|---|---|---|
+| **CP-12** | HU-08 / HU-04 | Huésped | Validación de fechas y disponibilidad al intentar crear una reserva en un rango inválido u ocupado. | **Ejecutado por nuestro equipo.** Validamos que el servidor rechaza fechas inválidas o solapadas e impide dobles reservas. | **Aprobado** |
+| **CP-19** | HU-18 | Administrador | Actualización del estado de una habitación y consistencia frente a reservas activas. | **Verificado y referenciado** con nuestro cierre del **Bug #59** y la ejecución de los casos **QA-E01, QA-E02 y QA-E03**. | **Aprobado** |
+| **CP-21** | HU-20 | Administrador | Consulta y filtrado del listado de reservas de huéspedes en el panel administrativo. | **Ejecutado por nuestro equipo.** Comprobamos el funcionamiento de los filtros por huésped, habitación, estado y fechas, así como el botón *Limpiar*. | **Aprobado** |
+
 ## Gestión técnica del desarrollo
+
+### Nuestras Pruebas Automáticas del Sprint 3 y Cobertura JaCoCo (F3)
+Implementamos nuestras pruebas automatizadas de backend utilizando **JUnit 5, Mockito y `@SpringBootTest` (MockMvc)** para los módulos de **Finanzas, Recordatorios de Gasto, Solicitudes de Huéspedes y Asistente Virtual**, separando los **flujos exitosos (*Happy Path*)** de los **flujos alternos y excepcionales**:
+
+- **Finanzas y Recordatorios:** Probamos el registro de ingresos y gastos válidos y el cálculo del balance (*Happy Path*), así como el rechazo de montos negativos en el servidor y el pago idempotente de recordatorios (*Flujo Alterno*).
+- **Solicitudes y Asistente Virtual:** Probamos la creación y resolución de solicitudes de atención y las respuestas de nuestro asistente basado en reglas (*Happy Path*), junto con el manejo de solicitudes incompletas o mensajes fuera de dominio (*Flujo Alterno*).
+- **Cobertura en JaCoCo e Integración Continua:** Con esta suite alcanzamos una cobertura superior al **82% en JaCoCo**, integrada en nuestro pipeline de GitHub Actions junto con Checkstyle, Spotless y ESLint.
