@@ -1,7 +1,3 @@
-> **Revisión para mejoras:** [Sprint 3 borrador](Sprint-3-Borrador). Nuevo [manual completo de Huésped](Sprint-3-Manual-Huesped). La versión revisada conserva por separado evidencia, supuestos y pendientes.
-
-> **Presupuesto actualizado para estudiantes:** el [caso de negocio del borrador](Sprint-3-Caso-de-Negocio#51-inversión-preoperativa--escenario-estudiantil) propone **COP 8.500.000**, pendiente de validación del PO. Las cifras que siguen en esta página corresponden al escenario histórico anterior.
-
 # Finanzas
 
 ## Presupuesto Pre-Operación
