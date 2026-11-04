@@ -1,3 +1,5 @@
+> **Revisión para mejoras:** [Sprint 3 borrador](Sprint-3-Borrador). Nuevo [manual completo de Huésped](Sprint-3-Manual-Huesped). La versión revisada conserva por separado evidencia, supuestos y pendientes.
+
 # Finanzas
 
 ## Presupuesto Pre-Operación
@@ -317,6 +319,11 @@ A partir de los hallazgos que obtuvimos en nuestras sesiones de prueba, definimo
 | **HU-43** | Fotografías de habitaciones y confirmación de reserva al correo | Huésped | **Como** huésped, **quiero** ver fotografías de las habitaciones antes de reservar y recibir la confirmación en mi correo electrónico, **para** conocer visualmente la habitación y tener respaldo de mi reserva. | Sugerencias directas que recibimos de **P3 (Huésped)** (fotos de habitaciones) y **P1 (Huésped)** (confirmación al correo). |
 
 # Manual de Usuario
+
+## Huésped
+
+Consulta el [Manual de usuario — Huésped](Sprint-3-Manual-Huesped): registro e inicio de sesión, filtros, reserva, Mis reservas y modificación, cancelación y reembolso, Atención, Asistente, cierre de sesión, preguntas frecuentes y soporte.
+
 ## Administrador
 
 Ingresa con tu cuenta de administrador y utiliza el menú lateral para acceder a **Habitaciones, Reservas, Tareas, Equipo y usuarios y Finanzas**.
