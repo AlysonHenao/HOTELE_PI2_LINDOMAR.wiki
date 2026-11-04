@@ -265,7 +265,7 @@ Realizamos las pruebas con **5 participantes formales** (más 1 sesión piloto d
 #### A. Elementos de Usabilidad y Accesibilidad que Implementamos en el Sprint 3
 1. **Mensajes de validación en nuestros formularios:** Como comprobamos con el participante **P5**, cuando el usuario intenta asignar una tarea sin descripción o sin ajustar la fecha, nuestra aplicación le informa qué campo debe completar para continuar sin bloquear su aprendizaje.
 2. **Explicación de permisos por rol y estado de reembolso:** Implementamos en *Equipo y usuarios* y en *Mis reservas* textos claros sobre el alcance de cada rol y el estado de reembolso al cancelar, lo que nos permitió obtener calificaciones de `5/5` en estas tareas.
-3. **Mejoras de Accesibilidad en nuestro Frontend (F7):** Implementamos mejores relaciones de contraste en modo claro y oscuro, etiquetas HTML semánticas, atributos ARIA para lectores de pantalla y navegación completa con teclado en el flujo de reserva del huésped.
+3. **Mejoras de Accesibilidad en nuestro Frontend:** Implementamos mejores relaciones de contraste en modo claro y oscuro, etiquetas HTML semánticas, atributos ARIA para lectores de pantalla y navegación completa con teclado en el flujo de reserva del huésped.
 
 #### B. Historias de Usuario que Proponemos para un Hipotético Sprint 4
 
@@ -455,8 +455,8 @@ Durante el Sprint 3 resolvimos el pendiente de accesibilidad en nuestro frontend
 
 ## Cumplimiento funcional
 
-### 1. Nuestros Casos de Prueba del Sprint 3 (Empleado y Administrador) y Pruebas E2E (F4)
-Diseñamos y ejecutamos los casos de prueba funcionales del Sprint 3 para nuestros módulos de **Empleado** y **Administrador**, y automatizamos los flujos **End-to-End (E2E) con Playwright**:
+### 1. Nuestros Casos de Prueba del Sprint 3 (Empleado y Administrador) y Pruebas E2E
+Diseñamos y ejecutaron los casos de prueba funcionales del Sprint 3 para nuestros módulos de **Empleado** y **Administrador**, y automatizamos los flujos **End-to-End (E2E) con Playwright**:
 
 | ID Caso | Rol | Módulo / HU | Flujo | Escenario que Evaluamos | Resultado que Obtuvimos | Estado |
 |---|---|---|---|---|---|---|
@@ -470,7 +470,7 @@ Diseñamos y ejecutamos los casos de prueba funcionales del Sprint 3 para nuestr
 | **CP-S3-08** | Administrador | Personal de Aseo (HU-37) | Happy Path | Consultar la recomendación de personal de limpieza según la ocupación diaria. | Nuestro panel administrativo calcula y muestra el personal estimado según las habitaciones ocupadas. | **Aprobado** |
 | **E2E-01** | Huésped / Empleado | Reserva y Tareas (Playwright) | E2E | Automatizamos en Playwright el flujo completo de reserva del huésped y la asignación y seguimiento de tareas del empleado. | Nuestras pruebas E2E se ejecutaron exitosamente de extremo a extremo. | **Aprobado** |
 
-### 2. Nuestra Actualización de Casos de Prueba del Sprint 1 (F8)
+### 2. Nuestra Actualización de Casos de Prueba del Sprint 1
 Ejecutamos y cerramos los casos de prueba **CP-12** y **CP-21** que teníamos pendientes (*"No ejecutados"*) en el Sprint 1, y referenciamos la verificación de **CP-19**:
 
 | ID Caso | Historia de Usuario | Rol | Descripción del Caso | Nuestra Ejecución y Verificación en Sprint 3 | Estado |
@@ -481,7 +481,7 @@ Ejecutamos y cerramos los casos de prueba **CP-12** y **CP-21** que teníamos pe
 
 ## Gestión técnica del desarrollo
 
-### Nuestras Pruebas Automáticas del Sprint 3 y Cobertura JaCoCo (F3)
+### Pruebas Automáticas del Sprint 3 y Cobertura de Código
 Implementamos nuestras pruebas automatizadas de backend utilizando **JUnit 5, Mockito y `@SpringBootTest` (MockMvc)** para los módulos de **Finanzas, Recordatorios de Gasto, Solicitudes de Huéspedes y Asistente Virtual**, separando los **flujos exitosos (*Happy Path*)** de los **flujos alternos y excepcionales**:
 
 - **Finanzas y Recordatorios:** Probamos el registro de ingresos y gastos válidos y el cálculo del balance (*Happy Path*), así como el rechazo de montos negativos en el servidor y el pago idempotente de recordatorios (*Flujo Alterno*).
