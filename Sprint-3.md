@@ -6,35 +6,28 @@
 
 ## Presupuesto Pre-Operación
 El presupuesto pre-operativo comprende la totalidad de inversiones y gastos requeridos para conceptualizar, diseñar, desarrollar, probar, desplegar y dejar a punto el sistema de gestión para el Hotel Lindomar antes de su entrada en operación comercial (fase de Go-Live).
-| **RUBROS** | **UNIDAD** | **COSTO UNITARIO (COP)** | **CANTIDAD** | **SUBTOTAL (COP)** |
-|---|---|---:|:---:|---:|
-| **PERSONAL** | | | | **$ 23.100.000** |
-| Scrum Master / Project Lead (Alyson Henao) | Mes (medio tiempo) | $ 1.600.000 | 3.5 | $ 5.600.000 |
-| Backend & Cloud Architect (José Luis Restrepo) | Mes (medio tiempo) | $ 1.500.000 | 3.5 | $ 5.250.000 |
-| Full-Stack Developer (Julián Jimenez) | Mes (medio tiempo) | $ 1.400.000 | 3.5 | $ 4.900.000 |
-| UX/UI Designer & QA Tester (Emily Cardona) | Mes (medio tiempo) | $ 1.100.000 | 3.5 | $ 3.850.000 |
-| QA Tester & Usability Lead (Fabiola Valencia) | Mes (medio tiempo) | $ 1.000.000 | 3.5 | $ 3.500.000 |
-| **EQUIPOS** | | | | **$ 2.450.000** |
-| Depreciación / Uso de Laptops de desarrollo (5 equipos) | Mes/equipo | $ 120.000 | 17.5 | $ 2.100.000 |
-| Equipos periféricos para pruebas de usabilidad (micrófonos, cámaras de testeo) | Global | $ 350.000 | 1 | $ 350.000 |
-| **LICENCIAS** | | | | **$ 780.000** |
-| Licencias de herramientas de diseño colaborativo (Figma Pro) | Mes / usuario | $ 60.000 | 6 (2 usuarios × 3 meses) | $ 360.000 |
-| Servicios de CI/CD y análisis de código (GitHub Team / Actions adicionales) | Mes | $ 70.000 | 3 | $ 210.000 |
-| Entorno de base de datos y staging para pruebas de integración | Mes | $ 70.000 | 3 | $ 210.000 |
-| **ACTIVOS DIGITALES** | | | | **$ 380.000** |
-| Adquisición de dominio web comercial (.com / .co por 1 año) | Anual | $ 120.000 | 1 | $ 120.000 |
-| Certificados SSL / Gestión DNS Cloudflare | Configuración | $ 0 | 1 | $ 0 |
-| Kit de componentes visuales, iconografía y banco de imágenes hoteleras | Paquete | $ 260.000 | 1 | $ 260.000 |
-| **TRANSPORTE Y LOGÍSTICA** | | | | **$ 520.000** |
-| Desplazamientos para levantamiento de requerimientos y reuniones con PO | Visitas | $ 30.000 | 8 | $ 240.000 |
-| Transporte e insumos para sesiones presenciales de pruebas de usabilidad con usuarios | Sesiones | $ 70.000 | 4 | $ 280.000 |
-| **REGISTRO DE PROPIEDAD INTELECTUAL** | | | | **$ 250.000** |
-| Registro de obra y soporte lógico (Software) ante la DNDA (Trámite gratuito en Colombia) | Trámite | $ 0 | 1 | $ 0 |
-| Gastos notariales, depósito legal de código y asesoría de licenciamiento | Global | $ 250.000 | 1 | $ 250.000 |
-| **PUBLICIDAD Y COMERCIALIZACIÓN** | | | | **$ 650.000** |
-| Material promocional de lanzamiento para huéspedes (Habladores para habitaciones, pendón recepción) | Lote impreso | $ 400.000 | 1 | $ 400.000 |
-| Campaña digital de expectativa y social media para reservas directas | Campaña inicial | $ 250.000 | 1 | $ 250.000 |
-| **TOTAL INVERSIÓN PRE-OPERACIÓN** | | | | **$ 28.130.000** |
+| Rubro | Unidad y cantidad supuestas | Valor unitario (COP) | Cálculo del subtotal (COP) | Tipo |
+|---|---|---:|---|---|
+| Coordinación / Scrum Master — Alyson | 3,5 meses de aporte académico | 400.000 | 3,5 × 400.000 = 1.400.000 | En especie |
+| Backend y nube — José Luis | 3,5 meses de aporte académico | 400.000 | 3,5 × 400.000 = 1.400.000 | En especie |
+| Desarrollo full-stack — Julián | 3,5 meses de aporte académico | 400.000 | 3,5 × 400.000 = 1.400.000 | En especie |
+| Diseño y QA — Emily | 3,5 meses de aporte académico | 300.000 | 3,5 × 300.000 = 1.050.000 | En especie |
+| Pruebas y usabilidad — Fabiola | 3,5 meses de aporte académico | 300.000 | 3,5 × 300.000 = 1.050.000 | En especie |
+| **Subtotal personal** | | | **1.400.000 × 3 + 1.050.000 × 2 = 6.300.000** | **En especie** |
+| Uso/depreciación de portátiles propios | 5 equipos × 3,5 meses = 17,5 equipo-mes | 60.000 | 17,5 × 60.000 = 1.050.000 | En especie |
+| Periféricos e insumos de prueba | 1 provisión | 100.000 | 1 × 100.000 = 100.000 | Desembolso previsto |
+| **Subtotal equipos e insumos** | | | **1.050.000 + 100.000 = 1.150.000** | **Mixto** |
+| Licencias de desarrollo/diseño y pruebas locales | 1 conjunto con opciones gratuitas dentro de sus límites | 0 | 1 × 0 = 0 | Sin compra prevista |
+| Dominio anual | 1 año | 120.000 | 1 × 120.000 = 120.000 | Desembolso previsto |
+| Recursos visuales propios o con licencia gratuita compatible | 1 conjunto | 0 | 1 × 0 = 0 | Sin compra prevista |
+| Reuniones y levantamiento con PO | 8 visitas | 30.000 | 8 × 30.000 = 240.000 | Desembolso previsto |
+| Transporte e insumos de usabilidad | 4 sesiones presupuestadas, no sesiones acreditadas | 70.000 | 4 × 70.000 = 280.000 | Desembolso previsto |
+| **Subtotal transporte y logística** | | | **240.000 + 280.000 = 520.000** | **Desembolso previsto** |
+| Gestión documental/licenciamiento por el equipo, sin asesoría externa contratada | 1 actividad | 0 | 1 × 0 = 0 | Sin compra prevista |
+| Material promocional básico | 1 lote | 160.000 | 1 × 160.000 = 160.000 | Desembolso previsto |
+| Difusión de lanzamiento | 1 provisión | 250.000 | 1 × 250.000 = 250.000 | Desembolso previsto |
+| **Subtotal difusión** | | | **160.000 + 250.000 = 410.000** | **Desembolso previsto** |
+| **TOTAL ECONÓMICO PREOPERACIONAL** | | | **6.300.000 + 1.150.000 + 0 + 120.000 + 520.000 + 0 + 410.000 = 8.500.000** | **En especie + desembolsos** |
 
 ## Presupuesto de la Operación
 Se estiman los costos para mantener la plataforma Hotel Lindomar en AWS EC2, con PostgreSQL en el mismo servidor. Los valores son aproximados en COP y deberán ajustarse al definir la instancia y los servicios definitivos. Se utiliza una conversión presupuestal de $4.000 COP por USD.
