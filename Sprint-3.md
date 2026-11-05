@@ -656,7 +656,7 @@ Hotel Lindomar cierra el Sprint 3 con un MVP completo (**38 HUs, 0 defectos alto
 
 ## 2. Iniciativa 1: Asistente Lindomar con IA
 
-> **Visión:** un chatbot que conversa en lenguaje natural, consulta datos reales del hotel y entrega al huésped o al empleado la acción lista para confirmar, nunca ejecutada a sus espaldas.
+**Visión:** un chatbot que conversa en lenguaje natural, consulta datos reales del hotel y entrega al huésped o al empleado la acción lista para confirmar, nunca ejecutada a sus espaldas.
 
 ### Para el huésped
 
