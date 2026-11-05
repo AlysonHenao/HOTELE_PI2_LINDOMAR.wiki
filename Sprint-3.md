@@ -674,7 +674,7 @@ Hotel Lindomar cierra el Sprint 3 con un MVP completo (**38 HUs, 0 defectos alto
 
 - Preguntar "¿cómo va la ocupación del fin de semana?" o "asigna limpieza de la 102 a Marta" y obtener la acción propuesta para aprobar (conecta con HU-39).
 
->   **Lo que el bot no hace:** no confirma pagos, no cancela ni modifica reservas sin confirmación explícita, no inventa precios y, si no sabe, deriva a recepción.
+ **Lo que el bot no hace:** no confirma pagos, no cancela ni modifica reservas sin confirmación explícita, no inventa precios y, si no sabe, deriva a recepción.
 
 ---
 
@@ -696,4 +696,4 @@ Hotel Lindomar cierra el Sprint 3 con un MVP completo (**38 HUs, 0 defectos alto
 
 ## 4. Costo adicional estimado
 
-> **Supuesto a validar con cotización:** el costo operativo fijo actual es de **$500.000 COP al mes**; el consumo del modelo es variable por consulta. Como punto de partida, se reserva una provisión mensual de **$100.000 a $200.000 COP**, que se ajustará con el uso real durante el piloto.
+**Supuesto a validar con cotización:** el costo operativo fijo actual es de **$500.000 COP al mes**; el consumo del modelo es variable por consulta. Como punto de partida, se reserva una provisión mensual de **$100.000 a $200.000 COP**, que se ajustará con el uso real durante el piloto.
