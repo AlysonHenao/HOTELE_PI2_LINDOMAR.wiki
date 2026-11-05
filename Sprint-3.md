@@ -313,6 +313,8 @@ A partir de los hallazgos que obtuvimos en nuestras sesiones de prueba, definimo
 
 ## Huésped
 ## 1. Crear una cuenta e iniciar sesión
+![p2 1](https://github.com/user-attachments/assets/796acff0-9050-433e-abf4-2f164d430eac)
+![Sin título 2](https://github.com/user-attachments/assets/8f5d518e-2d3e-4cff-ae3f-215487522f35)
 
 1. Abre la dirección de Hotel Lindomar y elige la opción de registro de la pantalla de acceso.
 2. Completa **Nombre completo**, **Correo electrónico** y **Contraseña**. El formulario también permite indicar **Teléfono**. La contraseña debe tener al menos seis caracteres según la versión revisada.
@@ -320,13 +322,12 @@ A partir de los hallazgos que obtuvimos en nuestras sesiones de prueba, definimo
 4. Al completar el registro correctamente, comprueba que entraste al perfil Huésped.
 5. Para volver a entrar, escribe tu correo y contraseña y pulsa **Ingresar**. Si el acceso falla, comprueba el correo, las mayúsculas de la contraseña y tu conexión.
 
-[CAPTURA: pantalla de inicio de sesión, sin correo ni contraseña reales].
-
-[CAPTURA: formulario de registro de huésped con campos y botón Crear mi cuenta].
-
 En el celular, pulsa el botón de **tres líneas** para abrir el menú. Desde allí accedes a **Habitaciones**, **Mis reservas**, **Atención** y **Asistente**. También puedes cambiar entre modo claro y oscuro con el botón de apariencia.
 
 ## 2. Buscar con filtros
+![Sin título 2](https://github.com/user-attachments/assets/980cedcf-267d-4283-afd0-83683c3e560d)
+![Sin título 2](https://github.com/user-attachments/assets/5b922bb5-7fd3-404d-8102-ed5632f4d1da)
+
 
 1. Entra a **Habitaciones**.
 2. Selecciona **Llegada** y **Salida**. La salida debe ser posterior a la llegada y las fechas deben cumplir las indicaciones de la pantalla.
@@ -334,13 +335,15 @@ En el celular, pulsa el botón de **tres líneas** para abrir el menú. Desde al
 4. Pulsa **Buscar**. Puedes alternar entre **Lista** y **Mapa** para revisar las habitaciones.
 5. Si no hay resultados, conserva primero las necesidades indispensables y prueba cambiar el tipo a **Todos**, retirar un filtro opcional o elegir otras fechas. Que Suite aparezca en el selector no significa que haya una disponible para todas las combinaciones.
 
-[CAPTURA: filtros de fechas, tipo, personas, precio máximo, balcón y mascotas].
-
-[CAPTURA: vista Lista y vista Mapa por pisos con habitaciones disponibles].
-
 **Pet Friendly** significa que se admiten mascotas. Revisa las condiciones que indique el hotel antes de confirmar; no presupongas que todos los tipos de habitación las aceptan.
 
+
 ## 3. Revisar y reservar
+
+![Sin título 2](https://github.com/user-attachments/assets/ebd90ca7-450d-4427-8d18-9175227d1e20)
+![Sin título 2](https://github.com/user-attachments/assets/79977ff7-1164-47e9-bdae-a766bbf87dde)
+![Sin título 2](https://github.com/user-attachments/assets/37efea04-a19d-4455-94a8-bf04039ecb89)
+
 
 1. Selecciona una habitación disponible y abre su detalle.
 2. Revisa capacidad, piso, servicios, precio por noche, fechas y valor total. Comprueba si tiene balcón y admite mascotas cuando lo necesites.
@@ -348,12 +351,6 @@ En el celular, pulsa el botón de **tres líneas** para abrir el menú. Desde al
 4. Continúa a la reserva y revisa habitación, fechas, número de huéspedes y observaciones. **El precio por noche es distinto del total de la estadía**.
 5. Pulsa **Confirmar reserva** una vez y espera la respuesta. Si la disponibilidad cambió, vuelve a buscar una opción válida.
 6. Abre **Mis reservas** y comprueba habitación, fechas, total y estado. Esta consulta permite verificar el registro aun si el aviso de confirmación ya desapareció.
-
-[CAPTURA: detalle de habitación con servicios, fotos, capacidad y tarifa].
-
-[CAPTURA: formulario de reserva con fechas, huéspedes, observaciones y total antes de confirmar].
-
-[CAPTURA: reserva confirmada visible en Mis reservas con datos ficticios].
 
 La aplicación registra importes internos del hotel. **Confirmar una reserva no demuestra un cobro bancario**, y la confirmación automática por correo sigue pendiente de implementación/verificación. Consulta el procedimiento de pago directamente con el hotel.
 
