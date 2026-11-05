@@ -641,3 +641,59 @@ Implementamos nuestras pruebas automatizadas de backend utilizando **JUnit 5, Mo
 - **Finanzas y Recordatorios:** Probamos el registro de ingresos y gastos válidos y el cálculo del balance (*Happy Path*), así como el rechazo de montos negativos en el servidor y el pago idempotente de recordatorios (*Flujo Alterno*).
 - **Solicitudes y Asistente Virtual:** Probamos la creación y resolución de solicitudes de atención y las respuestas de nuestro asistente basado en reglas (*Happy Path*), junto con el manejo de solicitudes incompletas o mensajes fuera de dominio (*Flujo Alterno*).
 - **Cobertura en JaCoCo e Integración Continua:** Con esta suite alcanzamos una cobertura superior al **82% en JaCoCo**, integrada en nuestro pipeline de GitHub Actions junto con Checkstyle, Spotless y ESLint.
+
+# Visión Sprint 4 – IA para Hotel Lindomar
+
+Hotel Lindomar cierra el Sprint 3 con un MVP completo (**38 HUs, 0 defectos altos, SUS 84,5**) y dos piezas que la IA puede potenciar: un Asistente basado en reglas y un módulo de Finanzas con datos limpios.
+
+| Componente | Situación actual |
+| --- | --- |
+| **Asistente** | Responde preguntas frecuentes (desayuno, mascotas, check-in, horarios) con reglas fijas. No entiende lenguaje libre, no consulta disponibilidad real ni crea solicitudes por sí solo. |
+| **Finanzas** | Registra ingresos y gastos, programa recordatorios con pago idempotente y calcula el balance. No explica, no proyecta ni alerta. |
+| **Datos** | Reservas, ocupación diaria, tareas de aseo, solicitudes de huéspedes y movimientos financieros viven en una sola base PostgreSQL. |
+
+---
+
+## 2. Iniciativa 1: Asistente Lindomar con IA
+
+> **Visión:** un chatbot que conversa en lenguaje natural, consulta datos reales del hotel y entrega al huésped o al empleado la acción lista para confirmar, nunca ejecutada a sus espaldas.
+
+### Para el huésped
+
+- **Búsqueda conversacional:** "necesito una habitación para 5 personas con balcón en diciembre" se traduce a los filtros del catálogo y, si no hay resultados, el bot explica qué criterio la deja vacía y propone alternativas (resuelve HU-40).
+- **Preguntas sobre su estadía:** horarios, política de mascotas, cancelación antes de las 13:00 y reembolso, respondidas con las reglas vigentes del hotel y no con texto inventado.
+- **Solicitudes asistidas:** "necesito dos toallas" se convierte en un borrador de solicitud en Atención que el huésped confirma con un clic.
+- **Idioma:** respuestas en español e inglés, útil para turistas.
+
+### Para el empleado
+
+- Consultar "¿qué tareas urgentes tengo hoy?" y recibir su lista priorizada.
+- Pedir ayuda a otro compañero según urgencia desde el chat (conecta con HU-42).
+
+### Para el administrador
+
+- Preguntar "¿cómo va la ocupación del fin de semana?" o "asigna limpieza de la 102 a Marta" y obtener la acción propuesta para aprobar (conecta con HU-39).
+
+>   **Lo que el bot no hace:** no confirma pagos, no cancela ni modifica reservas sin confirmación explícita, no inventa precios y, si no sabe, deriva a recepción.
+
+---
+
+## 3. Historias de usuario propuestas
+
+| ID | Rol | Historia |
+| --- | --- | --- |
+| **HU-44** | Huésped | Como huésped, quiero buscar habitaciones escribiendo lo que necesito en el chat, para no combinar filtros manualmente. |
+| **HU-45** | Huésped | Como huésped, quiero que el chat me explique por qué mi búsqueda no tiene resultados y me sugiera alternativas, para no frustrarme. |
+| **HU-46** | Huésped | Como huésped, quiero pedir un servicio por chat y confirmarlo con un clic, para no llenar el formulario de Atención. |
+| **HU-47** | Empleado / Admin | Como empleado o administrador, quiero consultar y asignar tareas desde el chat con aprobación previa, para ahorrar clics. |
+| **HU-48** | Administrador | Como administrador, quiero preguntar por el balance en lenguaje natural y recibir una explicación con los datos, para entender mis finanzas rápido. |
+| **HU-49** | Administrador | Como administrador, quiero ver una proyección de ingresos como rango según las reservas confirmadas, para planear gastos y personal. |
+| **HU-50** | Administrador | Como administrador, quiero alertas de gastos próximos o atípicos, para evitar sorpresas de caja. |
+| **HU-51** | Administrador | Como administrador, quiero que la IA sugiera la categoría de cada movimiento, para registrar más rápido. |
+| **HU-52** | Administrador | Como administrador, quiero registrar cada respuesta de la IA y sus fuentes para poder auditarlas. |
+
+---
+
+## 4. Costo adicional estimado
+
+> **Supuesto a validar con cotización:** el costo operativo fijo actual es de **$500.000 COP al mes**; el consumo del modelo es variable por consulta. Como punto de partida, se reserva una provisión mensual de **$100.000 a $200.000 COP**, que se ajustará con el uso real durante el piloto.
