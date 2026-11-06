@@ -356,6 +356,8 @@ La aplicación registra importes internos del hotel. **Confirmar una reserva no 
 
 ## 4. Mis reservas: consultar y modificar
 
+![Sin título 2](https://github.com/user-attachments/assets/a088d817-6105-41db-bb83-f12a20125cb5)
+
 En **Mis reservas** puedes consultar tus reservas y su estado. Identifica la correcta por habitación y fechas antes de realizar cambios.
 
 1. Si aparece la opción de modificación para una reserva confirmada, ábrela **antes del día de llegada**, hora de Colombia.
@@ -364,11 +366,12 @@ En **Mis reservas** puedes consultar tus reservas y su estado. Identifica la cor
 4. Confirma solo si estás de acuerdo. Si se informa que los datos cambiaron, revisa nuevamente la propuesta antes de intentar guardar.
 5. Vuelve a **Mis reservas** y verifica la información final.
 
-[CAPTURA: Mis reservas y opción de modificar una reserva elegible].
-
 Si la opción no está disponible, no crees otra reserva para sustituirla sin revisar antes con el hotel; podrías conservar ambas.
 
 ## 5. Cancelar y consultar el reembolso
+
+![Sin título 2](https://github.com/user-attachments/assets/ea900885-f322-4d69-92c9-3a339475ed1d)
+![Sin título 2](https://github.com/user-attachments/assets/1fb8f5aa-fe76-4817-a25f-deb1f505e146)
 
 1. Abre **Mis reservas** y localiza la reserva que quieres cancelar.
 2. Pulsa **Cancelar** si está disponible.
@@ -379,11 +382,9 @@ La política revisada permite cancelar una reserva confirmada **antes de las 13:
 
 El reembolso que muestra la app es **un registro interno por el importe de la reserva**, realizado una sola vez. No demuestra que se haya devuelto dinero a una tarjeta o cuenta bancaria. Para saber el medio y el plazo de devolución efectiva, contacta al hotel.
 
-[CAPTURA: confirmación de cancelación con identificación de reserva e importe].
-
-[CAPTURA: estado Cancelada e información de reembolso en Mis reservas].
-
 ## 6. Atención durante la estadía
+
+![Sin título 2](https://github.com/user-attachments/assets/9a6ab200-3e57-424a-85d4-e688bff5df30)
 
 1. Abre **Atención**.
 2. Selecciona tu **estadía vigente** entre las disponibles. La habitación corresponde a esa reserva; no escribas el número de otra persona.
@@ -394,11 +395,9 @@ El reembolso que muestra la app es **un registro interno por el importe de la re
 
 Si no aparecen estadías vigentes, comprueba las fechas y la cuenta con que entraste. Una reserva futura o ya terminada no habilita atención como estadía actual. Para necesidades fuera de ese periodo, consulta al hotel.
 
-[CAPTURA: Atención con selector de estadía, tipo de solicitud y observaciones].
-
-[CAPTURA: solicitudes recientes y sus estados, con botón Actualizar].
-
 ## 7. Asistente
+
+![Sin título 2](https://github.com/user-attachments/assets/d49fad78-1659-483d-88a2-aee50d3624a6)
 
 1. Abre **Asistente**.
 2. Selecciona una pregunta sugerida, por ejemplo sobre desayuno, mascotas o check-in, o escribe una consulta sobre horarios y servicios.
@@ -407,13 +406,11 @@ Si no aparecen estadías vigentes, comprueba las fechas y la cuenta con que entr
 
 El Asistente orienta sobre información del hotel. No sustituye una solicitud enviada a Atención ni confirma por sí solo cambios, pagos o cancelaciones de reservas.
 
-[CAPTURA: Asistente con preguntas sugeridas, cuadro de consulta y respuesta de ejemplo].
-
 ## 8. Cerrar sesión
 
-Abre el menú si estás en celular y pulsa el icono **Cerrar sesión** junto a tu nombre. Comprueba que vuelve a aparecer la pantalla de acceso, especialmente si usaste un equipo compartido.
+![image](https://github.com/user-attachments/assets/7d79f2e7-3295-4657-8716-aef416a82198)
 
-[CAPTURA: ubicación de Cerrar sesión junto al nombre del huésped].
+Abre el menú si estás en celular y pulsa el icono **Cerrar sesión** junto a tu nombre. Comprueba que vuelve a aparecer la pantalla de acceso, especialmente si usaste un equipo compartido.
 
 ## 9. Preguntas frecuentes
 
